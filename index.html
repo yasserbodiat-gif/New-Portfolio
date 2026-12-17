@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidewell — Tides in Motion</title>
+<meta name="description" content="Tidewell is a coastal motion studio. Tides in Motion: from shore to product, built through real process.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/*
+  PLACEHOLDER BUILD
+  Every picture on this page (card paintings, sky plate, sky video, camera,
+  shell / pearl / capsule / paper plane) is a CSS or SVG placeholder.
+  Search for "PLACEHOLDER" to find each one when the real assets are ready.
+*/
+@font-face{
+  font-family:"Inter";
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{
+  --bg:#F1ECEA; --ink:#1F2430; --muted:#938B90; --dark:#12141B;
+  --sky1:#C0C9D9; --sky2:#EFCEBE; --peach:#DDAD95; --lavender:#B0AEC6;
+  --harbour:#7DA3BB; --sand:#EBC9AE; --rose:#BF9FA5; --slate:#4C6165; --ice:#BAD9E6;
+  /* sizes below are overwritten by the script on load and on resize */
+  --u:1px; --n:1; --hfs:106px; --ic:66px; --pfs:48px; --sfs:60px; --mfs:72px; --camw:274px;
+  --eo:cubic-bezier(.215,.61,.355,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);overflow-x:clip;-webkit-text-size-adjust:100%}
+body{
+  margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ───────────── Nav ───────────── */
+.nav{
+  position:fixed;left:0;right:0;top:0;z-index:50;
+  height:calc(86px*var(--n));padding:0 calc(40px*var(--n));
+  display:flex;align-items:center;justify-content:space-between;pointer-events:none;
+}
+.nav>*{pointer-events:auto}
+.logo{display:block;width:calc(46px*var(--n));height:calc(46px*var(--n));color:var(--ink);transition:color .35s;
+  animation:fadeIn .2s var(--eo) .15s both}
+.logo svg{display:block;width:100%;height:100%}
+.links{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;gap:calc(28px*var(--n));
+  font-size:calc(15px*var(--n));font-weight:400;letter-spacing:-.005em;white-space:nowrap;
+}
+.links a{color:var(--muted);transition:color .25s;animation:linkIn .22s var(--eo) both;animation-delay:calc(.2s + var(--i)*.03s)}
+.links a:hover,.links a.cur{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;gap:calc(8px*var(--n));white-space:nowrap;
+  height:calc(42px*var(--n));padding:0 calc(16px*var(--n)) 0 calc(20px*var(--n));
+  border-radius:calc(12px*var(--n));background:var(--ink);color:var(--bg);
+  font-size:calc(15px*var(--n));font-weight:500;transition:background .25s,color .35s;
+}
+.btn:hover{background:#2E3546}
+.btn svg{width:calc(16px*var(--n));height:calc(16px*var(--n));flex:none}
+.nav .btn{animation:wipe .19s var(--eo) .23s both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes linkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wipe{
+  from{clip-path:inset(0 0 0 100% round calc(12px*var(--n)))}
+  to{clip-path:inset(0 0 0 0 round calc(12px*var(--n)))}
+}
+body.dark-nav .logo{color:#fff}
+body.dark-nav .links a{color:#8C8F9A}
+body.dark-nav .links a:hover,body.dark-nav .links a.cur{color:#fff}
+body.dark-nav .nav .btn{background:#fff;color:var(--ink)}
+@media (max-width:819px){.links{display:none}}
+
+/* ───────────── Story ───────────── */
+#story{position:relative;height:1600vh}
+.hero{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:9;pointer-events:none;overflow:hidden}
+.headline{
+  position:absolute;left:0;top:41%;width:100%;height:0;
+  font-size:var(--hfs);font-weight:560;letter-spacing:-.035em;line-height:1;color:var(--ink);
+}
+.hw{position:absolute;left:0;top:0;white-space:pre;will-change:transform}
+.hw span{display:inline-block;visibility:hidden}
+.icons i{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform,opacity}
+.icons svg{display:block;width:100%;height:100%}
+.plane{
+  position:absolute;left:0;top:0;width:calc(var(--u)*62);height:calc(var(--u)*62);
+  margin:calc(var(--u)*-31) 0 0 calc(var(--u)*-31);opacity:0;will-change:transform,opacity;
+}
+/* PLACEHOLDER: paper plane (sprite crop [.594,.613,.891,.816] of the sticker sheet) */
+.plane svg{display:block;width:100%;height:100%;transform:rotate(-18deg);filter:drop-shadow(0 3px 4px rgba(31,36,48,.18))}
+
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+
+/* Process block */
+.process{position:absolute;left:0;right:0;top:20%;z-index:4;padding:0 16px;text-align:center;opacity:0;visibility:hidden}
+body.m .process{top:17%}
+.process h2{font-size:var(--pfs);font-weight:500;line-height:1.12;letter-spacing:-.03em}
+.process .g{color:var(--muted)}
+.process .w{
+  display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);
+  transition:opacity .55s var(--eo),transform .55s var(--eo),filter .55s var(--eo);
+  transition-delay:calc(var(--i)*.11s);
+}
+.chip{
+  width:1.05em;height:.92em;border-radius:.16em;vertical-align:-.12em;margin:0 .14em;
+  box-shadow:0 .06em .18em rgba(31,36,48,.18);
+}
+.sub{
+  font-size:calc(var(--pfs)*.27);font-weight:400;color:#5B5A62;margin-top:calc(var(--pfs)*.42);
+  opacity:0;transform:translateY(8px);transition:opacity .5s var(--eo) .7s,transform .5s var(--eo) .7s;
+}
+.process .cta{
+  height:calc(var(--pfs)*.64);font-size:calc(var(--pfs)*.25);
+  padding:0 calc(var(--pfs)*.28) 0 calc(var(--pfs)*.32);border-radius:calc(var(--pfs)*.2);
+  margin-top:calc(var(--pfs)*.38);gap:calc(var(--pfs)*.12);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .5s var(--eo) .85s,transform .5s var(--eo) .85s,background .25s;
+}
+.process .cta svg{width:calc(var(--pfs)*.27);height:calc(var(--pfs)*.27)}
+.process.on .w,.process.on .sub,.process.on .cta{opacity:1;transform:none;filter:none}
+.process:not(.on) .w,.process:not(.on) .sub,.process:not(.on) .cta{transition:none}
+
+/* Cards */
+.cards{position:absolute;inset:0;z-index:2;--cw:218}
+.card{
+  position:absolute;left:0;top:0;overflow:hidden;
+  width:calc(var(--cw)*1px);height:calc(var(--cw)*1.32px);
+  margin:calc(var(--cw)*-.66px) 0 0 calc(var(--cw)*-.5px);
+  border-radius:calc(var(--cw)*.075px);
+  box-shadow:0 calc(var(--cw)*.03px) calc(var(--cw)*.09px) rgba(31,36,48,.16),inset 0 0 0 1px rgba(255,255,255,.35);
+  opacity:0;will-change:transform,opacity;backface-visibility:hidden;
+}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
+.cap{
+  position:absolute;left:6%;bottom:5%;max-width:88%;
+  font-size:calc(var(--cw)*.056px);font-weight:500;letter-spacing:.005em;line-height:1;white-space:nowrap;
+  color:#fff;background:rgba(31,36,48,.4);padding:.42em .75em;border-radius:99px;
+}
+/* PLACEHOLDER: card paintings. Each class stands in for one quadrant of Grid A, B or C. */
+.art-0{background:radial-gradient(circle at 50% 54%,#FFF1E2 0 5%,transparent 17%),linear-gradient(180deg,#B3AED2 0%,#D9BBD3 34%,#F3CDC4 55%,#A6A9CC 56%,#8C92BD 100%)}
+.art-1{background:radial-gradient(ellipse 34% 26% at 50% 52%,#F6CDB4 0 60%,#E9B096 61% 98%,transparent 100%),radial-gradient(60% 40% at 25% 80%,rgba(255,255,255,.7),transparent 70%),radial-gradient(60% 40% at 80% 25%,rgba(255,255,255,.6),transparent 70%),linear-gradient(160deg,#C9C4E4,#A9A6C6)}
+.art-2{background:linear-gradient(#fff,#fff) 30% 60%/5% 11% no-repeat,linear-gradient(#fff,#fff) 62% 70%/6% 13% no-repeat,linear-gradient(90deg,#F2C9B8 0 22%,#F6E3C8 22% 45%,#D7C3DD 45% 70%,#F2C9B8 70%) 0 37%/100% 13% no-repeat,linear-gradient(180deg,#C7DCEA 0 46%,#7DA3BB 46% 100%)}
+.art-3{background:linear-gradient(118deg,#5FA3B5 0 26%,#9CCBD3 26% 33%,#fff 33% 41%,#F3DCC6 41% 46%,#EBC9AE 46% 100%)}
+.art-4{background:linear-gradient(#fff,#fff) 52% 42%/8% 27% no-repeat,radial-gradient(90% 40% at 55% 80%,#6B6470 0 50%,transparent 51%),linear-gradient(180deg,#F2C4CE 0%,#F7DDD0 52%,#E3A9B8 53%,#C995A8 100%)}
+.art-5{background:radial-gradient(70% 45% at 40% 48%,#F4F8F7 0 38%,transparent 70%),linear-gradient(165deg,#244852 0%,#3C6670 45%,#2A5560 60%,#1C3E48 100%)}
+.art-6{background:linear-gradient(to bottom right,transparent 50%,#fff 51%) 45% 47%/13% 21% no-repeat,linear-gradient(#3D4152,#3D4152) 50% 61.5%/22% 2.2% no-repeat,linear-gradient(180deg,#F4D2C0 0%,#DFC4D6 45%,#C7B7D4 58%,#ADA9C9 59%,#928FB9 100%)}
+.art-7{background:radial-gradient(ellipse 36% 27% at 50% 50%,#F3BFA3 0 55%,#E3A486 56% 98%,transparent 100%),linear-gradient(150deg,#F5E8D9,#EAD5BF)}
+.art-8{background:linear-gradient(#12141B,#12141B) 58% 62%/2% 7% no-repeat,radial-gradient(ellipse 45% 38% at 62% 60%,#CFEDE6 0 30%,#5FAFB0 60%,transparent 100%),linear-gradient(160deg,#1E5F6C,#2F8590 50%,#174B58)}
+.art-9{background:linear-gradient(#fff,#fff) 46% 44%/7% 28% no-repeat,radial-gradient(circle at 46.5% 31%,#FFE9C9 0 4%,transparent 9%),radial-gradient(120% 55% at 30% 112%,#1F2430 0 55%,transparent 56%),linear-gradient(180deg,#E9A98C 0%,#F4C9A6 50%,#F8DDBD 68%,#8D7F93 69%,#5B5A75 100%)}
+.art-10{background:repeating-linear-gradient(176deg,rgba(255,255,255,.07) 0 2px,transparent 2px 22px),linear-gradient(180deg,#63788D,#3C5066)}
+.art-11{background:repeating-linear-gradient(168deg,rgba(255,255,255,.75) 0 3px,transparent 3px 34px),linear-gradient(170deg,#BAD9E6 0%,#CFE5EA 55%,#EAD9C4 100%)}
+
+/* Sky panel */
+.sky{position:absolute;inset:0;z-index:6;visibility:hidden;overflow:hidden;background:var(--sky1)}
+/* PLACEHOLDER: sky plate (2688×1152 dawn sky) */
+.sky-plate{
+  position:absolute;inset:-4%;
+  background:
+    radial-gradient(60% 40% at 20% 30%,rgba(255,255,255,.5),transparent 70%),
+    radial-gradient(50% 35% at 76% 22%,rgba(255,255,255,.38),transparent 70%),
+    radial-gradient(70% 42% at 60% 88%,rgba(255,226,204,.75),transparent 70%),
+    linear-gradient(180deg,#AEBBD0 0%,#C0C9D9 35%,#E3CFD0 68%,#EFCEBE 100%);
+}
+/* PLACEHOLDER: sky video (cloud time-lapse). Drifting gradient clouds stand in for the clip. */
+.sky-video{position:absolute;left:-4%;top:-4%;width:108%;height:108%;overflow:hidden;opacity:0;transition:opacity 1.2s linear}
+.sky-video.play{opacity:.78}
+.sky-video::before{
+  content:"";position:absolute;left:0;top:0;width:200%;height:100%;
+  background:
+    radial-gradient(22% 16% at 12% 26%,rgba(255,255,255,.85),transparent 72%),
+    radial-gradient(18% 12% at 31% 52%,rgba(255,244,236,.7),transparent 72%),
+    radial-gradient(26% 15% at 58% 20%,rgba(255,255,255,.7),transparent 72%),
+    radial-gradient(20% 14% at 82% 46%,rgba(255,236,224,.75),transparent 72%),
+    radial-gradient(30% 16% at 44% 80%,rgba(255,228,210,.7),transparent 72%),
+    radial-gradient(24% 13% at 92% 76%,rgba(255,255,255,.5),transparent 72%);
+  background-size:50% 100%;
+  animation:drift 30s linear infinite;animation-play-state:paused;
+}
+.sky-video.play::before{animation-play-state:running}
+@keyframes drift{to{transform:translate3d(-50%,0,0)}}
+.camwrap{
+  position:absolute;left:50%;top:51%;width:var(--camw);height:calc(var(--camw)/1.094);
+  margin:calc(var(--camw)/-2.188) 0 0 calc(var(--camw)/-2);
+}
+/* PLACEHOLDER: camera (sprite crop [.148,.141,.879,.809] of the camera PNG, lens at 54% / 31%) */
+.cam{width:100%;height:100%;transform-origin:54% 31%;filter:drop-shadow(0 calc(var(--camw)*.12) calc(var(--camw)*.08) rgba(60,52,70,.22))}
+.cam.flat{filter:none}
+.cam svg{display:block;width:100%;height:100%;overflow:visible}
+.sw{position:absolute;font-size:var(--sfs);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--ink);white-space:nowrap}
+.sw.tl{left:calc(40px*var(--n));top:calc(104px*var(--n))}
+.sw.br{right:calc(40px*var(--n));bottom:calc(46px*var(--n))}
+body.m .sw.tl{left:16px;top:84px}
+body.m .sw.br{right:16px;bottom:28px}
+.sw .g{color:#8D8893}
+.sw .w{
+  display:inline-block;opacity:0;transform:translateY(.3em);filter:blur(6px);
+  transition:opacity .6s var(--eo) var(--d),transform .6s var(--eo) var(--d),filter .6s var(--eo) var(--d);
+}
+.sky.words .sw .w{opacity:1;transform:none;filter:none}
+.sky:not(.words) .sw .w{transition:none}
+.blackout{position:absolute;inset:0;z-index:8;background:var(--dark);opacity:0;pointer-events:none}
+
+/* ───────────── Manifesto ───────────── */
+#manifesto{position:relative;height:950vh;background:var(--dark)}
+.mstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.track{
+  position:absolute;left:0;top:50%;width:max-content;
+  display:flex;flex-direction:row;align-items:center;gap:.32em;flex-wrap:nowrap;white-space:nowrap;
+  font-size:var(--mfs);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:#fff;
+  transform:translate3d(6vw,-50%,0);will-change:transform;
+}
+.track .g{color:#6E7180}
+.track .w{display:inline-block;white-space:nowrap}
+.ch{
+  display:inline-block;opacity:0;transform:translateY(.55em) rotate(14deg);transform-origin:0 100%;
+  transition:opacity .5s var(--eo) var(--d),transform .5s var(--eo) var(--d);
+}
+.w.on .ch{opacity:1;transform:none}
+.pop{transform:rotate(-14deg) scale(0);transition:transform .5s cubic-bezier(.34,1.38,.64,1) .12s}
+.pop.on{transform:rotate(var(--r,0deg)) scale(1)}
+.intro{position:relative;flex:none;font-size:.72em;display:flex;flex-direction:column;gap:.26em}
+.intro .row{display:flex;gap:.28em}
+.pin{position:absolute;display:flex}
+.lab{
+  display:inline-block;flex:none;position:relative;color:var(--ink);background:var(--bg-l,#EFCEBE);
+  font-size:calc(var(--mfs)*.42);font-weight:500;letter-spacing:-.02em;line-height:1.1;
+  padding:.28em .62em .3em;border-radius:.16em;box-shadow:0 .12em .3em rgba(0,0,0,.35);
+}
+.lab.s{font-size:calc(var(--mfs)*.24);padding:.3em .6em;letter-spacing:-.01em}
+.lab.dot::after{content:"";position:absolute;right:-.1em;top:-.1em;width:.24em;height:.24em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .05em var(--dark)}
+.stack{display:flex;flex:none;flex-direction:column;align-items:center;gap:.14em}
+.obj{display:inline-block;flex:none}
+.obj svg{display:block;width:100%;height:auto}
+/* PLACEHOLDER: 3D trinkets from the sticker sheet (conch, pearl, capsule) */
+.pearl{aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff 0,#FCEADF 22%,#F1C7B2 58%,#D9A08D 100%);
+  box-shadow:inset -.06em -.08em .16em rgba(150,90,80,.35),0 .08em .2em rgba(0,0,0,.35)}
+.capsule{aspect-ratio:2.36;border-radius:99em;position:relative;
+  background:linear-gradient(180deg,#FDE0D3 0%,#F3B9AA 52%,#DD9486 100%);
+  box-shadow:inset 0 -.05em .1em rgba(140,70,60,.35),0 .08em .2em rgba(0,0,0,.35)}
+.capsule::after{content:"";position:absolute;left:12%;right:30%;top:14%;height:22%;border-radius:99em;background:rgba(255,255,255,.7)}
+.spark{display:inline-block;flex:none;width:.34em;height:.34em;color:#F4E3D3}
+.spark svg{display:block;width:100%;height:100%}
+.spacer{flex:none;width:30vw;height:1px}
+
+/* ───────────── Reduced motion ───────────── */
+@media (prefers-reduced-motion:reduce){
+  .logo,.links a,.nav .btn{animation:none}
+  #story,#manifesto{height:auto}
+  .stage{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column}
+  .cards{position:relative;inset:auto;order:0;height:100vh;height:100svh;overflow:hidden}
+  .process{position:relative;top:auto!important;order:1;padding:14vh 16px;opacity:1!important;visibility:visible!important}
+  .process .w,.sub,.process .cta{opacity:1;transform:none;filter:none;transition:none}
+  .sky{position:relative;inset:auto;order:2;height:100vh;height:100svh;visibility:visible!important;clip-path:none!important;opacity:1!important}
+  .sw .w{opacity:1;transform:none;filter:none;transition:none}
+  .sky-video{display:none}
+  .blackout{display:none}
+  .mstage{position:relative;height:auto;overflow:visible}
+  .track{position:relative;top:auto;width:auto;flex-wrap:wrap;row-gap:.6em;padding:20vh 6vw;transform:none!important}
+  .intro{margin:1.4em 0}
+  .ch{opacity:1;transform:none;transition:none}
+  .pop{transform:rotate(var(--r,0deg)) scale(1);transition:none}
+  .spacer{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="spark" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/></symbol>
+  <!-- PLACEHOLDER: paper plane -->
+  <symbol id="plane" viewBox="0 0 100 100">
+    <path d="M6 28 94 50 40 56z" fill="#fff"/>
+    <path d="M40 56 94 50 30 80z" fill="#DCE3EE"/>
+    <path d="M40 56 30 80 47 63z" fill="#B4BFD2"/>
+  </symbol>
+  <!-- PLACEHOLDER: conch shell -->
+  <symbol id="conch" viewBox="0 0 107 100">
+    <defs>
+      <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6F1"/><stop offset=".55" stop-color="#F7CFC9"/><stop offset="1" stop-color="#E3A3A8"/></linearGradient>
+      <linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4B7B4"/><stop offset="1" stop-color="#D98A95"/></linearGradient>
+    </defs>
+    <path d="M14 70C4 46 22 14 54 9c28-4 50 16 46 42-4 24-30 44-56 42-14-1-25-9-30-23z" fill="url(#cg1)"/>
+    <path d="M54 9c-3-6-10-8-15-4 4 1 7 4 8 8z" fill="#F7CFC9"/>
+    <path d="M40 62c2-16 18-26 34-20 12 5 14 20 4 30-12 12-40 10-38-10z" fill="url(#cg2)"/>
+    <path d="M26 34c10-12 26-17 42-13M19 50c8-12 22-20 40-20M17 66c5-10 13-17 24-20" fill="none" stroke="#E9AEB0" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<nav class="nav" aria-label="Primary">
+  <a class="logo" href="#top" data-go="top" aria-label="Tidewell home">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="12.5" r="8.5" fill="currentColor"/>
+      <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="currentColor"/>
+      <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+    </svg>
+  </a>
+  <div class="links">
+    <a href="#top" data-go="top" data-sec="home" class="cur" style="--i:0">Home</a>
+    <a href="#process" data-go="process" data-sec="process" style="--i:1">Our Team</a>
+    <a href="#process" data-go="process" style="--i:2">Cases</a>
+    <a href="#product" data-go="product" data-sec="product" style="--i:3">Features</a>
+    <a href="#product" data-go="product" style="--i:4">Pricing</a>
+    <a href="#manifesto" data-go="manifesto" data-sec="manifesto" style="--i:5">Contact</a>
+  </div>
+  <a class="btn" href="#process" data-go="process">View Collections<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</nav>
+
+<main id="top">
+<section id="story">
+  <header class="hero">
+    <h1 class="headline" aria-label="Tides in Motion">
+      <span class="hw" aria-hidden="true"></span>
+      <span class="icons" aria-hidden="true"></span>
+    </h1>
+    <div class="plane" aria-hidden="true"><svg><use href="#plane"/></svg></div>
+  </header>
+
+  <div class="stage">
+    <div class="process" id="process">
+      <h2>
+        <span class="w g" style="--i:0">From</span>
+        <span class="w" style="--i:1">shore</span>
+        <span class="w chip art-6" style="--i:2" role="img" aria-label="Sailboat at dawn"></span>
+        <span class="w g" style="--i:3">to</span>
+        <span class="w" style="--i:4">product</span><br>
+        <span class="w" style="--i:5">built</span>
+        <span class="w g" style="--i:6">through</span>
+        <span class="w" style="--i:7">real</span>
+        <span class="w" style="--i:8">process</span>
+      </h2>
+      <p class="sub">Turning concepts into working digital products.</p>
+      <a class="btn cta" href="#product" data-go="product">View All Collections<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+
+    <div class="cards" aria-hidden="true"></div>
+
+    <div class="sky" id="product">
+      <div class="sky-plate"></div>
+      <div class="sky-video"></div>
+      <div class="camwrap">
+        <div class="cam">
+          <svg viewBox="0 0 1094 1000" role="img" aria-label="Cream instant camera">
+            <defs>
+              <linearGradient id="camBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCF6EC"/><stop offset="1" stop-color="#E9DCCB"/></linearGradient>
+              <linearGradient id="camSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCCDB9"/><stop offset="1" stop-color="#C9B9A3"/></linearGradient>
+              <radialGradient id="camLens" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#3B4256"/><stop offset=".5" stop-color="#1A1D27"/><stop offset="1" stop-color="#12141B"/></radialGradient>
+            </defs>
+            <path d="M930 176 1012 232q22 16 22 44v488q0 30-26 44l-78 44z" fill="url(#camSide)"/>
+            <rect x="110" y="130" width="840" height="730" rx="96" fill="url(#camBody)"/>
+            <rect x="110" y="548" width="840" height="14" fill="#DDAD95"/>
+            <rect x="110" y="562" width="840" height="14" fill="#B0AEC6"/>
+            <rect x="110" y="576" width="840" height="14" fill="#BAD9E6"/>
+            <rect x="176" y="196" width="170" height="108" rx="24" fill="#EEF1F5" stroke="#D5C7B3" stroke-width="8"/>
+            <rect x="812" y="196" width="92" height="76" rx="18" fill="#2A2E3B"/>
+            <circle cx="262" cy="430" r="44" fill="#DDAD95" stroke="#C9967D" stroke-width="8"/>
+            <rect x="200" y="690" width="660" height="48" rx="24" fill="#CFC0AB"/>
+            <rect x="222" y="708" width="616" height="12" rx="6" fill="#8F8371"/>
+            <circle cx="591" cy="310" r="172" fill="#E3D5C2"/>
+            <circle cx="591" cy="310" r="150" fill="#F7EFE3"/>
+            <circle cx="591" cy="310" r="126" fill="#12141B"/>
+            <circle cx="591" cy="310" r="104" fill="url(#camLens)"/>
+            <circle cx="591" cy="310" r="52" fill="#12141B"/>
+            <ellipse cx="548" cy="262" rx="26" ry="15" fill="rgba(255,255,255,.4)" transform="rotate(-35 548 262)"/>
+          </svg>
+        </div>
+      </div>
+      <p class="sw tl"><span class="w g" style="--d:0s">Not</span> <span class="w g" style="--d:.12s">just</span> <span class="w" style="--d:.24s">visuals</span></p>
+      <p class="sw br"><span class="w g" style="--d:.45s">Real</span> <span class="w" style="--d:.57s">products</span> <span class="w g" style="--d:.69s">that</span> <span class="w" style="--d:.81s">run</span></p>
+    </div>
+
+    <div class="blackout"></div>
+  </div>
+</section>
+
+<section id="manifesto">
+  <p class="sr">Designing motion that moves people. Crafting tidal and immersive animation experiences. The ocean – is a tidal, coastal and a drift atelier that brings brands, stories, and experiences to life through art, design, and technology.</p>
+  <div class="mstage">
+    <div class="track" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ───────────── helpers ───────────── */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (v, a, b) => clamp((v - a) / (b - a));
+const eOut = t => 1 - Math.pow(1 - t, 3);
+const eInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const backOut = (t, s = 1.15) => { const v = t - 1; return 1 + (s + 1) * v * v * v + s * v * v; };
+function bezier(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  return x => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) {
+      const e = ((ax * t + bx) * t + cx) * t - x;
+      const d = (3 * ax * t + 2 * bx) * t + cx;
+      if (Math.abs(e) < 1e-5 || Math.abs(d) < 1e-6) break;
+      t -= e / d;
+    }
+    t = clamp(t);
+    return ((ay * t + by) * t + cy) * t;
+  };
+}
+const eGlide = bezier(.25, .75, .2, 1);
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const smooth = finePointer && !reduced;
+
+/* ───────────── elements ───────────── */
+const root = document.documentElement, body = document.body;
+const story = $('#story'), hero = $('.hero'), headline = $('.headline');
+const hw = $('.hw'), iconLayer = $('.icons'), planeEl = $('.plane');
+const processEl = $('.process'), cardsEl = $('.cards');
+const sky = $('.sky'), skyPlate = $('.sky-plate'), skyVideo = $('.sky-video');
+const camWrap = $('.camwrap'), cam = $('.cam'), blackout = $('.blackout');
+const manifesto = $('#manifesto'), track = $('.track');
+const navLinks = $$('.links a');
+
+/* ───────────── hero headline: characters + pixel icons ───────────── */
+const TEXT = 'Tides in Motion';
+const chars = [...TEXT].map(c => {
+  const s = document.createElement('span');
+  s.textContent = c === ' ' ? '\u00A0' : c;
+  hw.appendChild(s);
+  return s;
+});
+const PAL = { k: '#1F2430', b: '#7DA3BB', w: '#FFFFFF', p: '#DDAD95' };
+const ICONS = [
+  ['........k', '......kkb', '....kkwkb', '..kkwwkb.', 'kkwwwkbb.', '..kkkbb..', '....kb...', '....k....', '.........'], // plane
+  ['...kkk...', '..kbwbk..', '.kbwbwbk.', 'kbwbwbwbk', 'kwbwbwbwk', '.kbwbwbk.', '..kbbbk..', '...kkk...', '.........'], // shell
+  ['....k....', '....kb...', '....kbb..', '...wkbbb.', '..wwkbbb.', '....k....', 'kkkkkkkkk', '.kpppppk.', '..kkkkk..'], // boat
+  ['...kkk...', '..kbbbk..', '...kwk...', '...kbk...', '...kwk...', '...kbk...', '..kwwwk..', '..kbbbk..', '.kkkkkkk.'], // lighthouse
+  ['.........', '...kkk..k', '..kbbbkkk', '.kbwbbbbk', 'kbbbbbkkk', '.kbbbbk.k', '..kkkk...', '.........', '.........'], // fish
+  ['.........', '...kkk...', '..kbbbk..', '.kbwwbbk.', 'kbw..kbbk', 'kb....kbk', 'bbbbbbbbb', 'kkkkkkkkk', '.........'], // wave
+  ['....p....', '.p..k..p.', '...kpk...', '..kpppk..', 'pkpppppkp', '..kpppk..', '...kpk...', '.p..k..p.', '....p....']  // sun
+];
+const icons = ICONS.map(rows => {
+  const el = document.createElement('i');
+  let r = '';
+  rows.forEach((row, y) => [...row].forEach((c, x) => {
+    if (c !== '.') r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`;
+  }));
+  el.innerHTML = `<svg viewBox="0 0 9 9" shape-rendering="crispEdges">${r}</svg>`;
+  iconLayer.appendChild(el);
+  return el;
+});
+const NCH = chars.length, NIC = icons.length;
+const LETTERS = [...TEXT].filter(c => c !== ' ').length;           // 13
+const lettersLeft = k => [...TEXT.slice(k)].filter(c => c !== ' ').length;
+const iconsAt = k => Math.ceil(NIC * lettersLeft(k) / LETTERS);
+
+/* ───────────── cards ───────────── */
+const CARD_NAMES = ['Dawn sea', 'Shell on lavender', 'Harbour', 'Beach surf', 'Pink lighthouse', 'Crashing wave',
+  'Sailboat at dawn', 'Shell on sand', 'Surfer barrel', 'Sunset lighthouse', 'Slate sea', 'Shallows'];
+const cards = CARD_NAMES.map((name, i) => {
+  const el = document.createElement('div');
+  el.className = 'card art-' + i;
+  el.innerHTML = `<span class="cap">${name}</span>`;
+  cardsEl.appendChild(el);
+  return el;
+});
+const NC = cards.length;
+const disp = cards.map(() => [0, 0, 0, 1, 0]);
+let fan = [], scat = [], pile = [];
+const RISE = { 5: .53, 2: .60, 0: .63, 1: .70, 3: .80, 4: .86 };
+const SCAT_D = [[.08, .46, -20], [.20, .86, -12], [.80, .84, 14], [.38, 1.04, -8], [.92, .42, 16], [.62, 1.04, 9]];
+const SCAT_M = [[.06, .60, -20], [.45, .66, 12], [.94, .60, 16], [.22, .93, -14], [.72, .96, 9], [.5, 1.3, 0]];
+
+/* ───────────── manifesto track ───────────── */
+(() => {
+  const w = (t, g) => `<span class="w${g ? ' g' : ''}">${t}</span>`;
+  const lab = (t, bg, r, extra = '') => `<span class="lab pop${extra}" style="--bg-l:${bg};--r:${r}deg">${t}</span>`;
+  const obj = (kind, width, r) => kind === 'conch'
+    ? `<span class="obj pop" style="width:${width}em;--r:${r}deg"><svg viewBox="0 0 107 100"><use href="#conch"/></svg></span>`
+    : `<span class="obj ${kind} pop" style="width:${width}em;--r:${r}deg"></span>`;
+  const spark = () => `<span class="spark pop"><svg><use href="#spark"/></svg></span>`;
+  const pin = (pos, html) => `<span class="pin" style="${pos}">${html}</span>`;
+  track.innerHTML = [
+    `<div class="intro">` +
+      pin('top:-.95em;left:0', lab('motion studio', '#EFCEBE', -6, ' s')) +
+      pin('top:-1.1em;left:3.4em', lab('since the tide turned', '#EBC9AE', -4, ' s')) +
+      pin('bottom:-1em;left:.6em', lab('coast to coast', '#BAD9E6', 4, ' s')) +
+      `<div class="row">${w('Designing', 1)}${w('motion')}</div>` +
+      `<div class="row">${w('that')}${w('moves')}${w('people.', 1)}</div>` +
+    `</div>`,
+    obj('conch', 1.25, -12),
+    w('Crafting', 1),
+    `<span class="stack">${lab('tidal', '#DDAD95', -8, ' dot')}${lab('and immersive', '#B0AEC6', 6, ' s')}</span>`,
+    w('animation', 1), w('experiences.'),
+    spark(), obj('pearl', .8, 0),
+    w('The'), w('ocean'), w('–', 1), w('is', 1), w('a', 1),
+    lab('tidal', '#EFCEBE', -8), obj('conch', 1.05, 10), obj('pearl', .5, 0), spark(), lab('coastal', '#B0AEC6', 3),
+    w('and', 1), w('a', 1), lab('drift', '#BAD9E6', -10), obj('capsule', 1.05, -8),
+    w('atelier'), w('that'), w('brings'), w('brands,'), w('stories,'), w('and', 1), w('experiences'),
+    w('to', 1), w('life', 1), w('through', 1), w('art,'), w('design,'), w('and', 1), w('technology.'),
+    `<span class="spacer"></span>`
+  ].join('');
+  $$('.w', track).forEach(el => {
+    el.innerHTML = [...el.textContent].map((c, i) => `<span class="ch" style="--d:${i * 35}ms">${c}</span>`).join('');
+  });
+})();
+const units = $$('.w, .pop', track).map(el => ({ el, x: 0, on: false }));
+
+/* ───────────── layout / scaling ───────────── */
+let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 218, hfs = 106, ic = 66, navH = 86;
+let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0;
+let charOff = [];
+const step = R => 2 * Math.asin(Math.min(1, 1.05 * cw / (2 * R)));
+const DEG = 180 / Math.PI;
+
+function wheelR() { return mobile ? W * 1.2 : 900 * W / 1440; }
+function wheelPose(i, rot) {
+  const R = wheelR();
+  const slot = (((i + rot) % NC) + NC) % NC - 5.5;
+  const a = slot * step(R);
+  const cx = W * .5, cy = (mobile ? H * .76 : H * .82) + R;
+  const deg = a * DEG;
+  return [cx + R * Math.sin(a), cy - R * Math.cos(a), deg, 1, Math.abs(deg) < 62 ? 1 : 0];
+}
+
+function measureHeadline() {
+  charOff = chars.map(c => c.offsetLeft);
+  charOff.push(hw.offsetWidth);
+}
+
+function layout() {
+  W = root.clientWidth || innerWidth;
+  H = hero.offsetHeight || innerHeight;
+  mobile = W < 820 && W < H * 1.1;
+  body.classList.toggle('m', mobile);
+  u = Math.min(W / 1440, H / 800);
+  n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
+  hfs = mobile ? Math.min(W * .12, H * .09) : Math.min(W * .074, H * .135);
+  ic = hfs * .62;
+  const pfs = mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062);
+  const sfs = mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078);
+  const mfs = mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1);
+  const camw = mobile ? Math.min(W * .62, H * .34) : Math.min(W * .19, H * .36);
+  cw = mobile ? Math.min(W * .30, H * .2) : Math.min(W / 1440, H / 780) * 218;
+  navH = 86 * n;
+  const set = (k, v) => root.style.setProperty(k, v);
+  set('--u', u + 'px'); set('--n', n);
+  set('--hfs', hfs + 'px'); set('--ic', ic + 'px');
+  set('--pfs', pfs + 'px'); set('--sfs', sfs + 'px'); set('--mfs', mfs + 'px'); set('--camw', camw + 'px');
+  cardsEl.style.setProperty('--cw', cw);
+
+  // card poses: [x, y, rotation°, scale, opacity]
+  fan = []; scat = []; pile = [];
+  const hidden = () => [W * .5, H * 1.4, 0, 1, 0];
+  const R = mobile ? W * 1.35 : 1250 * W / 1440;
+  const st = step(R);
+  for (let i = 0; i < NC; i++) {
+    if (i < 6) {
+      const a = (i - 2.5) * st;
+      const cx = mobile ? W * .5 : W * .55, cy = H * .86 + R;
+      const x = cx + R * Math.sin(a) - (mobile ? 0 : W * .02);
+      const y = cy - R * Math.cos(a) + (mobile ? cw * .2 : 0);
+      fan.push([x, y, a * DEG, 1, 1]);
+      const s = (mobile ? SCAT_M : SCAT_D)[i];
+      let sy = s[1];
+      if (H < 500 && sy < 1) sy += .08;       // short screens: keep side cards clear of the nav and text
+      scat.push([W * s[0], H * sy, s[2], 1, 1]);
+    } else {
+      fan.push(hidden()); scat.push(hidden());
+    }
+    pile.push([
+      W * .5 + ((i % 3) - 1) * cw * .08,
+      H * .62 + (((i * 7) % 5) - 2) * cw * .04,
+      (i % 2 ? -1 : 1) * (4 + i * 1.3), 1, 1
+    ]);
+  }
+
+  // short screens: keep the pile clear of the process text and button
+  if (!reduced) {
+    const textBottom = processEl.offsetTop + processEl.offsetHeight;
+    const push = textBottom + cw * .1 - (H * .62 - cw * .76);
+    if (push > 0) for (const P of pile) P[1] += push;
+  }
+
+  measureHeadline();
+  const r = story.getBoundingClientRect(), m = manifesto.getBoundingClientRect();
+  storyTop = r.top + scrollY; storyH = r.height;
+  manTop = m.top + scrollY; manH = m.height;
+  trackW = track.offsetWidth;
+  for (const un of units) {
+    let x = 0, el = un.el;
+    while (el && el !== track) { x += el.offsetLeft; el = el.offsetParent; }
+    un.x = x;
+  }
+  snapCards = true;
+}
+let snapCards = true;
+
+/* ───────────── hero: icon-to-letter morph ───────────── */
+function headState(k) {
+  const m = iconsAt(k);
+  const gap = ic * .2;
+  const L = charOff[k] + (k === NCH ? hfs * .035 : 0);   // trailing tracking does not count toward the ink width
+  const G = k > 0 && m > 0 ? gap * 1.6 : 0;
+  const iw = m ? m * ic + (m - 1) * gap : 0;
+  const x0 = (W - (L + G + iw)) / 2;
+  return { m, x0, ix: x0 + charOff[k] + G };
+}
+const iconX = (S, i) => S.ix + (i - (NIC - S.m)) * (ic * 1.2);
+
+function heroUpdate(t) {
+  const mt = (t - 1.9) / .22;
+  const s = clamp(Math.floor(mt), 0, NCH);
+  const f = t < 1.9 || s >= NCH ? 0 : mt - s;
+  const A = headState(s), B = headState(Math.min(s + 1, NCH));
+  const g = eGlide(f);
+  const rowX = lerp(A.x0, B.x0, g);
+  hw.style.transform = `translate3d(${rowX}px,-50%,0)`;
+  for (let k = 0; k < NCH; k++) {
+    const c = chars[k];
+    if (k < s) { c.style.visibility = 'visible'; c.style.clipPath = 'none'; }
+    else if (k === s && f > .32) {
+      c.style.visibility = 'visible';
+      c.style.clipPath = `inset(-12% ${lerp(100, -8, eOut(seg(f, .32, .9)))}% -12% -8%)`;
+    } else c.style.visibility = 'hidden';
+  }
+  for (let i = 0; i < NIC; i++) {
+    const el = icons[i];
+    const aliveA = i >= NIC - A.m, aliveB = i >= NIC - B.m;
+    if (!aliveA) { el.style.opacity = 0; continue; }
+    const t0 = i === 0 ? 1.27 : 1.27 + .03 + (i - 1) * .07;
+    let op = i === 0 ? seg(t, t0, t0 + .06) : seg(t, t0, t0 + .12);
+    let sx = i === 0 ? 1 : backOut(seg(t, t0, t0 + .32)), sc = sx, rot = 0, bright = 1, x;
+    if (aliveB) x = lerp(iconX(A, i), iconX(B, i), g);
+    else {
+      // this icon is consumed by the letter that is appearing: squash into an ink stroke
+      const letterMid = B.x0 + charOff[s] + (charOff[s + 1] - charOff[s] - ic) / 2;
+      x = lerp(iconX(A, i), letterMid, g);
+      const a = seg(f, 0, .45), b = seg(f, .45, 1);
+      sc = lerp(1, .16, a); sx = lerp(1, 1.25, a);
+      rot = -28 * a - 62 * b; bright = 1 - a; op *= 1 - b;
+    }
+    el.style.opacity = op;
+    el.style.filter = bright < 1 ? `brightness(${bright})` : '';
+    el.style.transform = `translate3d(${x}px,${-ic / 2}px,0) rotate(${rot}deg) scale(${sx},${sc})`;
+  }
+}
+
+/* ───────────── hero: paper plane flight ───────────── */
+const PATH = [[.33, -3, 73], [.45, 4, 71], [.60, 13, 65], [.70, 22, 55], [.80, 31, 44], [.87, 32.5, 47.5],
+  [.93, 26, 48], [1.00, 21.5, 45], [1.07, 22.5, 51.5], [1.15, 27, 52]];
+function planeUpdate(t) {
+  if (t < .33 || t > 1.33) { planeEl.style.opacity = 0; return; }
+  const S0 = headState(0);
+  const pts = PATH.map(p => [p[0], p[1] / 100 * W, p[2] / 100 * H]);
+  pts.push([1.27, iconX(S0, 0) + ic / 2, H * .41]);
+  const tt = Math.min(t, 1.27);
+  let j = 0;
+  while (j < pts.length - 2 && tt > pts[j + 1][0]) j++;
+  const p0 = pts[Math.max(0, j - 1)], p1 = pts[j], p2 = pts[j + 1], p3 = pts[Math.min(pts.length - 1, j + 2)];
+  const v = clamp((tt - p1[0]) / (p2[0] - p1[0]));
+  const cr = k => .5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * v + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * v * v + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * v * v * v);
+  const dcr = k => .5 * ((-p0[k] + p2[k]) + 2 * (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * v + 3 * (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * v * v);
+  const ang = Math.atan2(dcr(2), dcr(1)) * DEG + 18;
+  const out = seg(t, 1.27, 1.33);
+  planeEl.style.opacity = 1 - out;
+  planeEl.style.transform = `translate3d(${cr(1)}px,${cr(2)}px,0) rotate(${ang}deg) scale(${lerp(1, .6, out)})`;
+}
+
+/* ───────────── card targets ───────────── */
+const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t), lerp(a[4], b[4], t)];
+function cardTarget(i, p) {
+  if (p < .004) return fan[i];
+  if (p < .085) return mix(fan[i], scat[i], eInOut(seg(p, .004, .085)));
+  if (p < .21) return scat[i];
+  if (p < .31) return mix(scat[i], pile[i], eInOut(seg(p, .21, .31)));
+  const wp = wheelPose(i, -3 * eInOut(seg(p, .41, .57)));
+  if (p < .41) return mix(pile[i], wp, eGlide(seg(p, .31, .41)));
+  return wp;
+}
+function introPose(i, t) {
+  const F = fan[i];
+  if (!(i in RISE)) return F;
+  const raw = seg(t, RISE[i], RISE[i] + .7);
+  const e = backOut(raw);
+  return [F[0], lerp(H + cw * 1.2, F[1], e), F[2] + 8 * (1 - e), 1, raw > 0 ? 1 : 0];
+}
+
+/* ───────────── scroll state ───────────── */
+let sy = scrollY, ty = scrollY, lastWheel = -1e9;
+const maxScroll = () => root.scrollHeight - innerHeight;
+if (smooth) {
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now - lastWheel > 250) ty = scrollY;
+    const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
+    ty = clamp(ty + e.deltaY * unit * .75, 0, maxScroll());
+    lastWheel = now;
+    scrollTo(0, ty);
+  }, { passive: false });
+}
+function jump(y) {
+  y = clamp(y, 0, maxScroll());
+  ty = y; lastWheel = performance.now();
+  scrollTo(0, y);
+}
+const targets = {
+  top: () => 0,
+  process: () => reduced ? processEl.getBoundingClientRect().top + scrollY - navH : storyTop + .20 * (storyH - H),
+  product: () => reduced ? sky.getBoundingClientRect().top + scrollY : storyTop + .74 * (storyH - H),
+  manifesto: () => manTop
+};
+$$('[data-go]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  jump(targets[a.dataset.go]());
+}));
+
+/* ───────────── frame loop ───────────── */
+const T0 = performance.now();
+let last = T0, skyP = 0, heroDone = false, section = 'home';
+
+function setSection(s) {
+  if (s === section) return;
+  section = s;
+  navLinks.forEach(a => a.classList.toggle('cur', a.dataset.sec === s));
+}
+
+function frame(now) {
+  const dt = Math.min(64, Math.max(1, now - last));
+  last = now;
+  const t = reduced ? 99 : (now - T0) / 1000;
+  const real = scrollY;
+  if (smooth) {
+    if (now - lastWheel > 250) ty = real;
+    sy += (ty - sy) * (1 - Math.pow(1 - .06, dt / 16.67));
+    if (Math.abs(ty - sy) < .05) sy = ty;
+  } else sy = real;
+
+  // hero intro (time-based)
+  if (!heroDone) {
+    heroUpdate(t);
+    planeUpdate(t);
+    if (t > 5.4) heroDone = true;
+  }
+  // hero headline fades out before it reaches the nav (it scrolls natively, so use the real scroll)
+  const headTop = H * .41 - hfs / 2 - (real - storyTop);
+  const fadeStart = Math.min(navH + 1.9 * hfs, H * .41 - hfs / 2);
+  headline.style.opacity = seg(headTop, navH + .55 * hfs, fadeStart);
+
+  const p = reduced ? 0 : clamp((sy - storyTop) / Math.max(1, storyH - H));
+
+  // cards
+  const direct = reduced || snapCards || (t < 1.7 && p < .002);
+  let settled = true;
+  for (let i = 0; i < NC; i++) {
+    const T = t < 1.7 && p < .002 ? introPose(i, t) : cardTarget(i, p);
+    const d = disp[i];
+    if (direct || (T[4] < .01 && d[4] < .02)) { for (let k = 0; k < 5; k++) d[k] = T[k]; }
+    else {
+      const w = 1 - Math.pow(1 - (.055 + (i % 4) * .008), dt / 16.67);
+      for (let k = 0; k < 5; k++) d[k] += (T[k] - d[k]) * w;
+    }
+    if (Math.abs(d[0] - T[0]) > 3 || Math.abs(d[1] - T[1]) > 3 || Math.abs(d[2] - T[2]) > 1) settled = false;
+    const el = cards[i];
+    el.style.transform = `translate3d(${d[0].toFixed(2)}px,${d[1].toFixed(2)}px,0) rotate(${d[2].toFixed(3)}deg) scale(${d[3].toFixed(3)})`;
+    el.style.opacity = d[4] < .004 ? 0 : d[4].toFixed(3);
+  }
+  snapCards = false;
+
+  if (!reduced) {
+    // process block
+    if (p < .05) {
+      processEl.style.opacity = 0; processEl.style.visibility = 'hidden';
+      processEl.classList.remove('on');
+    } else {
+      processEl.style.visibility = 'visible';
+      processEl.style.opacity = seg(p, .05, .075);
+      if (p > .078) processEl.classList.add('on');
+    }
+
+    // sky panel: waits for the wheel to finish and every card to settle, then catches up
+    const skyT = p >= .57 && settled ? seg(p, .62, .74) : 0;
+    skyP += (skyT - skyP) * (1 - Math.pow(1 - .09, dt / 16.67));
+    if (Math.abs(skyT - skyP) < .0005) skyP = skyT;
+    const q = Math.pow(seg(p, .88, .97), 1.6) * seg(skyP, .9, 1);
+    if (skyP <= .0005) {
+      sky.style.visibility = 'hidden';
+      skyVideo.classList.remove('play');
+    } else {
+      const e = eInOut(skyP);
+      const w0 = mobile ? .42 : .17, h0 = mobile ? .16 : .20, cyf = .5 - (mobile ? .06 : .12);
+      const top = lerp((cyf - h0 / 2) * 100, 0, e), bot = lerp((1 - cyf - h0 / 2) * 100, 0, e);
+      const side = lerp((1 - w0) / 2 * 100, 0, e);
+      sky.style.visibility = 'visible';
+      sky.style.opacity = seg(skyP, 0, .05);
+      sky.style.clipPath = `inset(${top}% ${side}% ${bot}% ${side}% round ${lerp(14, 0, e)}px)`;
+      const ps = lerp(1.18, 1, e);
+      skyPlate.style.transform = `scale(${ps})`;
+      skyVideo.style.transform = `scale(${ps})`;
+      skyVideo.classList.add('play');
+      const yaw = lerp(-10, 10, seg(p, .74, .88));
+      const bob = Math.sin(now / 1000 * 1.6) * 6 * n * (1 - seg(q, 0, .3));
+      camWrap.style.transform = `translate3d(0,${bob.toFixed(2)}px,0)`;
+      cam.style.transform = `perspective(900px) rotateY(${yaw.toFixed(3)}deg) scale(${(lerp(.5, 1, e) * (1 + q * q * 28)).toFixed(4)})`;
+      cam.classList.toggle('flat', q > .3);
+    }
+    if (skyP > .995) sky.classList.add('words');
+    else if (skyP < .5) sky.classList.remove('words');
+    blackout.style.opacity = seg(q, .45, .85);
+
+    // manifesto: one long line scrolling sideways
+    const mp = clamp((sy - manTop) / Math.max(1, manH - H));
+    const tx = lerp(W * (mobile ? .08 : .06), -(trackW - W * .9), mp);
+    track.style.transform = `translate3d(${tx.toFixed(2)}px,-50%,0)`;
+    if (manTop - sy < H * .2) {
+      const edge = W * (mobile ? .92 : .86);
+      for (const un of units) if (!un.on && tx + un.x < edge) { un.on = true; un.el.classList.add('on'); }
+    }
+
+    setSection(real >= manTop - H * .5 ? 'manifesto' : p >= .62 ? 'product' : p >= .12 ? 'process' : 'home');
+    body.classList.toggle('dark-nav', p > .985 || real >= manTop - navH * .5);
+  } else {
+    const mt = manifesto.getBoundingClientRect().top;
+    body.classList.toggle('dark-nav', mt <= navH * .5);
+    setSection(mt <= H * .5 ? 'manifesto' : sky.getBoundingClientRect().top <= H * .5 ? 'product'
+      : processEl.getBoundingClientRect().top <= H * .6 ? 'process' : 'home');
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ───────────── boot ───────────── */
+layout();
+if (reduced) { heroUpdate(99); heroDone = true; units.forEach(un => un.el.classList.add('on')); }
+let rz = 0;
+addEventListener('resize', () => {
+  cancelAnimationFrame(rz);
+  rz = requestAnimationFrame(() => { layout(); if (heroDone) heroUpdate(99); });
+});
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => { layout(); if (heroDone) heroUpdate(99); });
+}
+addEventListener('load', () => { layout(); if (heroDone) heroUpdate(99); });
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
