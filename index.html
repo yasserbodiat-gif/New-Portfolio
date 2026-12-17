@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tidewell — Tides in Motion</title>
-<meta name="description" content="Tidewell is a coastal motion studio. Tides in Motion: from shore to product, built through real process.">
+<title>Yasser Bodiat — Design Lead</title>
+<meta name="description" content="Design Lead in Johannesburg. I lead design across five insurance brands, building the systems, strategy and teams that take work from first audit to live product.">
+<meta property="og:title" content="Yasser Bodiat — Design Lead">
+<meta property="og:description" content="Design Lead in Johannesburg. I lead design across five insurance brands, building the systems, strategy and teams that take work from first audit to live product.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 /*
@@ -90,6 +93,14 @@ body.dark-nav .nav .btn{background:#fff;color:var(--ink)}
 .hw span{display:inline-block;visibility:hidden}
 .icons i{position:absolute;left:0;top:0;width:var(--ic);height:var(--ic);opacity:0;will-change:transform,opacity}
 .icons svg{display:block;width:100%;height:100%}
+.hero-sub{
+  position:absolute;left:0;right:0;top:calc(41% + var(--hfs)*.82);padding:0 16px;text-align:center;
+  font-size:max(14px,calc(var(--hfs)*.17));font-weight:400;letter-spacing:-.01em;line-height:1.4;
+  color:var(--muted);opacity:0;will-change:transform,opacity;
+}
+.hero-sub .nw{white-space:nowrap}
+.hero-sub .sep{margin:0 .5em}
+.hero-sub .sep.brk{display:block;height:0;margin:0;overflow:hidden}   /* a separator at a line break becomes the break */
 .plane{
   position:absolute;left:0;top:0;width:calc(var(--u)*62);height:calc(var(--u)*62);
   margin:calc(var(--u)*-31) 0 0 calc(var(--u)*-31);opacity:0;will-change:transform,opacity;
@@ -114,7 +125,7 @@ body.m .process{top:17%}
   box-shadow:0 .06em .18em rgba(31,36,48,.18);
 }
 .sub{
-  font-size:calc(var(--pfs)*.27);font-weight:400;color:#5B5A62;margin-top:calc(var(--pfs)*.42);
+  font-size:calc(var(--pfs)*.27);font-weight:400;color:#5B5A62;margin-top:calc(var(--pfs)*.42);line-height:1.35;
   opacity:0;transform:translateY(8px);transition:opacity .5s var(--eo) .7s,transform .5s var(--eo) .7s;
 }
 .process .cta{
@@ -139,11 +150,13 @@ body.m .process{top:17%}
   opacity:0;will-change:transform,opacity;backface-visibility:hidden;
 }
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 55%);pointer-events:none}
 .cap{
-  position:absolute;left:6%;bottom:5%;max-width:88%;
-  font-size:calc(var(--cw)*.056px);font-weight:500;letter-spacing:.005em;line-height:1;white-space:nowrap;
-  color:#fff;background:rgba(31,36,48,.4);padding:.42em .75em;border-radius:99px;
+  position:absolute;left:calc(var(--cw)*.07px);right:calc(var(--cw)*.07px);bottom:calc(var(--cw)*.07px);
+  display:flex;flex-direction:column;gap:calc(var(--cw)*.02px);color:#fff;
 }
+.cap-n{font-size:calc(var(--cw)*.055px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.15;opacity:.75}
+.cap-t{font-size:calc(var(--cw)*.075px);font-weight:500;line-height:1.15}
 /* PLACEHOLDER: card paintings. Each class stands in for one quadrant of Grid A, B or C. */
 .art-0{background:radial-gradient(circle at 50% 54%,#FFF1E2 0 5%,transparent 17%),linear-gradient(180deg,#B3AED2 0%,#D9BBD3 34%,#F3CDC4 55%,#A6A9CC 56%,#8C92BD 100%)}
 .art-1{background:radial-gradient(ellipse 34% 26% at 50% 52%,#F6CDB4 0 60%,#E9B096 61% 98%,transparent 100%),radial-gradient(60% 40% at 25% 80%,rgba(255,255,255,.7),transparent 70%),radial-gradient(60% 40% at 80% 25%,rgba(255,255,255,.6),transparent 70%),linear-gradient(160deg,#C9C4E4,#A9A6C6)}
@@ -251,6 +264,34 @@ body.m .sw.br{right:16px;bottom:28px}
 .spark svg{display:block;width:100%;height:100%}
 .spacer{flex:none;width:30vw;height:1px}
 
+/* ───────────── Contact ───────────── */
+#contact{position:relative;display:flex;min-height:100vh;min-height:100svh;background:var(--dark);color:#fff}
+.c-wrap{
+  width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;
+  padding:calc(110px*var(--n)) calc(40px*var(--n)) calc(30px*var(--n));
+}
+body.m .c-wrap{padding-left:16px;padding-right:16px}
+.c-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{color:#8C8F9A;font-size:max(11px,calc(14px*var(--n)));font-weight:500;text-transform:uppercase;letter-spacing:.12em}
+.c-head{font-size:calc(var(--mfs)*.9);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-top:.4em}
+.c-head .row{display:block}
+.c-head .g{color:#6E7180}
+.c-head .w{display:inline-block;white-space:nowrap}
+.c-sub{font-size:max(15px,calc(18px*var(--n)));font-weight:400;line-height:1.45;color:#A9ACB6;max-width:36ch;margin-top:calc(28px*var(--n))}
+.c-links{display:flex;flex-wrap:wrap;gap:calc(28px*var(--n));margin-top:calc(36px*var(--n));font-size:max(15px,calc(18px*var(--n)))}
+.c-link{display:inline-flex;align-items:center;gap:.55em;white-space:nowrap}
+.c-links a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;transition:opacity .2s}
+.c-links a:hover{opacity:.7}
+.ph{font-size:.68em;font-weight:500;letter-spacing:.02em;color:#DDAD95;border:1px dashed rgba(221,173,149,.6);border-radius:.35em;padding:.18em .5em}
+.c-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-size:max(11px,calc(13px*var(--n)));color:#6E7180;padding-top:calc(40px*var(--n));
+}
+.c-foot a{transition:color .2s}
+.c-foot a:hover{color:#fff}
+.rv{opacity:0;transform:translateY(8px);transition:opacity .5s var(--eo),transform .5s var(--eo);transition-delay:calc(var(--j)*.1s)}
+#contact.on .rv{opacity:1;transform:none}
+
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
   .logo,.links a,.nav .btn{animation:none}
@@ -269,6 +310,7 @@ body.m .sw.br{right:16px;bottom:28px}
   .ch{opacity:1;transform:none;transition:none}
   .pop{transform:rotate(var(--r,0deg)) scale(1);transition:none}
   .spacer{display:none}
+  .rv{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
@@ -297,7 +339,7 @@ body.m .sw.br{right:16px;bottom:28px}
 </svg>
 
 <nav class="nav" aria-label="Primary">
-  <a class="logo" href="#top" data-go="top" aria-label="Tidewell home">
+  <a class="logo" href="#top" data-go="top" aria-label="Yasser Bodiat — home">
     <svg viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="24" cy="12.5" r="8.5" fill="currentColor"/>
       <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="currentColor"/>
@@ -305,44 +347,42 @@ body.m .sw.br{right:16px;bottom:28px}
     </svg>
   </a>
   <div class="links">
-    <a href="#top" data-go="top" data-sec="home" class="cur" style="--i:0">Home</a>
-    <a href="#process" data-go="process" data-sec="process" style="--i:1">Our Team</a>
-    <a href="#process" data-go="process" style="--i:2">Cases</a>
-    <a href="#product" data-go="product" data-sec="product" style="--i:3">Features</a>
-    <a href="#product" data-go="product" style="--i:4">Pricing</a>
-    <a href="#manifesto" data-go="manifesto" data-sec="manifesto" style="--i:5">Contact</a>
+    <a href="#top" data-go="top" data-sec="home" class="cur">Home</a>
+    <a href="#case-studies" data-go="cases" data-sec="cases">Case Studies</a>
+    <a href="#contact" data-go="contact" data-sec="contact">Contact</a>
   </div>
-  <a class="btn" href="#process" data-go="process">View Collections<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="btn" href="#case-studies" data-go="cases">View Collections<svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </nav>
 
 <main id="top">
 <section id="story">
   <header class="hero">
-    <h1 class="headline" aria-label="Tides in Motion">
+    <h1 class="headline" aria-label="Yasser Bodiat, Design Lead">
       <span class="hw" aria-hidden="true"></span>
       <span class="icons" aria-hidden="true"></span>
     </h1>
+    <p class="hero-sub"><span class="nw">Design Lead</span><span class="sep" aria-hidden="true">·</span><wbr><span class="nw">Systems, strategy &amp; teams</span><span class="sep" aria-hidden="true">·</span><wbr><span class="nw">Johannesburg</span></p>
     <div class="plane" aria-hidden="true"><svg><use href="#plane"/></svg></div>
   </header>
 
   <div class="stage">
     <div class="process" id="process">
       <h2>
-        <span class="w g" style="--i:0">From</span>
-        <span class="w" style="--i:1">shore</span>
-        <span class="w chip art-6" style="--i:2" role="img" aria-label="Sailboat at dawn"></span>
-        <span class="w g" style="--i:3">to</span>
-        <span class="w" style="--i:4">product</span><br>
-        <span class="w" style="--i:5">built</span>
-        <span class="w g" style="--i:6">through</span>
-        <span class="w" style="--i:7">real</span>
-        <span class="w" style="--i:8">process</span>
+        <span class="w g">From</span>
+        <span class="w">research</span>
+        <span class="w chip art-6" aria-hidden="true"></span>
+        <span class="w g">to</span>
+        <span class="w">roadmap</span><br>
+        <span class="w">built</span>
+        <span class="w g">through</span>
+        <span class="w">real</span>
+        <span class="w">process</span>
       </h2>
-      <p class="sub">Turning concepts into working digital products.</p>
-      <a class="btn cta" href="#product" data-go="product">View All Collections<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="sub">Leading design across five insurance brands — from first audit to live product.</p>
+      <a class="btn cta" href="#case-studies" data-go="cases">View All Collections<svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
 
-    <div class="cards" aria-hidden="true"></div>
+    <div class="cards" id="case-studies"></div>
 
     <div class="sky" id="product">
       <div class="sky-plate"></div>
@@ -374,8 +414,8 @@ body.m .sw.br{right:16px;bottom:28px}
           </svg>
         </div>
       </div>
-      <p class="sw tl"><span class="w g" style="--d:0s">Not</span> <span class="w g" style="--d:.12s">just</span> <span class="w" style="--d:.24s">visuals</span></p>
-      <p class="sw br"><span class="w g" style="--d:.45s">Real</span> <span class="w" style="--d:.57s">products</span> <span class="w g" style="--d:.69s">that</span> <span class="w" style="--d:.81s">run</span></p>
+      <p class="sw tl"><span class="w g" style="--d:0s">Not</span> <span class="w g" style="--d:.12s">just</span> <span class="w" style="--d:.24s">screens.</span></p>
+      <p class="sw br"><span class="w" style="--d:.45s">Systems</span> <span class="w g" style="--d:.57s">that</span> <span class="w" style="--d:.69s">scale.</span></p>
     </div>
 
     <div class="blackout"></div>
@@ -383,9 +423,32 @@ body.m .sw.br{right:16px;bottom:28px}
 </section>
 
 <section id="manifesto">
-  <p class="sr">Designing motion that moves people. Crafting tidal and immersive animation experiences. The ocean – is a tidal, coastal and a drift atelier that brings brands, stories, and experiences to life through art, design, and technology.</p>
+  <p class="sr">Design leadership that moves businesses. Building systems and teams that scale. Every project starts with the problem, not the pixels, and ends in production. −66% steps. CEO-approved. Live on 3 products. I lead designers the way I build systems: understand what drives each part, then make it move as one.</p>
   <div class="mstage">
     <div class="track" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="c-wrap">
+    <div class="c-main">
+      <p class="eyebrow rv" style="--j:0">Contact</p>
+      <h2 class="c-head" aria-label="Let's build something that scales.">
+        <span class="row" aria-hidden="true"><span class="w">Let's</span> <span class="w">build</span> <span class="w">something</span></span>
+        <span class="row g" aria-hidden="true"><span class="w">that</span> <span class="w">scales.</span></span>
+      </h2>
+      <p class="c-sub rv" style="--j:1">Open to Design Lead and Head of Design conversations. I usually reply within a day.</p>
+      <!-- PLACEHOLDER: replace [EMAIL], [LINKEDIN URL] and [CV URL], then delete the .ph tags -->
+      <div class="c-links rv" style="--j:2">
+        <span class="c-link"><a href="mailto:[EMAIL]">Email</a><span class="ph">[EMAIL]</span></span>
+        <span class="c-link"><a href="[LINKEDIN URL]" target="_blank" rel="noopener">LinkedIn</a><span class="ph">[LINKEDIN URL]</span></span>
+        <span class="c-link"><a href="[CV URL]" target="_blank" rel="noopener">CV (PDF)</a><span class="ph">[CV URL]</span></span>
+      </div>
+    </div>
+    <div class="c-foot rv" style="--j:3">
+      <span>© 2026 Yasser Bodiat</span>
+      <a href="#top" data-go="top">Back to top ↑</a>
+    </div>
   </div>
 </section>
 </main>
@@ -429,15 +492,22 @@ const smooth = finePointer && !reduced;
 /* ───────────── elements ───────────── */
 const root = document.documentElement, body = document.body;
 const story = $('#story'), hero = $('.hero'), headline = $('.headline');
-const hw = $('.hw'), iconLayer = $('.icons'), planeEl = $('.plane');
+const hw = $('.hw'), iconLayer = $('.icons'), planeEl = $('.plane'), heroSub = $('.hero-sub');
 const processEl = $('.process'), cardsEl = $('.cards');
 const sky = $('.sky'), skyPlate = $('.sky-plate'), skyVideo = $('.sky-video');
 const camWrap = $('.camwrap'), cam = $('.cam'), blackout = $('.blackout');
-const manifesto = $('#manifesto'), track = $('.track');
+const manifesto = $('#manifesto'), track = $('.track'), contact = $('#contact');
 const navLinks = $$('.links a');
+navLinks.forEach((a, i) => a.style.setProperty('--i', i));
+$$('.w', processEl).forEach((el, i) => el.style.setProperty('--i', i));   // word i starts at i × 0.11 s
+const contactWords = $$('.c-head .w');
+{ let ci = 0;
+  contactWords.forEach(el => {
+    el.innerHTML = [...el.textContent].map(c => `<span class="ch" style="--d:${ci++ * 35}ms">${c}</span>`).join('');
+  }); }
 
 /* ───────────── hero headline: characters + pixel icons ───────────── */
-const TEXT = 'Tides in Motion';
+const TEXT = 'Yasser Bodiat';
 const chars = [...TEXT].map(c => {
   const s = document.createElement('span');
   s.textContent = c === ' ' ? '\u00A0' : c;
@@ -465,17 +535,29 @@ const icons = ICONS.map(rows => {
   return el;
 });
 const NCH = chars.length, NIC = icons.length;
-const LETTERS = [...TEXT].filter(c => c !== ' ').length;           // 13
+const LETTERS = [...TEXT].filter(c => c !== ' ').length;           // non-space characters
+const MORPH_END = 1.9 + NCH * .22;                                 // the name is complete
+const SUB_T0 = MORPH_END + .14, SUB_T1 = SUB_T0 + .5;              // hero sub-line reveal
 const lettersLeft = k => [...TEXT.slice(k)].filter(c => c !== ' ').length;
 const iconsAt = k => Math.ceil(NIC * lettersLeft(k) / LETTERS);
 
 /* ───────────── cards ───────────── */
-const CARD_NAMES = ['Dawn sea', 'Shell on lavender', 'Harbour', 'Beach surf', 'Pink lighthouse', 'Crashing wave',
-  'Sailboat at dawn', 'Shell on sand', 'Surfer barrel', 'Sunset lighthouse', 'Slate sea', 'Shallows'];
-const cards = CARD_NAMES.map((name, i) => {
+const CS = 'Case study', LD = 'Leadership';
+const CARDS = [            // [data-case, kind, title]
+  ['01', CS, 'Sales journey redesign'], ['01', CS, 'One question vs many'],
+  ['02', CS, '100 Blocks design system'], ['02', CS, 'From audit to system'],
+  ['03', CS, 'AI imagery, in-house'], ['03', CS, 'The master prompt'],
+  ['01', CS, 'Tested &amp; validated'], ['02', CS, 'Live in production'], ['03', CS, 'Approved group-wide'],
+  ['04', LD, 'How I lead'], ['04', LD, 'Growing designers'], ['04', LD, 'Knowledge, shared']
+];
+const cards = CARDS.map(([num, kind, title], i) => {
   const el = document.createElement('div');
+  const line1 = `${num} · ${kind}`;
   el.className = 'card art-' + i;
-  el.innerHTML = `<span class="cap">${name}</span>`;
+  el.dataset.case = num;
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', `${line1} — ${title.replace('&amp;', '&')}`);
+  el.innerHTML = `<span class="cap" aria-hidden="true"><span class="cap-n">${line1}</span><span class="cap-t">${title}</span></span>`;
   cardsEl.appendChild(el);
   return el;
 });
@@ -495,24 +577,27 @@ const SCAT_M = [[.06, .60, -20], [.45, .66, 12], [.94, .60, 16], [.22, .93, -14]
     : `<span class="obj ${kind} pop" style="width:${width}em;--r:${r}deg"></span>`;
   const spark = () => `<span class="spark pop"><svg><use href="#spark"/></svg></span>`;
   const pin = (pos, html) => `<span class="pin" style="${pos}">${html}</span>`;
+  const ws = (t, g) => t.split(' ').map(x => w(x, g)).join('');
+  const SKY2 = '#EFCEBE', SAND = '#EBC9AE', ICE = '#BAD9E6', PEACH = '#DDAD95', LAV = '#B0AEC6';
   track.innerHTML = [
     `<div class="intro">` +
-      pin('top:-.95em;left:0', lab('motion studio', '#EFCEBE', -6, ' s')) +
-      pin('top:-1.1em;left:3.4em', lab('since the tide turned', '#EBC9AE', -4, ' s')) +
-      pin('bottom:-1em;left:.6em', lab('coast to coast', '#BAD9E6', 4, ' s')) +
-      `<div class="row">${w('Designing', 1)}${w('motion')}</div>` +
-      `<div class="row">${w('that')}${w('moves')}${w('people.', 1)}</div>` +
+      pin('top:-.95em;left:0', lab('design lead', SKY2, -6, ' s')) +
+      pin('top:-1.1em;left:3.4em', lab('five brands, one language', SAND, -4, ' s')) +
+      pin('bottom:-1em;left:.6em', lab('Johannesburg, SA', ICE, 4, ' s')) +
+      `<div class="row">${ws('Design leadership')}</div>` +
+      `<div class="row">${ws('that moves', 1)}${w('businesses.')}</div>` +
     `</div>`,
     obj('conch', 1.25, -12),
-    w('Crafting', 1),
-    `<span class="stack">${lab('tidal', '#DDAD95', -8, ' dot')}${lab('and immersive', '#B0AEC6', 6, ' s')}</span>`,
-    w('animation', 1), w('experiences.'),
+    w('Building'),
+    `<span class="stack">${lab('systems', PEACH, -8, ' dot')}${lab('and teams', LAV, 6, ' s')}</span>`,
+    w('that', 1), w('scale.'),
     spark(), obj('pearl', .8, 0),
-    w('The'), w('ocean'), w('–', 1), w('is', 1), w('a', 1),
-    lab('tidal', '#EFCEBE', -8), obj('conch', 1.05, 10), obj('pearl', .5, 0), spark(), lab('coastal', '#B0AEC6', 3),
-    w('and', 1), w('a', 1), lab('drift', '#BAD9E6', -10), obj('capsule', 1.05, -8),
-    w('atelier'), w('that'), w('brings'), w('brands,'), w('stories,'), w('and', 1), w('experiences'),
-    w('to', 1), w('life', 1), w('through', 1), w('art,'), w('design,'), w('and', 1), w('technology.'),
+    ws('Every project', 1), ws('– starts with'),
+    lab('the problem', SKY2, -8), obj('conch', 1.05, 10), obj('pearl', .5, 0), spark(), lab('not the pixels', LAV, 3),
+    ws('and ends', 1), lab('in production', ICE, -10), obj('capsule', 1.05, -8),
+    lab('−66% steps', PEACH, 5), spark(), lab('CEO-approved', SAND, -4), obj('pearl', .5, 0), lab('live on 3 products', ICE, 6), spark(),
+    ws('I lead designers'), ws('the way I build systems:', 1),
+    ws('understand what drives each part, then make it move as one.'),
     `<span class="spacer"></span>`
   ].join('');
   $$('.w', track).forEach(el => {
@@ -523,7 +608,7 @@ const units = $$('.w, .pop', track).map(el => ({ el, x: 0, on: false }));
 
 /* ───────────── layout / scaling ───────────── */
 let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 218, hfs = 106, ic = 66, navH = 86;
-let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0;
+let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0, contactTop = 0;
 let charOff = [];
 const step = R => 2 * Math.asin(Math.min(1, 1.05 * cw / (2 * R)));
 const DEG = 180 / Math.PI;
@@ -590,17 +675,35 @@ function layout() {
     ]);
   }
 
-  // short screens: keep the pile clear of the process text and button
+  // small screens: keep the pile and the scattered cards clear of the process text and button
   if (!reduced) {
     const textBottom = processEl.offsetTop + processEl.offsetHeight;
     const push = textBottom + cw * .1 - (H * .62 - cw * .76);
     if (push > 0) for (const P of pile) P[1] += push;
+    let L = W, Rt = 0;
+    const rg = document.createRange();
+    rg.selectNodeContents($('.sub', processEl));
+    for (const b of [...$$('.w, .cta', processEl).map(el => el.getBoundingClientRect()), rg.getBoundingClientRect()]) {
+      L = Math.min(L, b.left); Rt = Math.max(Rt, b.right);
+    }
+    const pad = cw * .08;
+    for (let i = 0; i < 6; i++) {
+      const S = scat[i], a = Math.abs(S[2]) / DEG;
+      const hw2 = (Math.cos(a) * cw + Math.sin(a) * cw * 1.32) / 2, hh2 = (Math.sin(a) * cw + Math.cos(a) * cw * 1.32) / 2;
+      if (S[0] + hw2 > L - pad && S[0] - hw2 < Rt + pad && S[1] - hh2 < textBottom + pad) S[1] = textBottom + pad + hh2;
+    }
   }
+
+  // hero sub-line: where it wraps, the separator at the break turns into the line break
+  const subItems = $$('.nw', heroSub), subSeps = $$('.sep', heroSub);
+  subSeps.forEach(x => x.classList.remove('brk'));
+  subSeps.forEach((x, i) => { if (subItems[i + 1].offsetTop > subItems[i].offsetTop + 2) x.classList.add('brk'); });
 
   measureHeadline();
   const r = story.getBoundingClientRect(), m = manifesto.getBoundingClientRect();
   storyTop = r.top + scrollY; storyH = r.height;
   manTop = m.top + scrollY; manH = m.height;
+  contactTop = contact.getBoundingClientRect().top + scrollY;
   trackW = track.offsetWidth;
   for (const un of units) {
     let x = 0, el = un.el;
@@ -721,11 +824,11 @@ function jump(y) {
   ty = y; lastWheel = performance.now();
   scrollTo(0, y);
 }
+const CASES_P = .43;      // wheel fully formed, before it turns
 const targets = {
   top: () => 0,
-  process: () => reduced ? processEl.getBoundingClientRect().top + scrollY - navH : storyTop + .20 * (storyH - H),
-  product: () => reduced ? sky.getBoundingClientRect().top + scrollY : storyTop + .74 * (storyH - H),
-  manifesto: () => manTop
+  cases: () => reduced ? cardsEl.getBoundingClientRect().top + scrollY + H * .4 : storyTop + CASES_P * (storyH - H),
+  contact: () => contactTop
 };
 $$('[data-go]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
@@ -734,7 +837,7 @@ $$('[data-go]').forEach(a => a.addEventListener('click', e => {
 
 /* ───────────── frame loop ───────────── */
 const T0 = performance.now();
-let last = T0, skyP = 0, heroDone = false, section = 'home';
+let last = T0, skyP = 0, heroDone = false, section = 'home', contactOn = false;
 
 function setSection(s) {
   if (s === section) return;
@@ -757,12 +860,17 @@ function frame(now) {
   if (!heroDone) {
     heroUpdate(t);
     planeUpdate(t);
-    if (t > 5.4) heroDone = true;
+    if (t > MORPH_END + .2) heroDone = true;
   }
   // hero headline fades out before it reaches the nav (it scrolls natively, so use the real scroll)
   const headTop = H * .41 - hfs / 2 - (real - storyTop);
   const fadeStart = Math.min(navH + 1.9 * hfs, H * .41 - hfs / 2);
-  headline.style.opacity = seg(headTop, navH + .55 * hfs, fadeStart);
+  const headFade = seg(headTop, navH + .55 * hfs, fadeStart);
+  headline.style.opacity = headFade;
+  // hero sub-line: fades in and rises after the name completes, then follows the headline's fade rule
+  const subIn = eOut(seg(t, SUB_T0, SUB_T1));
+  heroSub.style.opacity = subIn * headFade;
+  heroSub.style.transform = `translate3d(0,${(8 * (1 - subIn)).toFixed(2)}px,0)`;
 
   const p = reduced ? 0 : clamp((sy - storyTop) / Math.max(1, storyH - H));
 
@@ -834,13 +942,18 @@ function frame(now) {
       for (const un of units) if (!un.on && tx + un.x < edge) { un.on = true; un.el.classList.add('on'); }
     }
 
-    setSection(real >= manTop - H * .5 ? 'manifesto' : p >= .62 ? 'product' : p >= .12 ? 'process' : 'home');
+    setSection(real >= manTop - H * .5 ? 'contact' : p >= .2 ? 'cases' : 'home');
     body.classList.toggle('dark-nav', p > .985 || real >= manTop - navH * .5);
   } else {
     const mt = manifesto.getBoundingClientRect().top;
     body.classList.toggle('dark-nav', mt <= navH * .5);
-    setSection(mt <= H * .5 ? 'manifesto' : sky.getBoundingClientRect().top <= H * .5 ? 'product'
-      : processEl.getBoundingClientRect().top <= H * .6 ? 'process' : 'home');
+    setSection(mt <= H * .5 ? 'contact' : processEl.getBoundingClientRect().top <= H * .6 ? 'cases' : 'home');
+  }
+  // contact: reveal once the section is 30% in view
+  if (!contactOn && real >= contactTop - H * .7) {
+    contactOn = true;
+    contact.classList.add('on');
+    contactWords.forEach(el => el.classList.add('on'));
   }
   requestAnimationFrame(frame);
 }
