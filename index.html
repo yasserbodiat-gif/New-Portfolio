@@ -8,12 +8,15 @@
 <meta property="og:title" content="Yasser Bodiat — Design Lead">
 <meta property="og:description" content="Design Lead in Johannesburg. I lead design across five insurance brands, building the systems, strategy and teams that take work from first audit to live product.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#F1ECEA">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 /*
   PLACEHOLDER BUILD
   The remaining pictures on this page (sky plate, sky video, paper plane,
   shell / pearl / capsule) are CSS or SVG placeholders.
+  The butterfly behind FAQ and Contact is real: assets/butterfly_web.mp4
+  and assets/butterfly_still.jpg.
   Search for "PLACEHOLDER" to find each one when the real assets are ready.
 */
 @font-face{
@@ -25,11 +28,14 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 :root{
-  --bg:#F1ECEA; --ink:#1F2430; --muted:#938B90; --dark:#12141B;
+  --bg:#F1ECEA; --ink:#1F2430; --muted:#938B90;
+  /* the dark side: one background (deep), paper text, three quiet accents sampled from the butterfly */
+  --deep:#111111; --paper:#F1ECEA; --gword:#6E7180; --bgrey:#8C8F9A; --hair:rgba(241,236,234,.12);
+  --mist:#98A8A8; --dsand:#C3B3A1; --sparkle:#F2F7F6;
   --sky1:#C0C9D9; --sky2:#EFCEBE; --peach:#DDAD95; --lavender:#B0AEC6;
   --harbour:#7DA3BB; --sand:#EBC9AE; --rose:#BF9FA5; --slate:#4C6165; --ice:#BAD9E6;
   /* sizes below are overwritten by the script on load and on resize */
-  --u:1px; --n:1; --hfs:106px; --ic:66px; --pfs:48px; --sfs:60px; --mfs:72px; --bw:302px;
+  --u:1px; --n:1; --hfs:106px; --ic:66px; --pfs:48px; --sfs:60px; --mfs:72px; --bw:302px; --flyh:700px;
   --eo:cubic-bezier(.215,.61,.355,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -78,13 +84,14 @@ h1,h2,p{margin:0}
 }
 .nav::before{
   content:"";position:absolute;left:0;right:0;top:0;bottom:-28px;z-index:-1;pointer-events:none;
-  background:linear-gradient(to bottom,var(--dark) 58%,rgba(18,20,27,0));opacity:0;transition:opacity .3s;
+  background:linear-gradient(to bottom,var(--deep) 58%,rgba(17,17,17,0));opacity:0;transition:opacity .3s;
 }
 body.nav-veil .nav::before{opacity:1}      /* keeps scrolling text from showing through the nav */
-body.dark-nav .logo{color:#fff}
+body.dark-nav .logo{color:var(--paper)}
 body.dark-nav .links a{color:#8C8F9A}
-body.dark-nav .links a:hover,body.dark-nav .links a.cur{color:#fff}
-body.dark-nav .nav .btn{background:#fff;color:var(--ink)}
+body.dark-nav .links a:hover,body.dark-nav .links a.cur{color:var(--paper)}
+body.dark-nav .nav .btn{background:var(--paper);color:var(--ink)}
+body.dark-nav .nav .btn:hover{background:var(--sparkle)}
 @media (max-width:819px){.links{display:none}}
 
 /* ───────────── Story ───────────── */
@@ -234,7 +241,7 @@ body.m .process{top:17%}
   box-shadow:0 calc(var(--bw)*.02) calc(var(--bw)*.047) rgba(31,36,48,.12);
 }
 .b-btn .blk{border-radius:calc(var(--bw)*.033)}
-.sky-fade{position:absolute;inset:0;z-index:3;background:var(--dark);opacity:0;pointer-events:none}
+.sky-fade{position:absolute;inset:0;z-index:3;background:var(--deep);opacity:0;pointer-events:none}
 .sw{position:absolute;font-size:var(--sfs);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--ink);white-space:nowrap}
 .sw.tl{left:calc(40px*var(--n));top:calc(104px*var(--n))}
 .sw.br{right:calc(40px*var(--n));bottom:calc(46px*var(--n))}
@@ -247,18 +254,18 @@ body.m .sw.br{right:16px;bottom:28px}
 }
 .sky.words .sw .w{opacity:1;transform:none;filter:none}
 .sky:not(.words) .sw .w{transition:none}
-.blackout{position:absolute;inset:0;z-index:8;background:var(--dark);opacity:0;pointer-events:none}
+.blackout{position:absolute;inset:0;z-index:8;background:var(--deep);opacity:0;pointer-events:none}
 
 /* ───────────── Manifesto ───────────── */
-#manifesto{position:relative;height:950vh;background:var(--dark)}
+#manifesto{position:relative;height:950vh;background:var(--deep)}
 .mstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .track{
   position:absolute;left:0;top:50%;width:max-content;
   display:flex;flex-direction:row;align-items:center;gap:.32em;flex-wrap:nowrap;white-space:nowrap;
-  font-size:var(--mfs);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:#fff;
+  font-size:var(--mfs);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--paper);
   transform:translate3d(6vw,-50%,0);will-change:transform;
 }
-.track .g{color:#6E7180}
+.track .g{color:var(--gword)}
 .track .w{display:inline-block;white-space:nowrap}
 .ch{
   display:inline-block;opacity:0;transform:translateY(.55em) rotate(14deg);transform-origin:0 100%;
@@ -276,7 +283,7 @@ body.m .sw.br{right:16px;bottom:28px}
   padding:.28em .62em .3em;border-radius:.16em;box-shadow:0 .12em .3em rgba(0,0,0,.35);
 }
 .lab.s{font-size:calc(var(--mfs)*.24);padding:.3em .6em;letter-spacing:-.01em}
-.lab.dot::after{content:"";position:absolute;right:-.1em;top:-.1em;width:.24em;height:.24em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .05em var(--dark)}
+.lab.dot::after{content:"";position:absolute;right:-.1em;top:-.1em;width:.24em;height:.24em;border-radius:50%;background:var(--ink);box-shadow:0 0 0 .05em var(--deep)}
 .stack{display:flex;flex:none;flex-direction:column;align-items:center;gap:.14em}
 .obj{display:inline-block;flex:none}
 .obj svg{display:block;width:100%;height:auto}
@@ -292,71 +299,122 @@ body.m .sw.br{right:16px;bottom:28px}
 .spark svg{display:block;width:100%;height:100%}
 .spacer{flex:none;width:30vw;height:1px}
 
-/* ───────────── FAQ ───────────── */
-#faq{position:relative;background:var(--dark);color:#fff}
-.f-wrap{max-width:1100px;margin:0 auto;padding:calc(140px*var(--n)) calc(40px*var(--n)) calc(120px*var(--n))}
-body.m .f-wrap{padding-left:16px;padding-right:16px}
-.f-head{font-size:calc(var(--mfs)*.75);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:.45em 0 calc(56px*var(--n))}
-.f-head span{display:block}
-.f-head .g{color:#6E7180}
-.faq-row{
-  border-top:1px solid rgba(255,255,255,.12);
-  opacity:0;transform:translateY(12px);
-  transition:opacity .5s var(--eo),transform .5s var(--eo);transition-delay:calc(var(--k)*.06s);
+/* ───────────── The deep: FAQ + Contact over the pinned butterfly ───────────── */
+#deep{position:relative;background:var(--deep);color:var(--paper);color-scheme:dark}
+#deep ::selection{background:var(--dsand);color:#111111}
+#deep :focus-visible{outline:2px solid var(--mist);outline-offset:3px}
+.deep-bg{
+  position:sticky;top:0;z-index:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;
+  overflow:hidden;pointer-events:none;
 }
-.faq-row:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
-#faq.on .faq-row{opacity:1;transform:none}
+/* the butterfly box: only transform and opacity change here. Outer mask fades the sides, inner mask the top and the drips */
+.fly{
+  position:absolute;left:0;top:0;width:calc(var(--flyh)*16/9);height:var(--flyh);opacity:0;will-change:transform,opacity;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);
+}
+.fly-m{
+  position:absolute;inset:0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 80%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 80%,transparent 100%);
+}
+.fly-m img,.fly-m video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.fly-m video{opacity:0}
+.deep-content{position:relative;z-index:1}
+
+/* zone headlines: sky-words size, two-tone, word-by-word reveal (the process recipe) */
+.zh{
+  position:relative;margin:0;font-size:var(--sfs);font-weight:500;letter-spacing:-.03em;line-height:1.12;color:var(--paper);
+}
+.zh .row{display:block}
+.zh .g{color:var(--gword)}
+.zh .w{
+  display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);
+  transition:opacity .55s var(--eo),transform .55s var(--eo),filter .55s var(--eo);
+  transition-delay:calc(var(--i)*.11s);
+}
+.zh.on .w{opacity:1;transform:none;filter:none}
+.zlab{
+  display:inline-block;white-space:nowrap;color:var(--ink);background:var(--bg-l);
+  font-size:max(11px,.24em);font-weight:500;letter-spacing:-.01em;line-height:1.1;
+  padding:.3em .6em;border-radius:.16em;box-shadow:0 .12em .3em rgba(0,0,0,.35);
+}
+.eyebrow{color:var(--bgrey);font-size:max(11px,calc(14px*var(--n)));font-weight:500;text-transform:uppercase;letter-spacing:.12em}
+.rv{opacity:0;transform:translateY(8px);transition:opacity .5s var(--eo),transform .5s var(--eo)}
+.rv.late{transition-delay:.7s}
+.on>.rv,.on .c-block>.rv{opacity:1;transform:none}
+
+/* ───────────── FAQ ───────────── */
+#faq{position:relative;min-height:100vh;min-height:100svh;padding:22vh 0 18vh}
+.f-wrap{margin-left:calc(40px*var(--n));width:min(40vw,calc(600px*var(--n)))}
+body.m .f-wrap{margin:0 16px;width:auto}
+.f-head{margin:1.5em 0 calc(44px*var(--n))}
+.faq-row{
+  border-top:1px solid var(--hair);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .5s var(--eo),transform .5s var(--eo);
+}
+.faq-row:last-child{border-bottom:1px solid var(--hair)}
+.faq-row.in{opacity:1;transform:none}
 .faq-row h3{margin:0;font:inherit}
 .faq-q{
   display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;
-  padding:calc(28px*var(--n)) 0;margin:0;background:none;border:0;cursor:pointer;
-  color:#fff;font:inherit;font-size:max(18px,calc(22px*var(--n)));font-weight:500;letter-spacing:-.01em;line-height:1.25;text-align:left;
+  padding:calc(22px*var(--n)) 0;margin:0;background:none;border:0;cursor:pointer;
+  color:var(--paper);font:inherit;font-size:max(17px,calc(22px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.25;text-align:left;
+  transition:color .25s;
 }
-.faq-q:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .faq-q svg{
-  flex:none;width:max(14px,calc(18px*var(--n)));height:max(14px,calc(18px*var(--n)));
-  transition:transform .35s cubic-bezier(.25,.75,.2,1);
+  flex:none;width:max(14px,calc(16px*var(--n)));height:max(14px,calc(16px*var(--n)));
+  transition:transform .3s cubic-bezier(.25,.75,.2,1);
 }
+.faq-q:hover,.faq-row.open .faq-q{color:var(--sparkle)}
 .faq-row.open .faq-q svg{transform:rotate(45deg)}
 .faq-a{
   display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;
-  transition:grid-template-rows .45s cubic-bezier(.25,.75,.2,1),opacity .45s cubic-bezier(.25,.75,.2,1),visibility 0s .45s;
+  transition:grid-template-rows .45s cubic-bezier(.25,.75,.2,1),opacity .3s cubic-bezier(.25,.75,.2,1),visibility 0s .45s;
 }
 .faq-row.open .faq-a{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
 .faq-a>div{overflow:hidden;min-height:0}
 .faq-a p{
-  font-size:max(15px,calc(17px*var(--n)));font-weight:400;line-height:1.6;color:#A9ACB6;
-  max-width:68ch;padding-bottom:calc(32px*var(--n));
+  font-size:max(15px,calc(16px*var(--n)));font-weight:400;line-height:1.5;color:var(--bgrey);
+  padding-bottom:calc(22px*var(--n));
 }
-.faq-a strong{color:#fff;font-weight:500}
+.faq-a strong{color:var(--paper);font-weight:500}
 
 /* ───────────── Contact ───────────── */
-#contact{position:relative;display:flex;min-height:100vh;min-height:100svh;background:var(--dark);color:#fff}
+#contact{position:relative;display:flex;min-height:100vh;min-height:100svh}
 .c-wrap{
-  width:100%;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;
-  padding:calc(110px*var(--n)) calc(40px*var(--n)) calc(30px*var(--n));
+  width:min(92%,calc(720px*var(--n)));margin:0 auto;display:flex;flex-direction:column;
+  padding:calc(110px*var(--n)) 0 calc(26px*var(--n));
 }
-body.m .c-wrap{padding-left:16px;padding-right:16px}
-.c-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.eyebrow{color:#8C8F9A;font-size:max(11px,calc(14px*var(--n)));font-weight:500;text-transform:uppercase;letter-spacing:.12em}
-.c-head{font-size:calc(var(--mfs)*.9);font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-top:.4em}
-.c-head .row{display:block}
-.c-head .g{color:#6E7180}
-.c-head .w{display:inline-block;white-space:nowrap}
-.c-sub{font-size:max(15px,calc(18px*var(--n)));font-weight:400;line-height:1.45;color:#A9ACB6;max-width:36ch;margin-top:calc(28px*var(--n))}
-.c-links{display:flex;flex-wrap:wrap;gap:calc(28px*var(--n));margin-top:calc(36px*var(--n));font-size:max(15px,calc(18px*var(--n)))}
+body.m .c-wrap{width:auto;flex:1;margin:0 16px}
+.c-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6vh 0}
+.c-block{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%}
+/* soft veil so the text stays readable over the butterfly */
+.c-block::before{
+  content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(17,17,17,.7),rgba(17,17,17,0) 70%);
+}
+.c-head{margin-top:1.5em}
+.c-sub{font-size:max(15px,calc(16px*var(--n)));font-weight:400;line-height:1.5;color:var(--bgrey);max-width:36ch;margin-top:calc(24px*var(--n))}
+.c-links{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(18px*var(--n)) calc(28px*var(--n));
+  margin-top:calc(34px*var(--n));font-size:max(15px,calc(16px*var(--n)));
+}
 .c-link{display:inline-flex;align-items:center;gap:.55em;white-space:nowrap}
-.c-links a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;transition:opacity .2s}
-.c-links a:hover{opacity:.7}
-.ph{font-size:.68em;font-weight:500;letter-spacing:.02em;color:#DDAD95;border:1px dashed rgba(221,173,149,.6);border-radius:.35em;padding:.18em .5em}
+.c-links a:not(.btn){color:var(--paper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;transition:color .2s}
+.c-links a:not(.btn):hover{color:var(--sparkle)}
+#deep .btn{background:var(--paper);color:var(--ink);font-size:max(15px,calc(15px*var(--n)));min-height:40px}
+#deep .btn:hover{background:var(--sparkle)}
+#deep .btn svg{width:max(14px,calc(16px*var(--n)));height:max(14px,calc(16px*var(--n)))}
+.ph{font-size:.72em;font-weight:500;letter-spacing:.02em;color:var(--dsand);border:1px dashed rgba(195,179,161,.6);border-radius:.35em;padding:.18em .5em}
 .c-foot{
   display:flex;justify-content:space-between;align-items:center;gap:16px;
-  font-size:max(11px,calc(13px*var(--n)));color:#6E7180;padding-top:calc(40px*var(--n));
+  font-size:max(12px,calc(13px*var(--n)));color:var(--bgrey);
+  border-top:1px solid var(--hair);padding-top:calc(22px*var(--n));
 }
 .c-foot a{transition:color .2s}
-.c-foot a:hover{color:#fff}
-.rv{opacity:0;transform:translateY(8px);transition:opacity .5s var(--eo),transform .5s var(--eo);transition-delay:calc(var(--j)*.1s)}
-#contact.on .rv{opacity:1;transform:none}
+.c-foot a:hover{color:var(--sparkle)}
 
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
@@ -379,7 +437,9 @@ body.m .c-wrap{padding-left:16px;padding-right:16px}
   .rv{opacity:1;transform:none;transition:none}
   .card-face{transition:none}
   .faq-row{opacity:1;transform:none;transition:none}
-  .faq-a,.faq-q svg{transition:none}
+  .faq-a,.faq-q,.faq-q svg{transition:none}
+  .zh .w{opacity:1;transform:none;filter:none;transition:none}
+  .fly-m video{display:none}
 }
 </style>
 </head>
@@ -488,32 +548,44 @@ body.m .c-wrap{padding-left:16px;padding-right:16px}
   </div>
 </section>
 
+<section id="deep" aria-label="FAQ and contact">
+  <div class="deep-bg" aria-hidden="true">
+    <div class="fly"><div class="fly-m">
+      <img src="assets/butterfly_still.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" width="1600" height="900" tabindex="-1"></video>
+    </div></div>
+  </div>
+  <div class="deep-content">
 <section id="faq">
   <div class="f-wrap">
-    <p class="eyebrow">FAQ</p>
-    <h2 class="f-head"><span>Questions you'd ask</span> <span class="g">in an interview.</span></h2>
+    <p class="eyebrow rv">FAQ</p>
+    <h2 class="zh f-head" aria-label="Questions you'd ask in an interview.">
+      <span class="pin" aria-hidden="true" style="top:-.95em;left:0"><span class="zlab pop" style="--bg-l:var(--mist);--r:-6deg">good questions</span></span>
+      <span class="row" aria-hidden="true"><span class="w">Questions</span> <span class="w">you'd</span> <span class="w">ask</span></span>
+      <span class="row g" aria-hidden="true"><span class="w">in</span> <span class="w">an</span> <span class="w">interview.</span></span>
+    </h2>
     <div class="faq-list">
-      <div class="faq-row open" style="--k:0">
-        <h3><button class="faq-q" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span>Where have you worked?</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+      <div class="faq-row">
+        <h3><button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>Where have you worked?</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
         <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>I'm a Design Lead at Telesure Investment Holdings (TIH), where I lead pre-login and sales design across five insurance brands: Auto &amp; General, Budget Insurance, First for Women, Dial Direct and Virseker. Before that, I consulted as a Product Designer through IQbusiness and iOCO, working with large-scale organisations including Standard Bank, Nedbank, Old Mutual, Santam, Toyota and EOH.</p></div></div>
       </div>
-      <div class="faq-row" style="--k:1">
+      <div class="faq-row">
         <h3><button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>Do you manage a design team?</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
         <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Yes. I lead five designers across four verticals and work closely with product owners, business analysts and an external development team. My role covers the full span: setting design direction, reviewing and critiquing work, mentoring, and taking ideas to executive level for approval.</p></div></div>
       </div>
-      <div class="faq-row" style="--k:2">
+      <div class="faq-row">
         <h3><button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>What is your leadership philosophy?</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
         <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Lead the person, not the role. Moving from designer to manager taught me that people are driven by different things: some by craft, some by growth, some by stability, some by the team itself. I work out what drives each designer and lead them accordingly. On the work itself, I frame the problem fully before anyone designs a solution.</p></div></div>
       </div>
-      <div class="faq-row" style="--k:3">
+      <div class="faq-row">
         <h3><button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Are you proficient in AI design?</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
         <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Yes, in practice, not just in theory. I researched and selected the generative AI tooling for our brands (including a legal review that ruled one platform out), wrote the master prompt our teams now use to produce on-brand imagery, and trained colleagues to use it. I also prototype with AI tools to test ideas quickly. The approach has since been approved across all five TIH brands.</p></div></div>
       </div>
-      <div class="faq-row" style="--k:4">
+      <div class="faq-row">
         <h3><button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Have you studied further in design?</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
         <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>My degree is a B.Com in Finance, Business Management and Economics, which is why I think about design in business terms. I completed the Strategic Business Consulting programme at GIBS in 2024, and I'm starting a Master's in Design Leadership in 2027.</p></div></div>
       </div>
-      <div class="faq-row" style="--k:5">
+      <div class="faq-row">
         <h3><button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>What do you consider your strengths?</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
         <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Three things. <strong>Systems thinking:</strong> I build things that scale, like a block library that lets five brands ship distinctive pages without starting from scratch. <strong>Making the case:</strong> I turn research into business arguments that win executive buy-in, up to CEO level. <strong>Making knowledge shared:</strong> I build methods and documentation so the team doesn't depend on me.</p></div></div>
       </div>
@@ -524,23 +596,28 @@ body.m .c-wrap{padding-left:16px;padding-right:16px}
 <section id="contact">
   <div class="c-wrap">
     <div class="c-main">
-      <p class="eyebrow rv" style="--j:0">Contact</p>
-      <h2 class="c-head" aria-label="Let's build something that scales.">
-        <span class="row" aria-hidden="true"><span class="w">Let's</span> <span class="w">build</span> <span class="w">something</span></span>
-        <span class="row g" aria-hidden="true"><span class="w">that</span> <span class="w">scales.</span></span>
-      </h2>
-      <p class="c-sub rv" style="--j:1">Open to Design Lead and Head of Design conversations. I usually reply within a day.</p>
-      <!-- PLACEHOLDER: replace [EMAIL], [LINKEDIN URL] and [CV URL], then delete the .ph tags -->
-      <div class="c-links rv" style="--j:2">
-        <span class="c-link"><a href="mailto:[EMAIL]">Email</a><span class="ph">[EMAIL]</span></span>
-        <span class="c-link"><a href="[LINKEDIN URL]" target="_blank" rel="noopener">LinkedIn</a><span class="ph">[LINKEDIN URL]</span></span>
-        <span class="c-link"><a href="[CV URL]" target="_blank" rel="noopener">CV (PDF)</a><span class="ph">[CV URL]</span></span>
+      <div class="c-block">
+        <p class="eyebrow rv">Contact</p>
+        <h2 class="zh c-head" aria-label="Let's build something that scales.">
+          <span class="pin" aria-hidden="true" style="top:-.95em;left:0"><span class="zlab pop" style="--bg-l:var(--dsand);--r:4deg">say hello</span></span>
+          <span class="row" aria-hidden="true"><span class="w">Let's</span> <span class="w">build</span> <span class="w">something</span></span>
+          <span class="row g" aria-hidden="true"><span class="w">that</span> <span class="w">scales.</span></span>
+        </h2>
+        <p class="c-sub rv late">Open to Design Lead and Head of Design conversations. I usually reply within a day.</p>
+        <!-- PLACEHOLDER: replace [EMAIL], [LINKEDIN URL] and [CV URL], then delete the .ph tags -->
+        <div class="c-links rv late">
+          <span class="c-link"><a class="btn" href="mailto:[EMAIL]">Email<svg aria-hidden="true"><use href="#arrow"/></svg></a><span class="ph">[EMAIL]</span></span>
+          <span class="c-link"><a href="[LINKEDIN URL]" target="_blank" rel="noopener">LinkedIn</a><span class="ph">[LINKEDIN URL]</span></span>
+          <span class="c-link"><a href="[CV URL]" target="_blank" rel="noopener">CV (PDF)</a><span class="ph">[CV URL]</span></span>
+        </div>
       </div>
     </div>
-    <div class="c-foot rv" style="--j:3">
+    <div class="c-foot rv late">
       <span>© 2026 Yasser Bodiat</span>
       <a href="#top" data-go="top">Back to top ↑</a>
     </div>
+  </div>
+</section>
   </div>
 </section>
 </main>
@@ -594,14 +671,14 @@ const buildRest = [$('.b-shell'), ...$$('.b-slot').filter(el => !el.contains(b1)
 const LOOSE = [['#s6', .85, .75, 9, .66, .72], ['#s3', .95, -.55, 14, .70, .76], ['#s4', -1.05, .55, -10, .74, .80]]
   .map(([id, dx, dy, r, p0, p1]) => ({ slot: $(id), blk: $(id + ' .blk'), dx, dy, r, p0, p1 }));
 const manifesto = $('#manifesto'), track = $('.track'), faq = $('#faq'), contact = $('#contact');
+const deep = $('#deep'), fly = $('.fly'), flyVideo = $('.fly video');
+const fHead = $('.f-head'), cHead = $('.c-head'), faqRows = $$('.faq-row');
+const themeMeta = $('meta[name="theme-color"]');
+const FLY_SRC = 'assets/butterfly_web.mp4';
 const navLinks = $$('.links a');
 navLinks.forEach((a, i) => a.style.setProperty('--i', i));
 $$('.w', processEl).forEach((el, i) => el.style.setProperty('--i', i));   // word i starts at i × 0.11 s
-const contactWords = $$('.c-head .w');
-{ let ci = 0;
-  contactWords.forEach(el => {
-    el.innerHTML = [...el.textContent].map(c => `<span class="ch" style="--d:${ci++ * 35}ms">${c}</span>`).join('');
-  }); }
+$$('.zh').forEach(h => $$('.w', h).forEach((el, i) => el.style.setProperty('--i', i)));   // same recipe on the dark headlines
 
 /* ───────────── hero headline: characters + pixel icons ───────────── */
 const TEXT = 'Yasser Bodiat';
@@ -725,6 +802,7 @@ const units = $$('.w, .pop', track).map(el => ({ el, x: 0, on: false }));
 /* ───────────── layout / scaling ───────────── */
 let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, bw = 302, hfs = 106, ic = 66, navH = 86;
 let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0, faqTop = 0, contactTop = 0;
+let deepTop = 0, deepH = 0, fHeadTop = 0, cHeadTop = 0, rowTops = [], flyF = [0, 0, 1, 0], flyC = [0, 0, 1, 0];
 let diveS = 10, diveDy = 0;
 let charOff = [];
 const step = R => 2 * Math.asin(Math.min(1, 1.05 * cw / (2 * R)));
@@ -772,6 +850,14 @@ function layout() {
   set('--u', u + 'px'); set('--n', n);
   set('--hfs', hfs + 'px'); set('--ic', ic + 'px');
   set('--pfs', pfs + 'px'); set('--sfs', sfs + 'px'); set('--mfs', mfs + 'px'); set('--bw', bw + 'px');
+  set('--flyh', (mobile ? W * 1.0125 : Math.min(H * .92, W * .56)) + 'px');
+  // butterfly poses: [x, y, scale, opacity] of the box centre
+  flyF = mobile ? [W * .5, H * .34, 1, .38] : [W * .74, H * .52, 1, .9];
+  flyC = mobile ? [W * .5, H * .5, 1.15, .38] : [W * .5, H * .5, 1.22, .5];
+  if (reduced) {      // the still rests at the FAQ pose: no bob, no glide, no video
+    fly.style.transform = `translate3d(${flyF[0]}px,${flyF[1]}px,0) translate(-50%,-50%)`;
+    fly.style.opacity = mobile ? .3 : .5;
+  }
   cardsEl.style.setProperty('--cw', cw);
 
   // card poses: [x, y, rotation°, scale, opacity]
@@ -842,6 +928,15 @@ function measureSections() {
   manTop = m.top + scrollY; manH = m.height;
   faqTop = faq.getBoundingClientRect().top + scrollY;
   contactTop = contact.getBoundingClientRect().top + scrollY;
+  deepTop = docTop(deep); deepH = deep.offsetHeight;
+  fHeadTop = docTop(fHead); cHeadTop = docTop(cHead);
+  rowTops = faqRows.map(docTop);
+}
+// page position that ignores transforms, so a row measured mid-reveal is not 8px off
+function docTop(el) {
+  let y = 0;
+  while (el) { y += el.offsetTop; el = el.offsetParent; }
+  return y;
 }
 
 /* ───────────── hero: icon-to-letter morph ───────────── */
@@ -969,6 +1064,19 @@ $$('[data-go]').forEach(a => a.addEventListener('click', e => {
 /* ───────────── frame loop ───────────── */
 const T0 = performance.now();
 let last = T0, skyP = 0, heroDone = false, section = 'home', contactOn = false, faqOn = false;
+let flyE = 0, flyG = 0, flySet = false, flyWant = false, flyT0 = 0, dark = false;
+const rowOn = faqRows.map(() => false);
+flyVideo.muted = true;
+flyVideo.addEventListener('playing', () => { if (!flyT0) flyT0 = performance.now(); });
+
+// dark nav, the page behind the page (overscroll) and the phone's browser bar switch in the same frame
+function setDark(on) {
+  if (on === dark) return;
+  dark = on;
+  body.classList.toggle('dark-nav', on);
+  root.style.background = on ? '#111111' : '#F1ECEA';
+  themeMeta.content = on ? '#111111' : '#F1ECEA';
+}
 
 function setSection(s) {
   if (s === section) return;
@@ -1074,7 +1182,7 @@ function frame(now) {
       const restO = 1 - seg(q, .30, .60);
       for (const el of buildRest) { el.style.opacity = restO; el.style.visibility = restO <= 0 ? 'hidden' : 'visible'; }
       const cm = seg(q, .40, .85);
-      b1.style.background = `rgb(${Math.round(lerp(31, 18, cm))},${Math.round(lerp(42, 20, cm))},${Math.round(lerp(68, 27, cm))})`;
+      b1.style.background = `rgb(${Math.round(lerp(31, 17, cm))},${Math.round(lerp(42, 17, cm))},${Math.round(lerp(68, 17, cm))})`;
       b1.style.boxShadow = restO < 1 ? `0 ${(bw * .02).toFixed(2)}px ${(bw * .047).toFixed(2)}px rgba(31,36,48,${(.12 * restO).toFixed(3)})` : '';
       const wordsO = 1 - seg(q, .20, .50);
       for (const el of skyWords) el.style.opacity = wordsO;
@@ -1095,30 +1203,63 @@ function frame(now) {
 
     const mid = real + H * .5;
     setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= manTop ? '' : p >= .2 ? 'cases' : 'home');
-    body.classList.toggle('dark-nav', p > .985 || real >= manTop - navH * .5);
+    setDark(p > .985 || real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real + navH >= faqTop);
   } else {
     const mid = real + H * .5;
-    body.classList.toggle('dark-nav', real >= manTop - navH * .5);
+    setDark(real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real >= manTop - navH * .5);
     setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= manTop ? ''
       : processEl.getBoundingClientRect().top <= H * .6 ? 'cases' : 'home');
     // no dive: the sky panel cross-fades to the dark colour as it scrolls away
     skyFade.style.opacity = seg(-sky.getBoundingClientRect().top, H * .3, H * .9);
   }
-  // FAQ: rows reveal once the section is 25% in view
-  if (!faqOn && real >= faqTop - H * .75) { faqOn = true; faq.classList.add('on'); }
-  // contact: reveal once the section is 30% in view
-  if (!contactOn && real >= contactTop - H * .7) {
-    contactOn = true;
-    contact.classList.add('on');
-    contactWords.forEach(el => el.classList.add('on'));
+  // ── the deep: butterfly pinned behind FAQ and Contact (dark above, so no colour transition here) ──
+  const zoneOn = sy + H > deepTop && sy < deepTop + deepH;
+  if (!reduced) {
+    const k = 1 - Math.pow(1 - .09, dt / 16.67);
+    const eT = clamp((sy - (deepTop - H)) / H), gT = clamp((sy - (contactTop - H)) / H);
+    flyE += (eT - flyE) * k; if (Math.abs(eT - flyE) < .0005) flyE = eT;
+    flyG += (gT - flyG) * k; if (Math.abs(gT - flyG) < .0005) flyG = gT;
+    if (zoneOn || flyE > 0) {
+      const a = eInOut(seg(flyE, .35, 1)), g = eGlide(flyG);      // enters like the sky plate, glides FAQ pose → Contact pose
+      const bob = Math.sin(now / 1000 * 1.6) * 6 * n;
+      fly.style.transform = `translate3d(${lerp(flyF[0], flyC[0], g).toFixed(2)}px,${(lerp(flyF[1], flyC[1], g) + bob).toFixed(2)}px,0) translate(-50%,-50%) scale(${(lerp(flyF[2], flyC[2], g) * lerp(1.18, 1, a)).toFixed(4)})`;
+      fly.style.opacity = (lerp(flyF[3], flyC[3], g) * a).toFixed(3);
+    }
+    // video: loaded when the zone is within one viewport, plays only while the zone is on screen
+    if (!flySet && sy > deepTop - 2 * H && sy < deepTop + deepH + H) { flySet = true; flyVideo.src = FLY_SRC; }
+    if (flySet && zoneOn !== flyWant) {
+      flyWant = zoneOn;
+      if (zoneOn) { const pr = flyVideo.play(); if (pr) pr.catch(() => {}); } else flyVideo.pause();
+    }
+    if (flyT0) {
+      // fades in over the still, and fades back to the still (frame 1) in the last 0.6 s so the loop has no jump
+      const d = flyVideo.duration, left = d ? d - flyVideo.currentTime : 9;
+      flyVideo.style.opacity = (seg(now - flyT0, 0, 1200) * (1 - eInOut(seg(left, .6, 0)))).toFixed(3);
+    }
+  }
+  // headlines: words reveal once; the label pops 120 ms later; the rest of the block follows
+  const line = sy + H * (mobile ? .92 : .86);
+  if (!faqOn && fHeadTop < line) { faqOn = true; revealZone(faq, fHead); }
+  if (!contactOn && cHeadTop < line) { contactOn = true; revealZone(contact, cHead); }
+  // FAQ rows: fade and rise as each crosses 90% of the viewport; rows crossing in the same frame stagger by 70 ms
+  let batch = 0;
+  for (let i = 0; i < faqRows.length; i++) {
+    if (rowOn[i] || rowTops[i] > sy + H * .9) continue;
+    rowOn[i] = true;
+    faqRows[i].style.transitionDelay = batch++ * 70 + 'ms';
+    faqRows[i].classList.add('in');
   }
   requestAnimationFrame(frame);
 }
+function revealZone(sec, head) {
+  sec.classList.add('on'); $('.f-wrap, .c-wrap', sec).classList.add('on');
+  head.classList.add('on');
+  $('.pop', head).classList.add('on');
+}
 
 /* ───────────── FAQ accordion: one row open at a time ───────────── */
-const faqRows = $$('.faq-row');
 faqRows.forEach((row, i) => $('.faq-q', row).addEventListener('click', () => {
   const open = !row.classList.contains('open');
   faqRows.forEach((r, j) => {
@@ -1127,7 +1268,11 @@ faqRows.forEach((row, i) => $('.faq-q', row).addEventListener('click', () => {
     $('.faq-q', r).setAttribute('aria-expanded', on ? 'true' : 'false');
   });
 }));
-if ('ResizeObserver' in window) new ResizeObserver(() => measureSections()).observe(faq);   // rows opening move the sections below
+// rows opening or closing change the page height: re-measure every section and keep the smooth-scroll target in range
+if ('ResizeObserver' in window) new ResizeObserver(() => {
+  measureSections();
+  ty = clamp(ty, 0, maxScroll());
+}).observe(deep);
 
 /* ───────────── boot ───────────── */
 layout();
