@@ -54,12 +54,9 @@ h1,h2,p{margin:0}
 .nav{
   position:fixed;left:0;right:0;top:0;z-index:50;
   height:calc(86px*var(--n));padding:0 calc(40px*var(--n));
-  display:flex;align-items:center;justify-content:space-between;pointer-events:none;
+  display:flex;align-items:center;justify-content:flex-end;pointer-events:none;
 }
 .nav>*{pointer-events:auto}
-.logo{display:block;width:calc(46px*var(--n));height:calc(46px*var(--n));color:var(--ink);transition:color .35s;
-  animation:fadeIn .2s var(--eo) .15s both}
-.logo svg{display:block;width:100%;height:100%}
 .links{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   display:flex;gap:calc(28px*var(--n));
@@ -87,7 +84,6 @@ h1,h2,p{margin:0}
   background:linear-gradient(to bottom,var(--deep) 58%,rgba(17,17,17,0));opacity:0;transition:opacity .3s;
 }
 body.nav-veil .nav::before{opacity:1}      /* keeps scrolling text from showing through the nav */
-body.dark-nav .logo{color:var(--paper)}
 body.dark-nav .links a{color:#8C8F9A}
 body.dark-nav .links a:hover,body.dark-nav .links a.cur{color:var(--paper)}
 body.dark-nav .nav .btn{background:var(--paper);color:var(--ink)}
@@ -418,7 +414,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
-  .logo,.links a,.nav .btn{animation:none}
+  .links a,.nav .btn{animation:none}
   #story,#manifesto{height:auto}
   .stage{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column}
   .cards{position:relative;inset:auto;order:0;height:100vh;height:100svh;overflow:hidden}
@@ -469,13 +465,6 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 </svg>
 
 <nav class="nav" aria-label="Primary">
-  <a class="logo" href="#top" data-go="top" aria-label="Yasser Bodiat — home">
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="12.5" r="8.5" fill="currentColor"/>
-      <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="currentColor"/>
-      <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
-    </svg>
-  </a>
   <div class="links">
     <a href="#top" data-go="top" data-sec="home" class="cur">Home</a>
     <a href="#case-studies" data-go="cases" data-sec="cases">Case Studies</a>
@@ -604,10 +593,10 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
           <span class="row g" aria-hidden="true"><span class="w">that</span> <span class="w">scales.</span></span>
         </h2>
         <p class="c-sub rv late">Open to Design Lead and Head of Design conversations. I usually reply within a day.</p>
-        <!-- PLACEHOLDER: replace [EMAIL], [LINKEDIN URL] and [CV URL], then delete the .ph tags -->
+        <!-- PLACEHOLDER: replace [CV URL], then delete its .ph tag -->
         <div class="c-links rv late">
-          <span class="c-link"><a class="btn" href="mailto:[EMAIL]">Email<svg aria-hidden="true"><use href="#arrow"/></svg></a><span class="ph">[EMAIL]</span></span>
-          <span class="c-link"><a href="[LINKEDIN URL]" target="_blank" rel="noopener">LinkedIn</a><span class="ph">[LINKEDIN URL]</span></span>
+          <span class="c-link"><a class="btn" href="mailto:yasserbodiat@gmail.com">yasserbodiat@gmail.com<svg aria-hidden="true"><use href="#arrow"/></svg></a></span>
+          <span class="c-link"><a href="https://www.linkedin.com/in/yasserbodiat-tih" target="_blank" rel="noopener">LinkedIn</a></span>
           <span class="c-link"><a href="[CV URL]" target="_blank" rel="noopener">CV (PDF)</a><span class="ph">[CV URL]</span></span>
         </div>
       </div>
@@ -724,7 +713,7 @@ const GLYPHS = {
   nodes: [70, 50, `<path d="M12 38 L35 12 L58 38"/><circle cx="12" cy="38" r="7" fill="currentColor" stroke="none"/><circle cx="35" cy="12" r="7" fill="currentColor" stroke="none"/><circle cx="58" cy="38" r="7" fill="currentColor" stroke="none"/>`]
 };
 const DESIGNS = [
-  { n: '01', bg: '#1F2A44', fg: '#FFFFFF', tag: 'Case study', glyph: 'progress', name: 'Sales journey redesign',
+  { n: '01', bg: '#1F2A44', fg: '#FFFFFF', tag: 'Case study', glyph: 'progress', name: 'Sales journey redesign', page: 'sales.html',
     title: 'Sales journey<br>redesign', proof: '−66% steps · CEO-approved', label: 'case study 01' },
   { n: '02', bg: '#E6D3BE', fg: '#1F2430', tag: 'Case study', glyph: 'blocks', name: '100 Blocks design system',
     title: '100 Blocks<br>design system', proof: '5 brands, 1 language', label: 'case study 02' },
@@ -738,7 +727,7 @@ const cards = Array.from({ length: NC }, (_, i) => {
   const d = DESIGNS[i % NF], [gw, gh, shapes] = GLYPHS[d.glyph];
   const el = document.createElement('a');
   el.className = 'card';
-  el.href = '#case-' + d.n;               // temporary: Step 3 points this at the case-study page
+  el.href = d.page || '#case-' + d.n;     // temporary for cards without a page yet
   el.dataset.case = d.n;
   el.style.setProperty('--kb', d.bg);
   el.style.setProperty('--kc', d.fg);
@@ -1286,6 +1275,9 @@ if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => { layout(); if (heroDone) heroUpdate(99); });
 }
 addEventListener('load', () => { layout(); if (heroDone) heroUpdate(99); });
+// arriving from a case-study page with #case-studies, #faq or #contact: land on that part of the story
+const hashGo = { '#case-studies': 'cases', '#faq': 'faq', '#contact': 'contact' }[location.hash];
+if (hashGo) addEventListener('load', () => requestAnimationFrame(() => jump(targets[hashGo]())));
 requestAnimationFrame(frame);
 })();
 </script>

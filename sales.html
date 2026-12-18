@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sales Journeys — Case study — Yasser Bodiat</title>
+<meta name="description" content="Sales Journeys: a new way to buy car and home insurance online. An approved proof of concept, going live in 2027.">
+<meta property="og:title" content="Sales Journeys — Case study — Yasser Bodiat">
+<meta property="og:description" content="A new way to buy car and home insurance online. An approved proof of concept, going live in 2027.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F1ECEA">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/*
+  SALES CASE STUDY — "TL;DR" summary (proof of concept)
+  Text in [SQUARE BRACKETS], and the copy marked PLACEHOLDER in the script, is
+  placeholder content. Search for "PLACEHOLDER" to find each piece.
+  The voice note is real: assets/voice-note.mp3.
+  The sizing function, tokens, easings and word reveal are copied from index.html.
+*/
+@font-face{
+  font-family:"Inter";
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{
+  --bg:#F1ECEA; --ink:#1F2430; --muted:#938B90; --subg:#5B5A62; --hover:#2E3546;
+  /* this section only */
+  --card:#F8F5F2; --card-line:rgba(31,36,48,.06);
+  --card-shadow:0 1px 2px rgba(31,36,48,.04),0 8px 24px rgba(31,36,48,.05);
+  --trk:rgba(31,36,48,.06); --live:#6FAE8A;
+  --muted-s:#676166;        /* muted, darkened for small text so it passes 4.5:1 on the cards */
+  /* sizes below are overwritten by the script on load and on resize */
+  --n:1; --tfs:48px;
+  --eo:cubic-bezier(.215,.61,.355,1); --glide:cubic-bezier(.25,.75,.2,1); --inout:cubic-bezier(.65,0,.35,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);overflow-x:clip;-webkit-text-size-adjust:100%}
+body{
+  margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ───────────── Nav (same as the home page) ───────────── */
+.nav{
+  position:fixed;left:0;right:0;top:0;z-index:50;
+  height:calc(86px*var(--n));padding:0 calc(40px*var(--n));
+  display:flex;align-items:center;justify-content:flex-end;pointer-events:none;
+}
+.nav>*{pointer-events:auto}
+.links{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;gap:calc(28px*var(--n));
+  font-size:calc(15px*var(--n));font-weight:400;letter-spacing:-.005em;white-space:nowrap;
+}
+.links a{color:var(--muted);transition:color .25s}
+.links a:hover,.links a.cur{color:var(--ink)}
+.btn{
+  display:inline-flex;align-items:center;gap:calc(8px*var(--n));white-space:nowrap;
+  height:calc(42px*var(--n));min-height:38px;padding:0 calc(20px*var(--n)) 0 calc(16px*var(--n));
+  border-radius:calc(12px*var(--n));background:var(--ink);color:var(--bg);
+  font-size:max(13px,calc(15px*var(--n)));font-weight:500;transition:background .25s;
+}
+.btn:hover{background:var(--hover)}
+.btn svg{width:max(14px,calc(16px*var(--n)));height:max(14px,calc(16px*var(--n)));flex:none;transform:scaleX(-1)}
+.nav::before{
+  content:"";position:absolute;left:0;right:0;top:0;bottom:-20px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,var(--bg) 55%,rgba(241,236,234,0));
+}
+@media (max-width:819px){.links{display:none}}
+
+/* ───────────── TL;DR: layout ───────────── */
+#tldr{background:var(--bg);padding:calc(96px*var(--n)) calc(40px*var(--n)) calc(72px*var(--n))}
+body.m #tldr{padding:72px 16px 48px}
+.tl-wrap{max-width:calc(1360px*var(--n));margin:0 auto}
+.tl-head{display:flex;gap:calc(36px*var(--n));align-items:flex-start}
+body.m .tl-head{flex-direction:column;gap:20px}
+.tile{
+  flex:none;width:calc(112px*var(--n));height:calc(112px*var(--n));border-radius:calc(22px*var(--n));
+  background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;
+  font-size:calc(40px*var(--n));font-weight:560;letter-spacing:-.03em;line-height:1;
+}
+body.m .tile{width:72px;height:72px;border-radius:14px;font-size:26px}
+.tl-text{flex:1;min-width:0}
+body.m .tl-text{width:100%}
+.tl-h{font-size:var(--tfs);font-weight:560;letter-spacing:-.035em;line-height:1.1;color:var(--ink);max-width:24em}
+.tl-h .g{color:var(--muted)}
+.tl-h .w{display:inline-block}
+.role{font-size:max(15px,calc(18px*var(--n)));font-weight:400;color:var(--subg);margin-top:calc(14px*var(--n));line-height:1.35}
+.ctl{display:flex;flex-wrap:wrap;gap:calc(14px*var(--n));margin-top:calc(24px*var(--n))}
+body.m .ctl{gap:10px}
+
+/* ───────────── Voice note ───────────── */
+.vn{
+  display:flex;align-items:center;gap:calc(12px*var(--n));
+  width:min(100%,calc(520px*var(--n)));height:calc(52px*var(--n));min-height:46px;
+  border-radius:calc(26px*var(--n));background:#FBF9F7;border:1px solid var(--card-line);box-shadow:var(--card-shadow);
+  padding:0 calc(18px*var(--n)) 0 calc(8px*var(--n));
+}
+body.m .vn{width:100%;border-radius:26px;padding:0 16px 0 6px;gap:10px}
+.vn-btn{
+  flex:none;width:calc(36px*var(--n));height:calc(36px*var(--n));min-width:34px;min-height:34px;border-radius:50%;
+  background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;transition:background .25s;
+  position:relative;
+}
+.vn-btn::after{content:"";position:absolute;inset:-4px}      /* a hit area of at least 38px */
+.vn-btn:hover{background:var(--hover)}
+.vn-btn svg{width:max(12px,calc(14px*var(--n)));height:max(12px,calc(14px*var(--n)))}
+.vn-btn .i-pause,.vn.playing .vn-btn .i-play{display:none}
+.vn.playing .vn-btn .i-pause{display:block}
+.vn-wave{
+  position:relative;flex:1;min-width:0;align-self:stretch;cursor:pointer;touch-action:pan-y;border-radius:8px;
+  -webkit-user-select:none;user-select:none;
+}
+.vn-bars{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;color:rgba(31,36,48,.28);pointer-events:none}
+.vn-bars.pl{color:var(--ink);clip-path:inset(0 100% 0 0)}
+.vn-bars i{
+  flex:none;width:max(1.5px,calc(2px*var(--n)));border-radius:99px;background:currentColor;
+  height:max(2px,calc((3px + 21px*var(--h,.4))*var(--n)));
+}
+body.m .vn-bars i{height:calc(3px + 19px*var(--h,.4))}
+.vn-time{flex:none;font-size:max(12px,calc(13px*var(--n)));font-weight:400;color:var(--muted-s);font-variant-numeric:tabular-nums;min-width:2.2em;text-align:right}
+.pill{
+  display:inline-flex;align-items:center;gap:calc(10px*var(--n));
+  height:calc(52px*var(--n));min-height:46px;border-radius:calc(26px*var(--n));border:1px solid var(--card-line);
+  padding:0 calc(20px*var(--n));font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);white-space:nowrap;
+}
+body.m .pill{border-radius:26px;padding:0 16px}
+.pill i{width:max(7px,calc(8px*var(--n)));height:max(7px,calc(8px*var(--n)));border-radius:50%;background:var(--live);flex:none}
+.tr-btn{
+  display:inline-flex;align-items:center;min-height:38px;margin-top:calc(8px*var(--n));
+  font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--muted-s);
+}
+.tr-btn:hover{text-decoration:underline;text-underline-offset:.2em}
+.tr{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--glide),visibility 0s .45s}
+.tr.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.tr>div{overflow:hidden;min-height:0}
+.tr p{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);line-height:1.5;max-width:calc(520px*var(--n));margin-top:.7em}
+body.m .tr p{max-width:none}
+.tr p:first-child{margin-top:.2em}
+
+/* ───────────── Card grid ───────────── */
+.grid{margin-top:calc(56px*var(--n));display:flex;flex-direction:column;gap:calc(20px*var(--n))}
+.row{display:grid;gap:calc(20px*var(--n))}
+.row1{grid-template-columns:minmax(0,5fr) minmax(0,7fr) minmax(0,5fr);grid-auto-rows:minmax(max(230px,calc(264px*var(--n))),auto)}
+.row2{grid-template-columns:minmax(0,5fr) minmax(0,4.5fr) minmax(0,7.5fr);grid-auto-rows:minmax(max(220px,calc(248px*var(--n))),auto)}
+.stack .grid{margin-top:36px}
+.stack .row{grid-template-columns:minmax(0,1fr);gap:14px;grid-auto-rows:minmax(200px,auto)}
+.stack.two .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stack .row2{display:none}
+
+.tc{
+  position:relative;overflow:hidden;overflow:clip;display:flex;flex-direction:column;min-width:0;
+  background-color:var(--card);border:1px solid var(--card-line);border-radius:calc(20px*var(--n));
+  box-shadow:var(--card-shadow);padding:calc(20px*var(--n));
+  --c-text:var(--ink);--c-sub:var(--subg);--c-mut:var(--muted-s);--c-trk:var(--trk);--c-thumb:var(--ink);--c-thumbtext:var(--bg);
+  color:var(--c-text);
+  transition:box-shadow .3s,background-color .45s var(--inout),color .45s var(--inout);
+}
+.stack .tc{padding:16px;border-radius:18px}
+@media (hover:hover) and (pointer:fine){
+  .tc:hover{box-shadow:0 2px 4px rgba(31,36,48,.05),0 14px 34px rgba(31,36,48,.08)}
+}
+.lab{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:calc(6px*var(--n));
+  font-size:max(12px,calc(13px*var(--n)));font-weight:500;line-height:1.2;color:var(--c-sub);
+  background-color:var(--c-trk);border-radius:calc(8px*var(--n));padding:calc(5px*var(--n)) calc(10px*var(--n));
+  transition:background-color .45s var(--inout),color .45s var(--inout);
+}
+.stack .lab{border-radius:8px;padding:5px 10px;gap:6px}
+.lab svg{width:max(12px,calc(14px*var(--n)));height:max(12px,calc(14px*var(--n)));flex:none}
+.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.body{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:calc(16px*var(--n))}
+.stack .body{margin-top:14px}
+.foot{margin-top:auto;padding-top:calc(14px*var(--n))}
+.stack .foot{padding-top:16px}
+
+/* shared segmented control */
+.seg{
+  position:relative;display:flex;height:calc(40px*var(--n));min-height:38px;padding:calc(3px*var(--n));
+  border-radius:999px;background-color:var(--c-trk);transition:background-color .45s var(--inout);
+}
+.stack .seg{padding:3px}
+.seg-thumb{
+  position:absolute;left:calc(3px*var(--n));top:calc(3px*var(--n));bottom:calc(3px*var(--n));
+  border-radius:999px;background-color:var(--c-thumb);
+  transition:transform .45s var(--glide),background-color .45s var(--inout);
+}
+.stack .seg-thumb{left:3px;top:3px;bottom:3px}
+.seg button{
+  position:relative;z-index:1;flex:1 1 0;min-width:0;border-radius:999px;
+  font-size:max(12px,calc(13px*var(--n)));font-weight:500;color:var(--c-sub);white-space:nowrap;
+  transition:color .45s var(--glide);
+}
+.seg button[aria-checked="true"]{color:var(--c-thumbtext)}
+
+/* card 1: timeline */
+.t-name{font-size:max(19px,calc(22px*var(--n)));font-weight:560;letter-spacing:-.02em;line-height:1.2}
+.t-dates{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.3em}
+.t-detail{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.4;margin-top:.7em}
+.t-slider{position:relative;margin:0 max(26px,calc(28px*var(--n)));height:46px;cursor:pointer;touch-action:pan-y;border-radius:6px;-webkit-user-select:none;user-select:none}
+.t-slider::before{content:"";position:absolute;left:-26px;right:-26px;top:0;bottom:0}     /* the whole strip, labels included, is the hit area */
+.t-rail,.t-fill{position:absolute;left:0;right:0;top:11px;height:2px;border-radius:2px}
+.t-rail{background:var(--trk)}
+.t-fill{background:var(--ink);transform-origin:0 50%;transform:scaleX(.6667)}
+.t-stop{position:absolute;top:12px;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink)}
+.t-stop.planned{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--muted-s)}
+.t-carry{position:absolute;left:0;right:0;top:12px;height:0;transform:translateX(66.67%);pointer-events:none}
+.t-handle{
+  position:absolute;left:0;top:0;width:max(16px,calc(16px*var(--n)));height:max(16px,calc(16px*var(--n)));
+  margin:calc(max(16px,calc(16px*var(--n)))*-.5) 0 0 calc(max(16px,calc(16px*var(--n)))*-.5);
+  border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--card),0 2px 6px rgba(31,36,48,.25);
+}
+.t-lbl{position:absolute;top:26px;transform:translateX(-50%);font-size:max(11px,calc(11px*var(--n)));font-weight:500;color:var(--c-mut);white-space:nowrap;line-height:1.4}
+
+/* card 2: what they said */
+.q-body{
+  flex:1;margin-top:calc(12px*var(--n));display:grid;gap:0 calc(16px*var(--n));
+  grid-template-columns:min(calc(max(230px,calc(264px*var(--n))) - 84px*var(--n)),38%) minmax(0,1fr);
+  grid-template-rows:1fr auto;
+}
+.q-tile{
+  grid-row:1 / 3;align-self:start;width:100%;aspect-ratio:1;border-radius:calc(12px*var(--n));
+  display:flex;align-items:center;justify-content:center;background-color:#EFCEBE;color:var(--ink);
+  font-size:max(22px,calc(34px*var(--n)));font-weight:560;letter-spacing:-.03em;transition:background-color .45s linear;
+}
+.q-live{min-width:0}
+.q-quote{font-size:max(16px,calc(18px*var(--n)));font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.q-who{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.6em;line-height:1.35}
+.q-ctl{min-width:0;padding-top:calc(12px*var(--n))}
+.q-prog{display:flex;align-items:center;gap:12px}
+.q-rail{position:relative;flex:1;height:2px;border-radius:2px;background:var(--trk);overflow:hidden}
+.q-fill{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.q-count{font-size:max(12px,calc(13px*var(--n)));font-weight:400;color:var(--c-mut);font-variant-numeric:tabular-nums}
+.q-btns{display:flex;gap:4px;margin:6px 0 -6px -9px}
+.q-btns button{width:max(38px,calc(36px*var(--n)));height:max(38px,calc(36px*var(--n)));display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink)}
+.q-btns svg{width:max(16px,calc(18px*var(--n)));height:max(16px,calc(18px*var(--n)))}
+.q-btns .i-play,.q-btns .held .i-pause{display:none}
+.q-btns .held .i-play{display:block}
+.stack .q-body{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px 14px;margin-top:14px}
+.stack .q-live{display:contents}
+.stack .q-quote{grid-column:1 / 3;grid-row:1}
+.stack .q-tile{grid-column:1;grid-row:2;width:64px;border-radius:12px;font-size:22px}
+.stack .q-who{grid-column:2;grid-row:2;align-self:center;margin:0}
+.stack .q-ctl{grid-column:1 / 3;grid-row:3;padding-top:2px}
+
+/* card 3: at a glance */
+.g-fig{font-size:max(54px,calc(76px*var(--n)));font-weight:560;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.g-cap{font-size:max(15px,calc(16px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.35;margin-top:.5em}
+
+/* card 4: five brands */
+.b-h{font-size:max(20px,calc(24px*var(--n)));font-weight:560;letter-spacing:-.025em;line-height:1.2}
+.b-note{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.4;margin-top:.5em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{
+  height:calc(32px*var(--n));min-height:30px;position:relative;border-radius:999px;padding:0 calc(12px*var(--n));
+  font-size:max(12px,calc(13px*var(--n)));font-weight:500;color:var(--ink);white-space:nowrap;
+  border:1px solid rgba(31,36,48,.14);background-color:transparent;
+  transition:background-color .3s var(--inout),color .3s var(--inout),border-color .3s var(--inout);
+}
+.chips button::after{content:"";position:absolute;inset:-4px -1px}     /* hit area of at least 38px */
+.stack .chips button{padding:0 12px}
+
+/* card 5: the problem */
+.p-sent{font-size:max(20px,calc(24px*var(--n)));font-weight:500;line-height:1.25;letter-spacing:-.02em}
+.p-sent .w{display:inline-block}
+.p-sent .w.rw{animation:wordIn .55s var(--eo) both;animation-delay:calc(var(--i)*50ms)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.35em);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+#c5 .seg{width:max(180px,calc(190px*var(--n)));max-width:100%}
+#c5.aim{
+  background-color:var(--ink);
+  --c-text:#F1ECEA;--c-sub:#F1ECEA;--c-trk:rgba(241,236,234,.12);--c-thumb:#F1ECEA;--c-thumbtext:var(--ink);
+}
+#c5.aim .lab{background-color:rgba(241,236,234,.1)}
+#c5.aim .seg button[aria-checked="false"]{color:rgba(241,236,234,.78)}
+#c5.aim :focus-visible{outline-color:#F1ECEA}
+
+/* card 6: how I work */
+.s-title{font-size:max(24px,calc(30px*var(--n)));font-weight:560;letter-spacing:-.03em;line-height:1.15}
+.s-title .num{color:var(--c-mut);font-variant-numeric:tabular-nums;margin-right:.3em}
+.s-desc{font-size:max(15px,calc(16px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.45;margin-top:.5em;max-width:34em}
+
+/* ───────────── Entry (once) ───────────── */
+.js .tl-h .w{
+  opacity:0;transform:translateY(.35em);filter:blur(6px);
+  transition:opacity .55s var(--eo),transform .55s var(--eo),filter .55s var(--eo);
+  transition-delay:calc(var(--i)*.06s);
+}
+.js .rv{opacity:0;transform:translateY(8px);transition:opacity .5s var(--eo) .5s,transform .5s var(--eo) .5s}
+.js .tc{
+  opacity:0;transform:translateY(16px);
+  transition:opacity .6s var(--eo) var(--d,.7s),transform .6s var(--eo) var(--d,.7s),box-shadow .3s,background-color .45s var(--inout),color .45s var(--inout);
+}
+.js #tldr.on .tl-h .w{opacity:1;transform:none;filter:none}
+.js #tldr.on .rv,.js #tldr.on .tc{opacity:1;transform:none}
+
+/* ───────────── The long story (to come) ───────────── */
+#long{padding:0 calc(40px*var(--n)) calc(96px*var(--n))}
+body.m #long{padding:0 16px 64px}
+.long-in{
+  max-width:calc(1360px*var(--n));margin:0 auto;border-top:1px solid rgba(31,36,48,.1);padding-top:calc(28px*var(--n));
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);
+}
+.long-in a{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:38px}
+.long-in a:hover{color:var(--ink)}
+
+/* ───────────── Reduced motion ───────────── */
+@media (prefers-reduced-motion:reduce){
+  .js .tl-h .w,.js .rv,.js .tc{opacity:1;transform:none;filter:none;transition:none}
+  .tc,.lab,.seg,.seg-thumb,.seg button,.chips button,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
+  .p-sent .w.rw{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.6 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.5 2.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><rect x="3.2" y="2.4" width="3.4" height="11.2" rx="1" fill="currentColor"/><rect x="9.4" y="2.4" width="3.4" height="11.2" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M13 3.3v9.4a.5.5 0 0 1-.8.4L6 8.4a.5.5 0 0 1 0-.8l6.2-4.7a.5.5 0 0 1 .8.4z" fill="currentColor"/><path d="M3.6 3v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="M3 3.3v9.4a.5.5 0 0 0 .8.4L10 8.4a.5.5 0 0 0 0-.8L3.8 2.9a.5.5 0 0 0-.8.4z" fill="currentColor"/><path d="M12.4 3v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.3" y="3.3" width="11.4" height="10.4" rx="2.2"/><path d="M2.3 6.9h11.4M5.4 1.8v2.8M10.6 1.8v2.8"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 16 16"><path d="M6.6 4.2C4.3 5 3 6.8 3 9.4v2.4h3.6V8.6H5M13 4.2c-2.3.8-3.6 2.6-3.6 5.2v2.4H13V8.6h-1.6"/></symbol>
+  <symbol id="i-rise" viewBox="0 0 16 16"><path d="M2.3 11.6 6 7.9l2.5 2.5 5-5M10 5.2h3.6v3.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.3" y="2.3" width="4.6" height="4.6" rx="1.2"/><rect x="9.1" y="2.3" width="4.6" height="4.6" rx="1.2"/><rect x="2.3" y="9.1" width="4.6" height="4.6" rx="1.2"/><rect x="9.1" y="9.1" width="4.6" height="4.6" rx="1.2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 16 16"><path d="M3.8 14.2V2.4M3.8 2.9h8.6l-2.2 3 2.2 3H3.8"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.2 14 5.4 8 8.6 2 5.4zM2.2 8.4 8 11.5l5.8-3.1M2.2 11 8 14.1l5.8-3.1"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Primary">
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="index.html#case-studies" class="cur">Case Studies</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <a class="btn" href="index.html#case-studies"><svg aria-hidden="true"><use href="#arrow"/></svg>All case studies</a>
+</nav>
+
+<main>
+<section id="tldr" aria-label="Summary">
+  <div class="tl-wrap">
+
+    <header class="tl-head">
+      <!-- PLACEHOLDER: monogram, headline, role line and status text -->
+      <div class="tile" aria-hidden="true">SJ</div>
+      <div class="tl-text">
+        <h1 class="tl-h"><span class="s1">Sales Journeys — a new way to buy car and home insurance online.</span> <span class="s2 g">Going live in 2027.</span></h1>
+        <p class="role rv">Design Lead · 2024–2026 · team of 5 designers</p>
+
+        <div class="ctl rv">
+          <div class="vn" role="group" aria-label="Voice note">
+            <button class="vn-btn" type="button" aria-label="Play voice note">
+              <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
+              <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            </button>
+            <div class="vn-wave" role="slider" tabindex="0" aria-label="Voice note position" aria-valuemin="0" aria-valuemax="22" aria-valuenow="0" aria-valuetext="0:00 of 0:22">
+              <div class="vn-bars" aria-hidden="true"></div>
+              <div class="vn-bars pl" aria-hidden="true"></div>
+            </div>
+            <span class="vn-time" aria-hidden="true">0:22</span>
+            <audio id="vn-audio" src="assets/voice-note.mp3" preload="metadata"></audio>
+          </div>
+          <div class="pill"><i aria-hidden="true"></i>Going live in 2027</div>
+        </div>
+
+        <button class="tr-btn rv" type="button" aria-expanded="false" aria-controls="transcript">Read transcript</button>
+        <div class="tr" id="transcript"><div>
+          <p>This is a new way to buy car and home insurance online.</p>
+          <p>It started as a proposal: a redesigned journey, built to lift conversion and, with it, sales.</p>
+          <p>I designed a proof of concept to show it could work. The business backed it.</p>
+          <p>The new journeys go live in 2027, across all five of our insurance brands.</p>
+          <p>The full story is below.</p>
+        </div></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="row row1">
+
+        <!-- Card 1: Timeline -->
+        <article class="tc" id="c1">
+          <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Timeline</h2>
+          <div class="body">
+            <div class="t-text" aria-live="polite">
+              <p class="t-name">Approved</p>
+              <p class="t-dates">[DATES]</p>
+              <p class="t-detail">[DETAIL, max 70 chars]</p>
+            </div>
+            <div class="foot">
+              <div class="t-slider" role="slider" tabindex="0" aria-label="Project phase" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3" aria-valuetext="Approved">
+                <div class="t-rail"></div>
+                <div class="t-fill"></div>
+                <div class="t-stops" aria-hidden="true"></div>
+                <div class="t-carry"><div class="t-handle"></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: What they said -->
+        <article class="tc" id="c2">
+          <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>What they said</h2>
+          <div class="q-body">
+            <div class="q-tile" aria-hidden="true"><span>AB</span></div>
+            <div class="q-live" aria-live="off">
+              <p class="q-quote">[QUOTE 1, max 120 chars]</p>
+              <p class="q-who">[NAME · ROLE, max 48 chars]</p>
+            </div>
+            <div class="q-ctl">
+              <div class="q-prog"><div class="q-rail" aria-hidden="true"><div class="q-fill"></div></div><span class="q-count" aria-hidden="true">1 / 3</span></div>
+              <div class="q-btns">
+                <button type="button" class="q-prev" aria-label="Previous quote"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+                <button type="button" class="q-hold" aria-label="Pause quotes"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+                <button type="button" class="q-next" aria-label="Next quote"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: At a glance -->
+        <article class="tc" id="c3">
+          <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-rise"/></svg>At a glance</h2>
+          <div class="body">
+            <p class="g-fig" aria-hidden="true">2027</p>
+            <p class="g-cap" aria-hidden="true">when the new journeys go live</p>
+            <p class="sr g-sr" aria-live="polite">2027, when the new journeys go live</p>
+            <div class="foot">
+              <div class="seg" role="radiogroup" aria-label="Figure">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" role="radio" aria-checked="true">Launch</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1">Products</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1">Brands</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="row row2">
+        <!-- Card 4: Five brands -->
+        <article class="tc" id="c4">
+          <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Scale</h2>
+          <div class="body">
+            <p class="b-h">One journey, five brands.</p>
+            <p class="b-note" aria-live="polite">Tap a brand to see what changed for it.</p>
+            <div class="foot"><div class="chips" role="group" aria-label="Brands"></div></div>
+          </div>
+        </article>
+
+        <!-- Card 5: The problem -->
+        <article class="tc" id="c5">
+          <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><span class="p-lab">The problem</span></h2>
+          <div class="body">
+            <p class="p-sent" aria-live="polite">[TODAY SENTENCE, max 96 chars]</p>
+            <div class="foot">
+              <div class="seg" role="radiogroup" aria-label="View">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" role="radio" aria-checked="true">Today</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1">The aim</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: How I work -->
+        <article class="tc" id="c6">
+          <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>How I work</h2>
+          <div class="body">
+            <div class="s-text" aria-live="off">
+              <p class="s-title"><span class="num">01</span>Discover</p>
+              <p class="s-desc">[DESCRIPTION 01, max 150 chars]</p>
+            </div>
+            <div class="foot">
+              <div class="seg" role="radiogroup" aria-label="Step">
+                <span class="seg-thumb" aria-hidden="true"></span>
+                <button type="button" role="radio" aria-checked="true">Step 01</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1">Step 02</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1">Step 03</button>
+                <button type="button" role="radio" aria-checked="false" tabindex="-1">Step 04</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PLACEHOLDER: the long story goes here -->
+<section id="long" aria-label="The full story">
+  <div class="long-in">
+    <p>The full story is being written.</p>
+    <a href="index.html#case-studies">Back to all case studies</a>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ───────────── helpers (copied from index.html) ───────────── */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eOut = t => 1 - Math.pow(1 - t, 3);
+const EO = 'cubic-bezier(.215,.61,.355,1)', GLIDE = 'cubic-bezier(.25,.75,.2,1)';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement, body = document.body;
+const sec = $('#tldr'), row1 = $('.row1'), row2 = $('.row2');
+const C = [1, 2, 3, 4, 5, 6].map(i => $('#c' + i));
+
+/* ───────────── PLACEHOLDER content: replace with real copy (limits in the brief) ───────────── */
+const PHASES = [                                     // short ≤9, name ≤22, dates ≤20, detail ≤70
+  { short: 'Idea',     name: 'Idea',             dates: '[DATES]', detail: '[DETAIL, max 70 chars]' },
+  { short: 'POC',      name: 'Proof of concept', dates: '[DATES]', detail: '[DETAIL, max 70 chars]' },
+  { short: 'Approved', name: 'Approved',         dates: '[DATES]', detail: '[DETAIL, max 70 chars]' },
+  { short: 'Launch',   name: 'Launch 2027',      dates: '[DATES]', detail: '[DETAIL, max 70 chars]', planned: true }
+];
+const CURRENT_PHASE = 2;
+const QUOTES = [                                     // quote ≤120, who ≤48
+  { quote: '[QUOTE 1, max 120 chars]', who: '[NAME · ROLE, max 48 chars]', initials: 'AB', color: '#EFCEBE' },
+  { quote: '[QUOTE 2, max 120 chars]', who: '[NAME · ROLE, max 48 chars]', initials: 'CD', color: '#BAD9E6' },
+  { quote: '[QUOTE 3, max 120 chars]', who: '[NAME · ROLE, max 48 chars]', initials: 'EF', color: '#B0AEC6' }
+];
+const FIGURES = [                                    // safe figures only: no results, no percentages, no money
+  { value: 2027, from: 2020, caption: 'when the new journeys go live' },
+  { value: 2,    from: 0,    caption: 'car and home insurance' },
+  { value: 5,    from: 0,    caption: 'insurance brands share the journey' }
+];
+const BRAND_REST = 'Tap a brand to see what changed for it.';
+const BRANDS = [                                     // note ≤72
+  { name: 'Dial Direct',      color: '#DDAD95', note: '[DIAL DIRECT NOTE, max 72 chars]' },
+  { name: 'Auto & General',   color: '#7DA3BB', note: '[AUTO & GENERAL NOTE, max 72 chars]' },
+  { name: 'First For Women',  color: '#BF9FA5', note: '[FIRST FOR WOMEN NOTE, max 72 chars]' },
+  { name: 'Budget Insurance', color: '#EBC9AE', note: '[BUDGET INSURANCE NOTE, max 72 chars]' },
+  { name: 'Virseker',         color: '#4C6165', note: '[VIRSEKER NOTE, max 72 chars]' }
+];
+const TODAY = '[TODAY SENTENCE, max 96 chars]';      // ≤96 each. The aim is an intention, never a result
+const AIM = '[AIM SENTENCE, max 96 chars]';
+const STEPS = [                                      // title ≤26 (with number), description ≤150
+  { title: 'Discover',         desc: '[DESCRIPTION 01, max 150 chars]' },
+  { title: 'Strategy & Scope', desc: '[DESCRIPTION 02, max 150 chars]' },
+  { title: 'Design & Test',    desc: '[DESCRIPTION 03, max 150 chars]' },
+  { title: 'Ship & Measure',   desc: '[DESCRIPTION 04, max 150 chars]' }
+];
+
+/* ───────────── layout / scaling (the site's sizing function) ───────────── */
+let W = 0, H = 0, mobile = false, n = 1, stack = null;
+function layout() {
+  W = root.clientWidth || innerWidth;
+  H = innerHeight;
+  mobile = W < 820 && W < H * 1.1;
+  body.classList.toggle('m', mobile);
+  n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
+  root.style.setProperty('--n', n);
+  root.style.setProperty('--tfs', (mobile ? Math.min(W * .075, 34) : Math.min(W * .036, H * .066)) + 'px');
+  // narrow screens (the mobile breakpoint, and short landscape phones): cards stack in the mobile order
+  const st = mobile || W < 900;
+  sec.classList.toggle('two', st && !mobile && W >= 640);
+  if (st !== stack) { stack = st; sec.classList.toggle('stack', st); arrange(); }
+}
+// the cards are moved in the document, so keyboard and screen-reader order always match what is on screen
+function arrange() {
+  const order = stack ? [5, 3, 4, 1, 6, 2] : [1, 2, 3, 4, 5, 6];
+  order.forEach((k, i) => {
+    const el = C[k - 1];
+    (stack || i < 3 ? row1 : row2).appendChild(el);
+    el.style.setProperty('--d', (.7 + i * .07).toFixed(2) + 's');
+    el.dataset.delay = Math.round((.7 + i * .07) * 1000);
+  });
+}
+
+// new content fades in and rises
+function rise(el, dur = 400, dy = 8) {
+  if (reduced || !el.animate) return;
+  el.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: dur, easing: EO });
+}
+function fade(el, dur = 300) {
+  if (reduced || !el.animate) return;
+  el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, easing: 'linear' });
+}
+
+/* ───────────── headline words ───────────── */
+(() => {
+  let i = 0;
+  $$('.tl-h > span').forEach(s => {
+    s.innerHTML = s.textContent.trim().split(/\s+/).map(w => `<span class="w" style="--i:${i++}">${w}</span>`).join(' ');
+  });
+})();
+
+/* ───────────── shared segmented control (a radio group with one sliding thumb) ───────────── */
+function segmented(el, onChange) {
+  const btns = $$('button', el), thumb = $('.seg-thumb', el), N = btns.length;
+  let cur = Math.max(0, btns.findIndex(b => b.getAttribute('aria-checked') === 'true'));
+  const pad = getComputedStyle(el).paddingLeft;
+  thumb.style.width = `calc((100% - 2 * ${pad}) / ${N})`;
+  function set(i, user) {
+    cur = i;
+    btns.forEach((b, j) => { b.setAttribute('aria-checked', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
+    thumb.style.transform = `translateX(${i * 100}%)`;
+    onChange(i, user);
+  }
+  btns.forEach((b, i) => b.addEventListener('click', () => { if (i !== cur) set(i, true); }));
+  el.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const ni = (cur + d + N) % N;
+    set(ni, true);
+    btns[ni].focus();
+  });
+  thumb.style.transform = `translateX(${cur * 100}%)`;
+  return { set: i => set(i, false), get: () => cur, refit: () => { thumb.style.width = `calc((100% - 2 * ${getComputedStyle(el).paddingLeft}) / ${N})`; } };
+}
+
+/* ───────────── voice note ───────────── */
+const SRC = 'assets/voice-note.mp3', NB = 72, FALLBACK = 22;
+const vn = $('.vn'), audio = $('#vn-audio'), vBtn = $('.vn-btn'), wave = $('.vn-wave'), vTime = $('.vn-time');
+const barLayers = $$('.vn-bars'), playedLayer = $('.vn-bars.pl');
+// a gentle fixed pattern, shown until the real audio has been decoded (or if that fails)
+const fixedBars = Array.from({ length: NB }, (_, i) =>
+  clamp(.18 + .82 * Math.abs(Math.sin(i * .37) * .55 + Math.sin(i * 1.13 + 1) * .3 + Math.sin(i * .09) * .15), 0, 1));
+barLayers.forEach(l => { l.innerHTML = '<i></i>'.repeat(NB); });
+function setBars(arr) {
+  barLayers.forEach(l => [...l.children].forEach((b, i) => b.style.setProperty('--h', arr[i].toFixed(3))));
+}
+setBars(fixedBars);
+
+let failed = false, simT = 0, simOn = false;        // fallback: a silent clock, so every interaction can still be tested
+const vDur = () => failed ? FALLBACK : (isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0);
+const vNow = () => failed ? simT : audio.currentTime;
+const vPlaying = () => failed ? simOn : !audio.paused && !audio.ended;
+function vFail() { if (failed) return; failed = true; simT = 0; simOn = false; }
+function vPlay() {
+  if (failed) { simOn = true; return; }
+  const p = audio.play();
+  if (p) p.catch(() => { if (audio.error || audio.networkState === 3) { vFail(); simOn = true; } });
+}
+function vPause() { if (failed) simOn = false; else audio.pause(); }
+function vSeek(t) {
+  const d = vDur();
+  if (!d) return;
+  t = clamp(t, 0, d - .05);
+  if (failed) simT = t; else audio.currentTime = t;
+}
+audio.addEventListener('error', vFail);
+if (audio.error) vFail();
+audio.addEventListener('ended', () => { audio.currentTime = 0; });      // back to the start; the total shows again
+vBtn.addEventListener('click', () => vPlaying() ? vPause() : vPlay());
+
+let wDrag = false;
+const wFrac = e => { const r = wave.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width); };
+wave.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  wDrag = true;
+  try { wave.setPointerCapture(e.pointerId); } catch (_) {}
+  vSeek(wFrac(e) * vDur());
+});
+wave.addEventListener('pointermove', e => { if (wDrag) vSeek(wFrac(e) * vDur()); });
+const wEnd = () => { wDrag = false; };
+wave.addEventListener('pointerup', wEnd);
+wave.addEventListener('pointercancel', wEnd);       // a vertical swipe scrolls the page instead (touch-action: pan-y)
+wave.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); vSeek(vNow() + (e.key === 'ArrowRight' ? 5 : -5)); }
+  else if (e.key === 'Home') { e.preventDefault(); vSeek(0); }
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); vPlaying() ? vPause() : vPlay(); }
+});
+const fmt = s => { s = Math.max(0, Math.floor(s + .001)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+let vShown = '', vWas = null, vSec = -1;
+function vUpdate(dt) {
+  if (failed && simOn) { simT += dt / 1000; if (simT >= FALLBACK) { simT = 0; simOn = false; } }
+  const d = vDur() || FALLBACK, t = vNow(), on = vPlaying();
+  playedLayer.style.clipPath = `inset(0 ${(100 - clamp(t / d) * 100).toFixed(2)}% 0 0)`;
+  const txt = on || t > .01 ? fmt(t) : fmt(Math.round(d));
+  if (txt !== vShown) { vShown = txt; vTime.textContent = txt; }
+  if (on !== vWas) {
+    vWas = on;
+    vn.classList.toggle('playing', on);
+    vBtn.setAttribute('aria-label', on ? 'Pause voice note' : 'Play voice note');
+  }
+  const s = Math.floor(t);
+  if (s !== vSec) {
+    vSec = s;
+    wave.setAttribute('aria-valuemax', Math.round(d));
+    wave.setAttribute('aria-valuenow', s);
+    wave.setAttribute('aria-valuetext', `${fmt(t)} of ${fmt(Math.round(d))}`);
+  }
+}
+// bar heights from the real audio: decode on first idle, 72 equal windows, each window's peak, normalised to the tallest
+function decodeBars() {
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!OAC || !window.fetch) return;
+  fetch(SRC).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(buf => new Promise((res, rej) => {
+      const ctx = new OAC(1, 1, 44100);
+      const pr = ctx.decodeAudioData(buf, res, rej);
+      if (pr && pr.then) pr.then(res, rej);
+    }))
+    .then(ab => {
+      const ch = ab.getChannelData(0), win = Math.floor(ch.length / NB), peaks = [];
+      let max = 0;
+      for (let i = 0; i < NB; i++) {
+        let pk = 0;
+        for (let j = i * win, e = j + win; j < e; j++) { const v = ch[j] < 0 ? -ch[j] : ch[j]; if (v > pk) pk = v; }
+        peaks.push(pk); if (pk > max) max = pk;
+      }
+      if (max > 0) setBars(peaks.map(v => v / max));
+    })
+    .catch(() => {});
+}
+(window.requestIdleCallback || (f => setTimeout(f, 1200)))(decodeBars);
+
+// transcript
+const trBtn = $('.tr-btn'), tr = $('.tr');
+trBtn.addEventListener('click', () => {
+  const open = !tr.classList.contains('open');
+  tr.classList.toggle('open', open);
+  trBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  trBtn.textContent = open ? 'Hide transcript' : 'Read transcript';
+});
+
+/* ───────────── card 1: timeline (slider) ───────────── */
+const tSlider = $('.t-slider'), tFill = $('.t-fill'), tCarry = $('.t-carry'), tText = $('.t-text');
+const tName = $('.t-name'), tDates = $('.t-dates'), tDetail = $('.t-detail');
+const TN = PHASES.length - 1;
+$('.t-stops').innerHTML = PHASES.map((p, i) =>
+  `<i class="t-stop${p.planned ? ' planned' : ''}" style="left:${(i / TN * 100).toFixed(2)}%"></i>` +
+  `<span class="t-lbl" style="left:${(i / TN * 100).toFixed(2)}%">${p.short}</span>`).join('');
+let ph = CURRENT_PHASE, tDrag = false;
+function tPos(f, glide) {
+  const tr = glide && !reduced ? `transform .3s ${GLIDE}` : 'none';
+  tCarry.style.transition = tFill.style.transition = tr;
+  tCarry.style.transform = `translateX(${(f * 100).toFixed(2)}%)`;
+  tFill.style.transform = `scaleX(${f.toFixed(4)})`;
+}
+function setPhase(i, anim) {
+  if (i === ph && anim) return;
+  ph = i;
+  const p = PHASES[i];
+  tName.textContent = p.name; tDates.textContent = p.dates; tDetail.textContent = p.detail;
+  tSlider.setAttribute('aria-valuenow', i + 1);
+  tSlider.setAttribute('aria-valuetext', p.name + (p.planned ? ' (planned)' : ''));
+  if (anim) rise(tText, 400);
+}
+const tFrac = e => { const r = tSlider.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width); };
+tSlider.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  tDrag = true;
+  try { tSlider.setPointerCapture(e.pointerId); } catch (_) {}
+  const f = tFrac(e);
+  tPos(f, true); setPhase(Math.round(f * TN), true);
+});
+tSlider.addEventListener('pointermove', e => {
+  if (!tDrag) return;
+  const f = tFrac(e);
+  tPos(f, false); setPhase(Math.round(f * TN), true);
+});
+const tEnd = () => { if (!tDrag) return; tDrag = false; tPos(ph / TN, true); };     // snaps to the nearest stop
+tSlider.addEventListener('pointerup', tEnd);
+tSlider.addEventListener('pointercancel', tEnd);
+tSlider.addEventListener('keydown', e => {
+  const k = e.key;
+  const ni = k === 'ArrowRight' || k === 'ArrowUp' ? Math.min(TN, ph + 1) : k === 'ArrowLeft' || k === 'ArrowDown' ? Math.max(0, ph - 1)
+    : k === 'Home' ? 0 : k === 'End' ? TN : -1;
+  if (ni < 0) return;
+  e.preventDefault();
+  setPhase(ni, true); tPos(ni / TN, true);
+});
+setPhase(ph, false); tPos(ph / TN, false);
+
+/* ───────────── card 2: what they said (player) ───────────── */
+const c2 = C[1], qTile = $('.q-tile'), qInit = $('.q-tile span'), qLive = $('.q-live'), qQuote = $('.q-quote'), qWho = $('.q-who');
+const qFill = $('.q-fill'), qCount = $('.q-count'), qHoldBtn = $('.q-hold');
+const Q_MS = 6000;
+let qi = 0, qT = 0, qUser = reduced, qHover = false, qFocus = false, qVis = false;
+function setQuote(i, manual) {
+  qi = (i + QUOTES.length) % QUOTES.length; qT = 0;
+  const q = QUOTES[qi];
+  qLive.setAttribute('aria-live', manual ? 'polite' : 'off');      // quiet while it advances by itself
+  qTile.style.backgroundColor = q.color;
+  qInit.textContent = q.initials; qQuote.textContent = q.quote; qWho.textContent = q.who;
+  qCount.textContent = `${qi + 1} / ${QUOTES.length}`;
+  rise(qQuote, 500); rise(qWho, 500); fade(qInit, 450);
+}
+function qHoldUI() {
+  qHoldBtn.classList.toggle('held', qUser);
+  qHoldBtn.setAttribute('aria-label', qUser ? 'Play quotes' : 'Pause quotes');
+}
+$('.q-prev').addEventListener('click', () => setQuote(qi - 1, true));
+$('.q-next').addEventListener('click', () => setQuote(qi + 1, true));
+qHoldBtn.addEventListener('click', () => { qUser = !qUser; qHoldUI(); });
+c2.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') qHover = true; });
+c2.addEventListener('pointerleave', () => { qHover = false; });
+c2.addEventListener('focusin', e => { let v = true; try { v = e.target.matches(':focus-visible'); } catch (_) {} qFocus = v; });
+c2.addEventListener('focusout', () => { qFocus = false; });
+qHoldUI();
+
+/* ───────────── card 3: at a glance (segmented control) ───────────── */
+const gFig = $('.g-fig'), gCap = $('.g-cap'), gSr = $('.g-sr');
+let cnt = null, gPending = false, gSeen = false;
+function startCount(i, dur) {
+  const f = FIGURES[i];
+  if (reduced) { gFig.textContent = f.value; return; }
+  cnt = { from: f.from, to: f.value, t0: performance.now(), dur };
+  gFig.textContent = f.from;
+}
+const seg3 = segmented($('#c3 .seg'), i => {
+  const f = FIGURES[i];
+  gCap.textContent = f.caption; fade(gCap, 300);
+  gSr.textContent = `${f.value}, ${f.caption}`;
+  gPending = false; gSeen = true;
+  startCount(i, 700);
+});
+
+/* ───────────── card 4: five brands (chips) ───────────── */
+const c4 = C[3], bNote = $('.b-note'), chipBox = $('.chips');
+const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const over = (top, base, a) => '#' + rgb(top).map((v, k) => Math.round(v * a + rgb(base)[k] * (1 - a)).toString(16).padStart(2, '0')).join('');
+chipBox.innerHTML = BRANDS.map(b => `<button type="button" aria-pressed="false">${b.name.replace('&', '&amp;')}</button>`).join('');
+const chips = $$('button', chipBox);
+let bi = -1;
+function setBrand(i) {
+  bi = i === bi ? -1 : i;                           // tap the active chip again to return to rest
+  chips.forEach((c, j) => {
+    const on = j === bi, col = BRANDS[j].color;
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    c.style.backgroundColor = on ? col : '';
+    c.style.borderColor = on ? 'transparent' : '';
+    c.style.color = on ? (ratio('#1F2430', col) >= 4.5 ? '#1F2430' : '#FFFFFF') : '';
+  });
+  c4.style.backgroundColor = bi < 0 ? '' : over(BRANDS[bi].color, '#F8F5F2', .12);
+  bNote.textContent = bi < 0 ? BRAND_REST : BRANDS[bi].note;
+  rise(bNote, 400);
+}
+chips.forEach((c, i) => c.addEventListener('click', () => setBrand(i)));
+
+/* ───────────── card 5: the problem (switch) ───────────── */
+const c5 = C[4], pSent = $('.p-sent'), pLab = $('.p-lab');
+const words = (t, anim) => t.split(/\s+/).map((w, i) => `<span class="w${anim ? ' rw' : ''}" style="--i:${i}">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join(' ');
+pSent.innerHTML = words(TODAY, false);
+const seg5 = segmented($('#c5 .seg'), i => {
+  const aim = i === 1;
+  c5.classList.toggle('aim', aim);
+  pLab.textContent = aim ? 'The aim' : 'The problem';
+  pSent.innerHTML = words(aim ? AIM : TODAY, true);
+});
+
+/* ───────────── card 6: how I work (stepper) ───────────── */
+const c6 = C[5], sText = $('.s-text'), sTitle = $('.s-title'), sDesc = $('.s-desc'), seg6El = $('#c6 .seg');
+const S_MS = 5000;
+let sT = 0, sTouched = false, sVis = false;
+const seg6 = segmented(seg6El, (i, user) => {
+  const s = STEPS[i];
+  sText.setAttribute('aria-live', user ? 'polite' : 'off');
+  sTitle.innerHTML = `<span class="num">0${i + 1}</span>${s.title.replace(/&/g, '&amp;')}`;
+  sDesc.textContent = s.desc;
+  sT = 0;
+  rise(sText, 400);
+});
+// the first click, tap or key press on the control stops the auto-advance for good
+const sStop = () => { sTouched = true; };
+seg6El.addEventListener('pointerdown', sStop);
+seg6El.addEventListener('keydown', sStop);
+
+/* ───────────── what is on screen ───────────── */
+(() => {
+  if (!('IntersectionObserver' in window)) { qVis = sVis = true; gPending = true; return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.target === c2) qVis = e.isIntersecting;
+    else if (e.target === c6) sVis = e.isIntersecting;
+    else if (e.isIntersecting && !gSeen) { gSeen = true; gPending = true; }
+  }), { threshold: .35 });
+  io.observe(c2); io.observe(c6); io.observe(C[2]);
+})();
+
+/* ───────────── frame loop ───────────── */
+let last = performance.now(), entered = false, enteredAt = 0;
+function frame(now) {
+  const dt = Math.min(64, Math.max(1, now - last));
+  last = now;
+
+  // entry, once: when the section's top passes 86% of the viewport (92% on mobile)
+  if (!entered && sec.getBoundingClientRect().top < H * (mobile ? .92 : .86)) {
+    entered = true; enteredAt = now;
+    sec.classList.add('on');
+  }
+
+  vUpdate(dt);
+  const talking = vPlaying();                       // cards 2 and 6 hold while the voice note plays
+
+  // card 2: the rail fills over 6 s, then the next quote
+  if (!(qUser || qHover || qFocus || !qVis || talking)) {
+    qT += dt;
+    if (qT >= Q_MS) setQuote(qi + 1, false);
+  }
+  qFill.style.transform = `scaleX(${(qT / Q_MS).toFixed(4)})`;
+
+  // card 3: count up, the first time it is seen (after its entry) and on every switch
+  if (gPending && entered && (reduced || now >= enteredAt + (+C[2].dataset.delay || 0) + 150)) {
+    gPending = false;
+    startCount(seg3.get(), 900);
+  }
+  if (cnt) {
+    const k = clamp((now - cnt.t0) / cnt.dur);
+    gFig.textContent = Math.round(lerp(cnt.from, cnt.to, eOut(k)));
+    if (k >= 1) cnt = null;
+  }
+
+  // card 6: next step every 5 s, looping, until someone touches the control
+  if (!reduced && !sTouched && sVis && !talking) {
+    sT += dt;
+    if (sT >= S_MS) seg6.set((seg6.get() + 1) % STEPS.length);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ───────────── boot ───────────── */
+layout();
+let rz = 0;
+addEventListener('resize', () => {
+  cancelAnimationFrame(rz);
+  rz = requestAnimationFrame(() => { layout(); [seg3, seg5, seg6].forEach(s => s.refit()); });
+});
+addEventListener('load', () => { layout(); [seg3, seg5, seg6].forEach(s => s.refit()); });
+[seg3, seg5, seg6].forEach(s => s.refit());
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
