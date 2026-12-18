@@ -713,7 +713,7 @@ const GLYPHS = {
   nodes: [70, 50, `<path d="M12 38 L35 12 L58 38"/><circle cx="12" cy="38" r="7" fill="currentColor" stroke="none"/><circle cx="35" cy="12" r="7" fill="currentColor" stroke="none"/><circle cx="58" cy="38" r="7" fill="currentColor" stroke="none"/>`]
 };
 const DESIGNS = [
-  { n: '01', bg: '#1F2A44', fg: '#FFFFFF', tag: 'Case study', glyph: 'progress', name: 'Sales journey redesign',
+  { n: '01', bg: '#1F2A44', fg: '#FFFFFF', tag: 'Case study', glyph: 'progress', name: 'Sales journey redesign', page: 'sales.html',
     title: 'Sales journey<br>redesign', proof: '−66% steps · CEO-approved', label: 'case study 01' },
   { n: '02', bg: '#E6D3BE', fg: '#1F2430', tag: 'Case study', glyph: 'blocks', name: '100 Blocks design system',
     title: '100 Blocks<br>design system', proof: '5 brands, 1 language', label: 'case study 02' },
@@ -727,7 +727,7 @@ const cards = Array.from({ length: NC }, (_, i) => {
   const d = DESIGNS[i % NF], [gw, gh, shapes] = GLYPHS[d.glyph];
   const el = document.createElement('a');
   el.className = 'card';
-  el.href = '#case-' + d.n;               // temporary: Step 3 points this at the case-study page
+  el.href = d.page || '#case-' + d.n;     // temporary for cards without a page yet
   el.dataset.case = d.n;
   el.style.setProperty('--kb', d.bg);
   el.style.setProperty('--kc', d.fg);
@@ -1275,6 +1275,9 @@ if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => { layout(); if (heroDone) heroUpdate(99); });
 }
 addEventListener('load', () => { layout(); if (heroDone) heroUpdate(99); });
+// arriving from a case-study page with #case-studies, #faq or #contact: land on that part of the story
+const hashGo = { '#case-studies': 'cases', '#faq': 'faq', '#contact': 'contact' }[location.hash];
+if (hashGo) addEventListener('load', () => requestAnimationFrame(() => jump(targets[hashGo]())));
 requestAnimationFrame(frame);
 })();
 </script>
