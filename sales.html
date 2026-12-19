@@ -14,8 +14,9 @@
 <style>
 /*
   SALES CASE STUDY — "TL;DR" summary (proof of concept)
-  The copy is real. Still placeholder: the five brand colours and the long story
-  below the summary. Search for "PLACEHOLDER" to find them.
+  The copy is real. Still placeholder: the long story below the summary.
+  Photos and drawn graphics are allowed; product screens, screenshots, device
+  mockups and logos are not.
   The voice note is real: assets/voice-note.mp3.
   The sizing function, tokens, easings and word reveal are copied from index.html.
 */
@@ -33,6 +34,7 @@
   --card:#F8F5F2; --card-line:rgba(31,36,48,.06);
   --card-shadow:0 1px 2px rgba(31,36,48,.04),0 8px 24px rgba(31,36,48,.05);
   --trk:rgba(31,36,48,.06); --live:#6FAE8A;
+  --accent:#E5602B; --accent-h:#D35828;      /* accent: the header tile, the play button and the At a glance dots. Nowhere else */
   --muted-s:#676166;        /* muted, darkened for small text so it passes 4.5:1 on the cards */
   /* sizes below are overwritten by the script on load and on resize */
   --n:1; --tfs:48px;
@@ -83,21 +85,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 /* ───────────── TL;DR: layout ───────────── */
 #tldr{background:var(--bg);padding:calc(96px*var(--n)) calc(40px*var(--n)) calc(72px*var(--n))}
 body.m #tldr{padding:72px 16px 48px}
-.tl-wrap{max-width:calc(1360px*var(--n));margin:0 auto}
+.tl-wrap{max-width:calc(1180px*var(--n));margin:0 auto}
 .tl-head{display:flex;gap:calc(36px*var(--n));align-items:flex-start}
 body.m .tl-head{flex-direction:column;gap:20px}
 .tile{
   flex:none;width:calc(112px*var(--n));height:calc(112px*var(--n));border-radius:calc(22px*var(--n));
-  background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;
+  background:var(--accent);color:#F1ECEA;display:flex;align-items:center;justify-content:center;overflow:hidden;
   font-size:calc(40px*var(--n));font-weight:560;letter-spacing:-.03em;line-height:1;
 }
 body.m .tile{width:72px;height:72px;border-radius:14px;font-size:26px}
 .tl-text{flex:1;min-width:0}
 body.m .tl-text{width:100%}
-.tl-h{font-size:var(--tfs);font-weight:560;letter-spacing:-.035em;line-height:1.1;color:var(--ink);max-width:24em}
+.tl-h{font-size:var(--tfs);font-weight:500;letter-spacing:-.025em;line-height:1.2;color:var(--ink);max-width:calc(760px*var(--n))}
+body.m .tl-h{max-width:none}
 .tl-h .g{color:var(--muted)}
 .tl-h .w{display:inline-block}
-.role{font-size:max(15px,calc(18px*var(--n)));font-weight:400;color:var(--subg);margin-top:calc(14px*var(--n));line-height:1.35}
+.role{font-size:max(15px,calc(17px*var(--n)));font-weight:400;color:var(--subg);margin-top:calc(14px*var(--n));line-height:1.45;max-width:calc(620px*var(--n))}
+body.m .role{max-width:none}
 .ctl{display:flex;flex-wrap:wrap;gap:calc(14px*var(--n));margin-top:calc(24px*var(--n))}
 body.m .ctl{gap:10px}
 
@@ -111,11 +115,11 @@ body.m .ctl{gap:10px}
 body.m .vn{width:100%;border-radius:26px;padding:0 16px 0 6px;gap:10px}
 .vn-btn{
   flex:none;width:calc(36px*var(--n));height:calc(36px*var(--n));min-width:34px;min-height:34px;border-radius:50%;
-  background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;transition:background .25s;
+  background:var(--accent);color:#F1ECEA;display:flex;align-items:center;justify-content:center;transition:background .25s;
   position:relative;
 }
 .vn-btn::after{content:"";position:absolute;inset:-4px}      /* a hit area of at least 38px */
-.vn-btn:hover{background:var(--hover)}
+.vn-btn:hover{background:var(--accent-h)}
 .vn-btn svg{width:max(12px,calc(14px*var(--n)));height:max(12px,calc(14px*var(--n)))}
 .vn-btn .i-pause,.vn.playing .vn-btn .i-play{display:none}
 .vn.playing .vn-btn .i-pause{display:block}
@@ -206,7 +210,7 @@ body.m .tr p{max-width:none}
 .seg button[aria-checked="true"]{color:var(--c-thumbtext)}
 
 /* card 1: timeline */
-.t-name{font-size:max(19px,calc(22px*var(--n)));font-weight:560;letter-spacing:-.02em;line-height:1.2}
+.t-name{font-size:max(19px,calc(22px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.2}
 .t-dates{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.3em}
 .t-detail{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.4;margin-top:.7em}
 .t-slider{position:relative;margin:0 max(26px,calc(28px*var(--n)));height:46px;cursor:pointer;touch-action:pan-y;border-radius:6px;-webkit-user-select:none;user-select:none}
@@ -232,8 +236,12 @@ body.m .tr p{max-width:none}
 }
 .q-tile{
   grid-row:1 / 3;align-self:start;width:100%;aspect-ratio:1;border-radius:calc(12px*var(--n));
-  display:flex;align-items:center;justify-content:center;background-color:#EFCEBE;color:var(--ink);
-  font-size:max(22px,calc(34px*var(--n)));font-weight:560;letter-spacing:-.03em;transition:background-color .45s linear;
+  position:relative;overflow:hidden;background-color:#EFCEBE;color:var(--ink);transition:background-color .45s linear;
+}
+/* one large opening quotation mark; about a quarter of it runs off the tile's top-left edge */
+.q-mark{
+  position:absolute;left:-.07em;top:-.2em;font-size:calc(160px*var(--n));font-weight:700;line-height:1;
+  transform:rotate(-6deg);transform-origin:30% 30%;
 }
 .q-live{min-width:0}
 .q-quote{font-size:max(16px,calc(18px*var(--n)));font-weight:500;line-height:1.35;letter-spacing:-.01em}
@@ -251,26 +259,42 @@ body.m .tr p{max-width:none}
 .stack .q-body{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px 14px;margin-top:14px}
 .stack .q-live{display:contents}
 .stack .q-quote{grid-column:1 / 3;grid-row:1}
-.stack .q-tile{grid-column:1;grid-row:2;width:64px;border-radius:12px;font-size:22px}
+.stack .q-tile{grid-column:1;grid-row:2;width:64px;border-radius:12px}
+.stack .q-mark{font-size:84px}
 .stack .q-who{grid-column:2;grid-row:2;align-self:center;margin:0}
 .stack .q-ctl{grid-column:1 / 3;grid-row:3;padding-top:2px}
 
 /* card 3: at a glance */
-.g-fig{font-size:max(54px,calc(76px*var(--n)));font-weight:560;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.g-fig{font-size:max(44px,calc(56px*var(--n)));font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .g-cap{font-size:max(15px,calc(16px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.35;margin-top:.5em}
+/* 30 dots = today's journey: 10 columns by 3 rows */
+.g-dots{
+  display:grid;grid-template-columns:repeat(10,max(7px,calc(10px*var(--n))));gap:max(4px,calc(6px*var(--n)));
+  margin-top:calc(16px*var(--n));align-self:flex-start;
+}
+.stack .g-dots{margin-top:14px}
+.g-dots i{aspect-ratio:1;border-radius:50%;background-color:rgba(31,36,48,.3);transition:background-color .3s linear}
+.g-dots i.a{background-color:var(--accent)}
+.g-dots i.f{background-color:rgba(31,36,48,.12)}
 
 /* card 4: five brands */
-.b-h{font-size:max(20px,calc(24px*var(--n)));font-weight:560;letter-spacing:-.025em;line-height:1.2}
+.b-h{font-size:max(20px,calc(24px*var(--n)));font-weight:500;letter-spacing:-.025em;line-height:1.2}
 .b-note{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.4;margin-top:.5em}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{
-  height:calc(32px*var(--n));min-height:30px;position:relative;border-radius:999px;padding:0 calc(12px*var(--n));
-  font-size:max(12px,calc(13px*var(--n)));font-weight:500;color:var(--ink);white-space:nowrap;
-  border:1px solid rgba(31,36,48,.14);background-color:transparent;
-  transition:background-color .3s var(--inout),color .3s var(--inout),border-color .3s var(--inout);
+/* five overlapping circles; their bottom third runs off the card's bottom edge (the card clips them) */
+#c4 .body{container-type:inline-size}
+.circles{
+  --d:min(calc(100cqw / 3.8),calc(max(220px,calc(248px*var(--n)))*.58));
+  display:flex;margin-top:auto;padding-top:calc(16px*var(--n));margin-bottom:calc(var(--d)*-.3333 - 20px*var(--n));
 }
-.chips button::after{content:"";position:absolute;inset:-4px -1px}     /* hit area of at least 38px */
-.stack .chips button{padding:0 12px}
+.stack .circles{--d:min(calc(100cqw / 3.8),116px);padding-top:16px;margin-bottom:calc(var(--d)*-.3333 - 16px)}
+.circles button{
+  position:relative;flex:none;width:var(--d);height:var(--d);border-radius:50%;background-color:var(--bc);
+  box-shadow:0 0 0 max(2px,calc(3px*var(--n))) var(--card);
+  transition:transform .3s var(--glide),opacity .3s var(--glide);
+}
+.circles button+button{margin-left:calc(var(--d)*-.3)}
+.circles.pick button{opacity:.35}
+.circles.pick button.on{opacity:1;z-index:2;transform:translateY(calc(-6px*var(--n))) scale(1.06)}
 
 /* card 5: the problem */
 .p-sent{font-size:max(20px,calc(24px*var(--n)));font-weight:500;line-height:1.25;letter-spacing:-.02em}
@@ -287,7 +311,7 @@ body.m .tr p{max-width:none}
 #c5.aim :focus-visible{outline-color:#F1ECEA}
 
 /* card 6: how I work */
-.s-title{font-size:max(24px,calc(30px*var(--n)));font-weight:560;letter-spacing:-.03em;line-height:1.15}
+.s-title{font-size:max(24px,calc(30px*var(--n)));font-weight:500;letter-spacing:-.03em;line-height:1.15}
 .s-title .num{color:var(--c-mut);font-variant-numeric:tabular-nums;margin-right:.3em}
 .s-desc{font-size:max(15px,calc(16px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.45;margin-top:.5em;max-width:34em}
 
@@ -309,7 +333,7 @@ body.m .tr p{max-width:none}
 #long{padding:0 calc(40px*var(--n)) calc(96px*var(--n))}
 body.m #long{padding:0 16px 64px}
 .long-in{
-  max-width:calc(1360px*var(--n));margin:0 auto;border-top:1px solid rgba(31,36,48,.1);padding-top:calc(28px*var(--n));
+  max-width:calc(1180px*var(--n));margin:0 auto;border-top:1px solid rgba(31,36,48,.1);padding-top:calc(28px*var(--n));
   display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
   font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);
 }
@@ -319,7 +343,7 @@ body.m #long{padding:0 16px 64px}
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
   .js .tl-h .w,.js .rv,.js .tc{opacity:1;transform:none;filter:none;transition:none}
-  .tc,.lab,.seg,.seg-thumb,.seg button,.chips button,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
+  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.g-dots i,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw{animation:none}
 }
 </style>
@@ -357,8 +381,8 @@ body.m #long{padding:0 16px 64px}
     <header class="tl-head">
       <div class="tile" aria-hidden="true">SJ</div>
       <div class="tl-text">
-        <h1 class="tl-h"><span class="s1">Sales Journeys — a new way to buy car and home insurance online.</span> <span class="s2 g">Going live in March 2027.</span></h1>
-        <p class="role rv">Design Lead · Idea, business case and design direction</p>
+        <h1 class="tl-h"><span class="s1">I redesigned how people buy car and home insurance online.</span> <span class="s2 g">Going live March 2027.</span></h1>
+        <p class="role rv">I'm a design lead. This started as my own idea, became a proof of concept, and is now on the roadmap for five insurance brands.</p>
 
         <div class="ctl rv">
           <div class="vn" role="group" aria-label="Voice note">
@@ -414,7 +438,7 @@ body.m #long{padding:0 16px 64px}
         <article class="tc" id="c2">
           <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>What they said</h2>
           <div class="q-body">
-            <div class="q-tile" aria-hidden="true"><span>PO</span></div>
+            <div class="q-tile" aria-hidden="true"><span class="q-mark">“</span></div>
             <div class="q-live" aria-live="off">
               <p class="q-quote">“A clear vision forward on sales.”</p>
               <p class="q-who">Senior Product Owner, Sales</p>
@@ -437,6 +461,7 @@ body.m #long{padding:0 16px 64px}
             <p class="g-fig" aria-hidden="true">−<span class="g-num">66</span>%</p>
             <p class="g-cap" aria-hidden="true">fewer steps than today's journey</p>
             <p class="sr g-sr" aria-live="polite">−66%, fewer steps than today's journey</p>
+            <div class="g-dots" role="img" aria-label="10 of 30 steps remain"></div>
             <div class="foot">
               <div class="seg" role="radiogroup" aria-label="Figure">
                 <span class="seg-thumb" aria-hidden="true"></span>
@@ -456,7 +481,7 @@ body.m #long{padding:0 16px 64px}
           <div class="body">
             <p class="b-h">One journey, five brands.</p>
             <p class="b-note" aria-live="polite">Built once on a shared design system, then themed for each brand.</p>
-            <div class="foot"><div class="chips" role="group" aria-label="Brands"></div></div>
+            <div class="circles" role="group" aria-label="Brands"></div>
           </div>
         </article>
 
@@ -535,22 +560,22 @@ const PHASES = [                                     // short ≤9, name ≤22, 
 ];
 const CURRENT_PHASE = 2;
 const QUOTES = [                                     // quote ≤120, who ≤48
-  { quote: '“A clear vision forward on sales.”', who: 'Senior Product Owner, Sales', initials: 'PO', color: '#EFCEBE' },
-  { quote: '“Not just redesigning sales, but also shaping our sales design and customer-oriented culture.”', who: 'Senior Product Owner, Sales', initials: 'PO', color: '#BAD9E6' },
-  { quote: '“Modern. Seamless. Confidence-building.”', who: 'Words used by participants in user testing', initials: 'UT', color: '#B0AEC6' }
+  { quote: '“A clear vision forward on sales.”', who: 'Senior Product Owner, Sales', color: '#EFCEBE' },
+  { quote: '“Not just redesigning sales, but also shaping our sales design and customer-oriented culture.”', who: 'Senior Product Owner, Sales', color: '#BAD9E6' },
+  { quote: '“Modern. Seamless. Confidence-building.”', who: 'Words used by participants in user testing', color: '#B0AEC6' }
 ];
 const FIGURES = [                                    // shown as −N%: the sign and the % stay still while the digits count up from 0
-  { value: 66, caption: "fewer steps than today's journey" },
-  { value: 67, caption: 'less time on loading screens' },
-  { value: 33, caption: 'faster to a price, estimated' }
+  { value: 66, keep: 10, caption: "fewer steps than today's journey", dots: '10 of 30 steps remain' },
+  { value: 67, keep: 10, caption: 'less time on loading screens',     dots: '10 of 30 parts of the loading time remain' },
+  { value: 33, keep: 20, caption: 'faster to a price, estimated',     dots: '20 of 30 parts of the time to a price remain' }
 ];
 const BRAND_REST = 'Built once on a shared design system, then themed for each brand.';
-const BRANDS = [                                     // PLACEHOLDER colours: stand-ins until the real brand colours are supplied
-  { name: 'Dial Direct',      color: '#DDAD95' },
-  { name: 'Auto & General',   color: '#7DA3BB' },
-  { name: 'First For Women',  color: '#BF9FA5' },
-  { name: 'Budget Insurance', color: '#EBC9AE' },
-  { name: 'Virseker',         color: '#4C6165' }
+const BRANDS = [                                     // left to right
+  { name: 'Dial Direct',      color: '#0D28BE' },
+  { name: 'Budget Insurance', color: '#51A8DC' },
+  { name: 'Virseker',         color: '#7CC4C1' },
+  { name: 'First For Women',  color: '#C93B75' },
+  { name: 'Auto & General',   color: '#6C1311' }
 ];
 const TODAY = 'Getting a price takes 30 steps and about three minutes, on a journey used mostly on mobile.';
 const AIM = 'A faster, simpler way to buy cover: fewer steps, less waiting, and more people finishing.';      // an intention, never a result
@@ -570,7 +595,7 @@ function layout() {
   body.classList.toggle('m', mobile);
   n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, .62, 1.25);
   root.style.setProperty('--n', n);
-  root.style.setProperty('--tfs', (mobile ? Math.min(W * .075, 34) : Math.min(W * .036, H * .066)) + 'px');
+  root.style.setProperty('--tfs', (mobile ? Math.min(W * .062, 28) : Math.min(W * .026, H * .048)) + 'px');
   // narrow screens (the mobile breakpoint, and short landscape phones): cards stack in the mobile order
   const st = mobile || W < 900;
   sec.classList.toggle('two', st && !mobile && W >= 640);
@@ -786,7 +811,7 @@ tSlider.addEventListener('keydown', e => {
 setPhase(ph, false); tPos(ph / TN, false);
 
 /* ───────────── card 2: what they said (player) ───────────── */
-const c2 = C[1], qTile = $('.q-tile'), qInit = $('.q-tile span'), qLive = $('.q-live'), qQuote = $('.q-quote'), qWho = $('.q-who');
+const c2 = C[1], qTile = $('.q-tile'), qMark = $('.q-mark'), qLive = $('.q-live'), qQuote = $('.q-quote'), qWho = $('.q-who');
 const qFill = $('.q-fill'), qCount = $('.q-count'), qHoldBtn = $('.q-hold');
 const Q_MS = 6000;
 let qi = 0, qT = 0, qUser = reduced, qHover = false, qFocus = false, qVis = false;
@@ -795,9 +820,11 @@ function setQuote(i, manual) {
   const q = QUOTES[qi];
   qLive.setAttribute('aria-live', manual ? 'polite' : 'off');      // quiet while it advances by itself
   qTile.style.backgroundColor = q.color;
-  qInit.textContent = q.initials; qQuote.textContent = q.quote; qWho.textContent = q.who;
+  qQuote.textContent = q.quote; qWho.textContent = q.who;
   qCount.textContent = `${qi + 1} / ${QUOTES.length}`;
-  rise(qQuote, 500); rise(qWho, 500); fade(qInit, 450);
+  rise(qQuote, 500); rise(qWho, 500);
+  // the mark nudges 6° and settles back (back-out)
+  if (!reduced && qMark.animate) qMark.animate([{ transform: 'rotate(-6deg)' }, { transform: 'rotate(0deg)', offset: .3, easing: 'cubic-bezier(.34,1.38,.64,1)' }, { transform: 'rotate(-6deg)' }], { duration: 500, easing: 'ease-out' });
 }
 function qHoldUI() {
   qHoldBtn.classList.toggle('held', qUser);
@@ -814,9 +841,23 @@ qHoldUI();
 
 /* ───────────── card 3: at a glance (segmented control) ───────────── */
 const gFig = $('.g-num'), gCap = $('.g-cap'), gSr = $('.g-sr');
+const gDotBox = $('.g-dots');
+gDotBox.innerHTML = '<i></i>'.repeat(30);
+const gDots = [...gDotBox.children];
+let gRun = 0;
+// all 30 show, then the ones that drop out fade to faint and the rest turn accent, 20 ms apart, in reading order
+function runDots(i, instant) {
+  const keep = FIGURES[i].keep, run = ++gRun;
+  gDotBox.setAttribute('aria-label', FIGURES[i].dots);
+  const end = (d, k) => { d.className = k < keep ? 'a' : 'f'; };
+  if (instant) { gDots.forEach(end); return; }
+  gDots.forEach((d, k) => { d.className = ''; setTimeout(() => { if (run === gRun) end(d, k); }, 120 + k * 20); });
+}
+runDots(0, true);
 let cnt = null, gPending = false, gSeen = false;
 function startCount(i, dur) {
   const f = FIGURES[i];
+  runDots(i, reduced);
   if (reduced) { gFig.textContent = f.value; return; }
   cnt = { from: 0, to: f.value, t0: performance.now(), dur };
   gFig.textContent = 0;
@@ -829,29 +870,28 @@ const seg3 = segmented($('#c3 .seg'), i => {
   startCount(i, 700);
 });
 
-/* ───────────── card 4: five brands (chips) ───────────── */
-const c4 = C[3], bNote = $('.b-note'), chipBox = $('.chips');
-const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
-const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
-const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-const over = (top, base, a) => '#' + rgb(top).map((v, k) => Math.round(v * a + rgb(base)[k] * (1 - a)).toString(16).padStart(2, '0')).join('');
-chipBox.innerHTML = BRANDS.map(b => `<button type="button" aria-pressed="false">${b.name.replace('&', '&amp;')}</button>`).join('');
-const chips = $$('button', chipBox);
+/* ───────────── card 4: five brands (circles) ───────────── */
+const bNote = $('.b-note'), circleBox = $('.circles');
+circleBox.innerHTML = BRANDS.map(b => `<button type="button" aria-pressed="false" aria-label="${b.name.replace('&', '&amp;')}" style="--bc:${b.color}"></button>`).join('');
+const circles = $$('button', circleBox);
 let bi = -1;
+// hover, focus or tap brings one brand forward; tapping it again, or leaving, returns to rest
 function setBrand(i) {
-  bi = i === bi ? -1 : i;                           // tap the active chip again to return to rest
-  chips.forEach((c, j) => {
-    const on = j === bi, col = BRANDS[j].color;
-    c.setAttribute('aria-pressed', on ? 'true' : 'false');
-    c.style.backgroundColor = on ? col : '';
-    c.style.borderColor = on ? 'transparent' : '';
-    c.style.color = on ? (ratio('#1F2430', col) >= 4.5 ? '#1F2430' : '#FFFFFF') : '';
-  });
-  c4.style.backgroundColor = bi < 0 ? '' : over(BRANDS[bi].color, '#F8F5F2', .12);
-  bNote.textContent = bi < 0 ? BRAND_REST : `Shown in the ${BRANDS[bi].name} theme.`;
+  if (i === bi) return;
+  bi = i;
+  circleBox.classList.toggle('pick', i >= 0);
+  circles.forEach((c, j) => { c.classList.toggle('on', j === i); c.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  bNote.textContent = i < 0 ? BRAND_REST : BRANDS[i].name;
   rise(bNote, 400);
 }
-chips.forEach((c, i) => c.addEventListener('click', () => setBrand(i)));
+let bSel = -1;
+circles.forEach((c, i) => {
+  c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setBrand(i); });
+  c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { bSel = -1; setBrand(-1); } });
+  c.addEventListener('focus', () => setBrand(i));
+  c.addEventListener('blur', () => { bSel = -1; setBrand(-1); });
+  c.addEventListener('click', () => { bSel = bSel === i ? -1 : i; setBrand(bSel); });
+});
 
 /* ───────────── card 5: the problem (switch) ───────────── */
 const c5 = C[4], pSent = $('.p-sent'), pLab = $('.p-lab');
