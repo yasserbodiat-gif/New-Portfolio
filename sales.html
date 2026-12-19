@@ -14,9 +14,8 @@
 <style>
 /*
   SALES CASE STUDY — "TL;DR" summary (proof of concept)
-  The copy is real. Still placeholder: the long story below the summary.
-  Photos and drawn graphics are allowed; product screens, screenshots, device
-  mockups and logos are not.
+  The copy is real. Still placeholder: the long story below the gallery.
+  Product mock-ups are allowed in the Gallery section.
   The voice note is real: assets/voice-note.mp3.
   The sizing function, tokens, easings and word reveal are copied from index.html.
 */
@@ -327,19 +326,77 @@ body.m .tr p{max-width:none}
 /* ───────────── The long story (to come) ───────────── */
 #long{padding:0 calc(40px*var(--n)) calc(96px*var(--n))}
 body.m #long{padding:0 16px 64px}
+.long-wrap{max-width:calc(1180px*var(--n));margin:0 auto;border-top:1px solid rgba(31,36,48,.1)}
 .long-in{
-  max-width:calc(1180px*var(--n));margin:0 auto;border-top:1px solid rgba(31,36,48,.1);padding-top:calc(28px*var(--n));
   display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
   font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--subg);
 }
 .long-in a{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:38px}
 .long-in a:hover{color:var(--ink)}
 
+/* ───────────── Gallery ───────────── */
+#gallery{padding:calc(48px*var(--n)) 0 calc(56px*var(--n));--c-sub:var(--subg);--c-trk:var(--trk)}
+.g-grid{margin-top:calc(20px*var(--n));display:flex;flex-direction:column;gap:calc(20px*var(--n))}
+.g-row{display:grid;gap:calc(20px*var(--n))}
+.g-row1{grid-template-columns:minmax(0,7fr) minmax(0,5fr);height:calc(420px*var(--n));min-height:300px}
+.g-row2{grid-template-columns:repeat(3,minmax(0,1fr));height:calc(300px*var(--n));min-height:220px}
+.gt{
+  position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:calc(20px*var(--n));
+  border:1px solid var(--card-line);box-shadow:var(--card-shadow);background:var(--card);cursor:zoom-in;
+}
+.gt img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--glide)}
+.gt-cap{
+  position:absolute;left:calc(16px*var(--n));bottom:calc(16px*var(--n));max-width:calc(100% - 32px*var(--n));
+  display:inline-flex;align-items:center;height:calc(36px*var(--n));min-height:30px;border-radius:999px;
+  background:#F8F5F2;padding:0 calc(14px*var(--n));font-size:max(12px,calc(13px*var(--n)));font-weight:500;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 10px rgba(31,36,48,.16);
+}
+@media (hover:hover) and (pointer:fine){
+  .gt-cap{opacity:0;transform:translateY(8px);transition:opacity .3s var(--eo),transform .3s var(--eo)}
+  .gt:hover img,.gt:focus-visible img{transform:scale(1.04)}
+  .gt:hover .gt-cap,.gt:focus-visible .gt-cap{opacity:1;transform:none}
+}
+body.m .g-grid,body.m .g-row{gap:14px}
+body.m .g-row{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+body.m .gt{aspect-ratio:4 / 3;height:auto;border-radius:18px}
+body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;transform:none;padding:0 12px}
+.js #gallery .lab,.js .gt{opacity:0;transform:translateY(16px);transition:opacity .6s var(--eo) var(--d,0s),transform .6s var(--eo) var(--d,0s)}
+.js #gallery.on .lab,.js #gallery.on .gt{opacity:1;transform:none}
+
+/* lightbox */
+.lb{
+  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:rgba(17,17,17,.92);opacity:0;visibility:hidden;transition:opacity .3s linear,visibility 0s .3s;touch-action:pan-y;
+}
+.lb.open{opacity:1;visibility:visible;transition-delay:0s}
+.lb-img{
+  display:block;max-width:90vw;max-height:min(86vh,calc(100vh - 120px));width:auto;height:auto;border-radius:calc(12px*var(--n));
+  transform:scale(.96);transition:transform .3s var(--glide);-webkit-user-select:none;user-select:none;
+}
+.lb.open .lb-img{transform:none}
+.lb-cap{display:flex;gap:14px;align-items:baseline;max-width:90vw;font-size:max(13px,calc(15px*var(--n)));font-weight:400;color:#F1ECEA}
+.lb-cap span:last-child{opacity:.6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb button{
+  position:absolute;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(241,236,234,.12);color:#F1ECEA;transition:background .25s;
+}
+.lb button:hover{background:rgba(241,236,234,.22)}
+.lb button:focus-visible{outline-color:#F1ECEA}
+.lb button svg{width:18px;height:18px}
+.lb-x{right:16px;top:16px}
+.lb-prev{left:16px;top:50%;margin-top:-22px}
+.lb-prev svg{transform:scaleX(-1)}
+.lb-next{right:16px;top:50%;margin-top:-22px}
+@media (max-width:700px){.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}}
+
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
   .js .tl-h .w,.js .rv,.js .tc{opacity:1;transform:none;filter:none;transition:none}
   .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.g-dots i,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw{animation:none}
+  .js #gallery .lab,.js .gt{opacity:1;transform:none;transition:none}
+  .gt img,.gt-cap,.lb,.lb-img{transition:none}
+  .gt:hover img,.gt:focus-visible img,.lb-img{transform:none}
 }
 </style>
 </head>
@@ -356,6 +413,8 @@ body.m #long{padding:0 16px 64px}
   <symbol id="i-rise" viewBox="0 0 16 16"><path d="M2.3 11.6 6 7.9l2.5 2.5 5-5M10 5.2h3.6v3.6"/></symbol>
   <symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.3" y="2.3" width="4.6" height="4.6" rx="1.2"/><rect x="9.1" y="2.3" width="4.6" height="4.6" rx="1.2"/><rect x="2.3" y="9.1" width="4.6" height="4.6" rx="1.2"/><rect x="9.1" y="9.1" width="4.6" height="4.6" rx="1.2"/></symbol>
   <symbol id="i-flag" viewBox="0 0 16 16"><path d="M3.8 14.2V2.4M3.8 2.9h8.6l-2.2 3 2.2 3H3.8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 16 16"><rect x="2.3" y="2.8" width="11.4" height="10.4" rx="2.2"/><circle cx="5.9" cy="6.3" r="1.1"/><path d="M2.6 11.4 6 8.4l2.4 2.1 2-1.8 3.2 2.9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.2 14 5.4 8 8.6 2 5.4zM2.2 8.4 8 11.5l5.8-3.1M2.2 11 8 14.1l5.8-3.1"/></symbol>
 </svg>
 
@@ -520,14 +579,38 @@ body.m #long{padding:0 16px 64px}
   </div>
 </section>
 
-<!-- PLACEHOLDER: the long story goes here -->
-<section id="long" aria-label="The full story">
-  <div class="long-in">
-    <p>The full story is being written.</p>
-    <a href="index.html#case-studies">Back to all case studies</a>
+<section id="long" aria-label="Gallery and the full story">
+  <div class="long-wrap">
+    <div id="gallery">
+      <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Gallery</h2>
+      <div class="g-grid">
+        <div class="g-row g-row1">
+        <button class="gt" type="button" data-i="0" aria-haspopup="dialog"><img src="assets/gallery-1.jpg" width="1600" height="1120" alt="Dial Direct · Car details step" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="gt-cap" aria-hidden="true">Dial Direct · Car details step</span></button>
+        <button class="gt" type="button" data-i="1" aria-haspopup="dialog"><img src="assets/gallery-2.jpg" width="1600" height="1064" alt="Auto &amp; General · Your premium" loading="lazy" decoding="async" style="object-position:47% 50%"><span class="gt-cap" aria-hidden="true">Auto &amp; General · Your premium</span></button>
+        </div>
+        <div class="g-row g-row2">
+        <button class="gt" type="button" data-i="2" aria-haspopup="dialog"><img src="assets/gallery-3.jpg" width="1600" height="1200" alt="Dial Direct · Car insurance page" loading="lazy" decoding="async" style="object-position:55% 45%"><span class="gt-cap" aria-hidden="true">Dial Direct · Car insurance page</span></button>
+        <button class="gt" type="button" data-i="3" aria-haspopup="dialog"><img src="assets/gallery-4.jpg" width="1600" height="1200" alt="Dial Direct · Car insurance on mobile" loading="lazy" decoding="async" style="object-position:60% 45%"><span class="gt-cap" aria-hidden="true">Dial Direct · Car insurance on mobile</span></button>
+        <button class="gt" type="button" data-i="4" aria-haspopup="dialog"><img src="assets/gallery-5.jpg" width="1600" height="1064" alt="Auto &amp; General · Personalise your premium" loading="lazy" decoding="async" style="object-position:35% 50%"><span class="gt-cap" aria-hidden="true">Auto &amp; General · Personalise your premium</span></button>
+        </div>
+      </div>
+    </div>
+    <!-- PLACEHOLDER: the long story goes here -->
+    <div class="long-in">
+      <p>The full story is being written.</p>
+      <a href="index.html#case-studies">Back to all case studies</a>
+    </div>
   </div>
 </section>
 </main>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Gallery" aria-hidden="true">
+  <img class="lb-img" alt="">
+  <p class="lb-cap" aria-live="polite"><span></span><span></span></p>
+  <button class="lb-prev" type="button" aria-label="Previous image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button class="lb-next" type="button" aria-label="Next image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button class="lb-x" type="button" aria-label="Close gallery"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
 
 <script>
 (() => {
@@ -925,6 +1008,58 @@ seg6El.addEventListener('keydown', sStop);
   io.observe(c2); io.observe(c6); io.observe(C[2]);
 })();
 
+/* ───────────── gallery + lightbox ───────────── */
+const gal = $('#gallery'), gTiles = $$('.gt'), gGrid = $('.g-grid');
+$('#gallery .lab').style.setProperty('--d', '0s');
+gTiles.forEach((t, i) => t.style.setProperty('--d', ((i + 1) * .07).toFixed(2) + 's'));
+const lb = $('.lb'), lbImg = $('.lb-img'), lbCap = $('.lb-cap span'), lbCount = $('.lb-cap span:last-child');
+const lbBtns = [$('.lb-prev'), $('.lb-next'), $('.lb-x')];
+let lbI = -1, lbFrom = null, galOn = false;
+function lbShow(i) {
+  lbI = (i + gTiles.length) % gTiles.length;
+  const img = $('img', gTiles[lbI]);
+  lbImg.src = img.getAttribute('src'); lbImg.alt = img.alt;
+  lbImg.width = img.width; lbImg.height = img.height;
+  lbCap.textContent = img.alt; lbCount.textContent = `${lbI + 1} / ${gTiles.length}`;
+}
+function lbOpen(i, from) {
+  lbFrom = from; lbShow(i);
+  lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+  root.style.overflow = body.style.overflow = 'hidden';        // page scrolling is locked while it is open
+  lbBtns[2].focus();
+}
+function lbClose() {
+  if (lbI < 0) return;
+  lbI = -1;
+  lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+  root.style.overflow = body.style.overflow = '';
+  if (lbFrom) lbFrom.focus();
+}
+gTiles.forEach((t, i) => t.addEventListener('click', () => lbOpen(i, t)));
+lbBtns[0].addEventListener('click', () => lbShow(lbI - 1));
+lbBtns[1].addEventListener('click', () => lbShow(lbI + 1));
+lbBtns[2].addEventListener('click', lbClose);
+lb.addEventListener('click', e => { if (e.target === lb || e.target === lbCap.parentElement) lbClose(); });
+addEventListener('keydown', e => {
+  if (lbI < 0) return;
+  if (e.key === 'Escape') { e.preventDefault(); lbClose(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(lbI - 1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(lbI + 1); }
+  else if (e.key === 'Tab') {                                   // focus stays inside
+    e.preventDefault();
+    const k = lbBtns.indexOf(document.activeElement);
+    lbBtns[(k + (e.shiftKey ? -1 : 1) + lbBtns.length) % lbBtns.length].focus();
+  }
+});
+let lbX = null;
+lb.addEventListener('pointerdown', e => { lbX = e.pointerType === 'mouse' ? null : e.clientX; });
+lb.addEventListener('pointerup', e => {
+  if (lbX === null) return;
+  const dx = e.clientX - lbX; lbX = null;
+  if (Math.abs(dx) > 40) lbShow(lbI + (dx < 0 ? 1 : -1));       // swipe
+});
+lb.addEventListener('pointercancel', () => { lbX = null; });
+
 /* ───────────── frame loop ───────────── */
 let last = performance.now(), entered = false, enteredAt = 0;
 function frame(now) {
@@ -936,6 +1071,8 @@ function frame(now) {
     entered = true; enteredAt = now;
     sec.classList.add('on');
   }
+
+  if (!galOn && gGrid.getBoundingClientRect().top < H * (mobile ? .92 : .86)) { galOn = true; gal.classList.add('on'); }
 
   vUpdate(dt);
   const talking = vPlaying();                       // cards 2 and 6 hold while the voice note plays
