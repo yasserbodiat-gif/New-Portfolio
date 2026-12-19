@@ -95,7 +95,7 @@ body.m .tl-head{flex-direction:column;gap:20px}
 body.m .tile{width:72px;height:72px;border-radius:14px;font-size:26px}
 .tl-text{flex:1;min-width:0}
 body.m .tl-text{width:100%}
-.tl-h{font-size:var(--tfs);font-weight:500;letter-spacing:-.025em;line-height:1.2;color:var(--ink);max-width:calc(760px*var(--n))}
+.tl-h{font-size:var(--tfs);font-weight:500;letter-spacing:-.025em;line-height:1.2;color:var(--ink);max-width:calc(1000px*var(--n))}
 body.m .tl-h{max-width:none}
 .tl-h .g{color:var(--muted)}
 .tl-h .w{display:inline-block}
@@ -341,7 +341,7 @@ body.m #long{padding:0 16px 64px}
 .long-in a:hover{color:var(--ink)}
 
 /* ───────────── Gallery ───────────── */
-#gallery{padding:calc(48px*var(--n)) 0 calc(56px*var(--n));--c-sub:var(--subg);--c-trk:var(--trk)}
+#gallery{padding:calc(48px*var(--n)) 0 calc(72px*var(--n));--c-sub:var(--subg);--c-trk:var(--trk)}
 .g-grid{margin-top:calc(20px*var(--n));display:flex;flex-direction:column;gap:calc(20px*var(--n))}
 .g-row{display:grid;gap:calc(20px*var(--n))}
 .g-row1{grid-template-columns:minmax(0,7fr) minmax(0,5fr);height:calc(420px*var(--n));min-height:300px}
@@ -371,7 +371,7 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
 
 /* ───────────── The system ───────────── */
 #system{
-  padding:calc(40px*var(--n)) 0 calc(72px*var(--n));display:flex;flex-direction:column;align-items:center;text-align:center;
+  border-top:1px solid rgba(31,36,48,.1);padding:calc(72px*var(--n)) 0 calc(72px*var(--n));display:flex;flex-direction:column;align-items:center;text-align:center;
   --c-sub:var(--subg);--c-trk:var(--trk);
 }
 #system .lab{align-self:center;margin:0}
@@ -500,8 +500,8 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
     <header class="tl-head">
       <div class="tile" aria-hidden="true">SJ</div>
       <div class="tl-text">
-        <h1 class="tl-h"><span class="s1">I redesigned how people buy car and home insurance online.</span> <span class="s2 g">Going live March 2027.</span></h1>
-        <p class="role rv">I'm a design lead. This started as my own idea, became a proof of concept, and is now on the roadmap for five insurance brands.</p>
+        <h1 class="tl-h"><span class="s1">Buying insurance, redesigned.</span> <span class="s2 g">Live March 2027.</span></h1>
+        <p class="role rv">From my own proposal to the roadmap for five insurance brands.</p>
 
         <div class="ctl rv">
           <div class="vn" role="group" aria-label="Voice note">
@@ -516,7 +516,7 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
             <span class="vn-time" aria-hidden="true">0:22</span>
             <audio id="vn-audio" src="assets/voice-note.mp3" preload="metadata"></audio>
           </div>
-          <div class="pill"><i aria-hidden="true"></i>Going live March 2027</div>
+          <div class="pill"><i aria-hidden="true"></i>Approved proof of concept</div>
         </div>
 
         <button class="tr-btn rv" type="button" aria-expanded="false" aria-controls="transcript">Read transcript</button>
@@ -655,9 +655,9 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
         <button class="gt" type="button" data-i="1" aria-haspopup="dialog"><img src="assets/gallery-2.jpg" width="1600" height="1064" alt="Auto &amp; General · Your premium" loading="lazy" decoding="async" style="object-position:47% 50%"><span class="gt-cap" aria-hidden="true">Auto &amp; General · Your premium</span></button>
         </div>
         <div class="g-row g-row2">
-        <button class="gt" type="button" data-i="2" aria-haspopup="dialog"><img src="assets/gallery-3.jpg" width="1600" height="1200" alt="Dial Direct · Car insurance page" loading="lazy" decoding="async" style="object-position:55% 45%"><span class="gt-cap" aria-hidden="true">Dial Direct · Car insurance page</span></button>
-        <button class="gt" type="button" data-i="3" aria-haspopup="dialog"><img src="assets/gallery-4.jpg" width="1600" height="1200" alt="Dial Direct · Car insurance on mobile" loading="lazy" decoding="async" style="object-position:60% 45%"><span class="gt-cap" aria-hidden="true">Dial Direct · Car insurance on mobile</span></button>
-        <button class="gt" type="button" data-i="4" aria-haspopup="dialog"><img src="assets/gallery-5.jpg" width="1600" height="1064" alt="Auto &amp; General · Personalise your premium" loading="lazy" decoding="async" style="object-position:35% 50%"><span class="gt-cap" aria-hidden="true">Auto &amp; General · Personalise your premium</span></button>
+        <button class="gt" type="button" data-i="2" aria-haspopup="dialog"><img src="assets/gallery-onboard.jpg" width="1600" height="1200" alt="Dial Direct · Start my quote" loading="lazy" decoding="async" style="object-position:52% 50%"><span class="gt-cap" aria-hidden="true">Dial Direct · Start my quote</span></button>
+        <button class="gt" type="button" data-i="3" aria-haspopup="dialog"><img src="assets/gallery-ffw.jpg" width="1600" height="1066" alt="First for Women · Parking questions" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="gt-cap" aria-hidden="true">First for Women · Parking questions</span></button>
+        <button class="gt" type="button" data-i="4" aria-haspopup="dialog"><img src="assets/gallery-figma.jpg" width="1600" height="1066" alt="The working file · Five brands, one system" loading="lazy" decoding="async" style="object-position:52% 40%"><span class="gt-cap" aria-hidden="true">The working file · Five brands, one system</span></button>
         </div>
       </div>
     </div>
