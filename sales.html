@@ -211,7 +211,6 @@ body.m .tr p{max-width:none}
 /* card 1: timeline */
 .t-name{font-size:max(19px,calc(22px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.2}
 .t-dates{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.3em}
-.t-detail{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.4;margin-top:.7em}
 .t-slider{position:relative;margin:0 max(26px,calc(28px*var(--n)));height:46px;cursor:pointer;touch-action:pan-y;border-radius:6px;-webkit-user-select:none;user-select:none}
 .t-slider::before{content:"";position:absolute;left:-26px;right:-26px;top:0;bottom:0}     /* the whole strip, labels included, is the hit area */
 .t-rail,.t-fill{position:absolute;left:0;right:0;top:11px;height:2px;border-radius:2px}
@@ -230,7 +229,7 @@ body.m .tr p{max-width:none}
 /* card 2: what they said */
 .q-body{
   flex:1;margin-top:calc(12px*var(--n));display:grid;gap:0 calc(16px*var(--n));
-  grid-template-columns:min(calc(max(230px,calc(264px*var(--n))) - 84px*var(--n)),38%) minmax(0,1fr);
+  grid-template-columns:min(calc(max(230px,calc(264px*var(--n))) - 84px*var(--n)),28%) minmax(0,1fr);
   grid-template-rows:1fr auto;
 }
 .q-tile{
@@ -239,7 +238,7 @@ body.m .tr p{max-width:none}
 }
 .q-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .q-live{min-width:0}
-.q-quote{font-size:max(16px,calc(18px*var(--n)));font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.q-quote{font-size:max(14px,calc(18px*var(--n)));font-weight:500;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .q-who{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.6em;line-height:1.35}
 .q-ctl{min-width:0;padding-top:calc(12px*var(--n))}
 .q-prog{display:flex;align-items:center;gap:12px}
@@ -253,27 +252,27 @@ body.m .tr p{max-width:none}
 .q-btns .held .i-play{display:block}
 .stack .q-body{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px 14px;margin-top:14px}
 .stack .q-live{display:contents}
-.stack .q-quote{grid-column:1 / 3;grid-row:1}
+.stack .q-quote{grid-column:1 / 3;grid-row:1;font-size:max(16px,calc(18px*var(--n)))}
 .stack .q-tile{grid-column:1;grid-row:2;width:64px;border-radius:12px}
 .stack .q-who{grid-column:2;grid-row:2;align-self:center;margin:0}
 .stack .q-ctl{grid-column:1 / 3;grid-row:3;padding-top:2px}
 
 /* card 3: at a glance */
 .g-fig{font-size:max(44px,calc(56px*var(--n)));font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.g-cap{font-size:max(15px,calc(16px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.35;margin-top:.5em}
-/* 30 dots = today's journey: 10 columns by 3 rows */
-.g-dots{
-  display:grid;grid-template-columns:repeat(10,max(7px,calc(10px*var(--n))));gap:max(4px,calc(6px*var(--n)));
-  margin-top:calc(16px*var(--n));align-self:flex-start;
-}
-.stack .g-dots{margin-top:14px}
-.g-dots i{aspect-ratio:1;border-radius:50%;background-color:rgba(31,36,48,.3);transition:background-color .3s linear}
-.g-dots i.a{background-color:var(--accent)}
-.g-dots i.f{background-color:rgba(31,36,48,.12)}
+/* Today against New: two bars under the figure */
+.g-bars{display:flex;flex-direction:column;gap:max(8px,calc(10px*var(--n)));margin-top:calc(18px*var(--n))}
+.stack .g-bars{margin-top:16px}
+.g-bar{display:flex;align-items:center;gap:calc(10px*var(--n))}
+.g-bl{flex:none;width:max(40px,calc(44px*var(--n)));font-size:max(11px,calc(12px*var(--n)));font-weight:400;color:var(--c-mut)}
+.g-track{position:relative;flex:1;min-width:0;height:max(6px,calc(8px*var(--n)));border-radius:99px;overflow:hidden}
+.g-track i{position:absolute;inset:0;border-radius:99px}
+.g-today{background:rgba(31,36,48,.18)}
+.g-new{background:var(--accent)}
+.g-bv{flex:none;width:max(38px,calc(42px*var(--n)));text-align:right;font-size:max(12px,calc(13px*var(--n)));font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* card 4: five brands */
 .b-h{font-size:max(20px,calc(24px*var(--n)));font-weight:500;letter-spacing:-.025em;line-height:1.2}
-.b-note{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.4;margin-top:.5em}
+.b-note{font-size:max(14px,calc(15px*var(--n)));font-weight:400;color:var(--c-sub);line-height:1.4;margin-top:.5em;min-height:1.4em}
 /* five overlapping circles; their bottom third runs off the card's bottom edge (the card clips them) */
 #c4 .body{container-type:inline-size}
 .circles{
@@ -392,7 +391,7 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
   .js .tl-h .w,.js .rv,.js .tc{opacity:1;transform:none;filter:none;transition:none}
-  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.g-dots i,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
+  .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw{animation:none}
   .js #gallery .lab,.js .gt{opacity:1;transform:none;transition:none}
   .gt img,.gt-cap,.lb,.lb-img{transition:none}
@@ -475,7 +474,6 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
             <div class="t-text" aria-live="polite">
               <p class="t-name">Approved</p>
               <p class="t-dates">On the company roadmap</p>
-              <p class="t-detail">Presented up to executive level and approved for the roadmap.</p>
             </div>
             <div class="foot">
               <div class="t-slider" role="slider" tabindex="0" aria-label="Project phase" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3" aria-valuetext="Approved">
@@ -513,9 +511,11 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
           <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-rise"/></svg>At a glance</h2>
           <div class="body">
             <p class="g-fig" aria-hidden="true">−<span class="g-num">66</span>%</p>
-            <p class="g-cap" aria-hidden="true">fewer steps than today's journey</p>
-            <p class="sr g-sr" aria-live="polite">−66%, fewer steps than today's journey</p>
-            <div class="g-dots" role="img" aria-label="10 of 30 steps remain"></div>
+            <p class="sr g-sr" aria-live="polite">−66%. Today 30 steps, new journey 10 steps</p>
+            <div class="g-bars" role="img" aria-label="Today 30 steps, new journey 10 steps">
+              <div class="g-bar"><span class="g-bl">Today</span><span class="g-track"><i class="g-today"></i></span><span class="g-bv g-v1">30</span></div>
+              <div class="g-bar"><span class="g-bl">New</span><span class="g-track"><i class="g-new" style="transform:translateX(-67%)"></i></span><span class="g-bv g-v2">10</span></div>
+            </div>
             <div class="foot">
               <div class="seg" role="radiogroup" aria-label="Figure">
                 <span class="seg-thumb" aria-hidden="true"></span>
@@ -534,7 +534,7 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
           <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Scale</h2>
           <div class="body">
             <p class="b-h">One journey, five brands.</p>
-            <p class="b-note" aria-live="polite">Built once on a shared design system, then themed for each brand.</p>
+            <p class="b-note" aria-live="polite"></p>
             <div class="circles" role="group" aria-label="Brands"></div>
           </div>
         </article>
@@ -543,7 +543,7 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
         <article class="tc" id="c5">
           <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><span class="p-lab">The problem</span></h2>
           <div class="body">
-            <p class="p-sent" aria-live="polite">Getting a price takes 30 steps and about three minutes, on a journey used mostly on mobile.</p>
+            <p class="p-sent" aria-live="polite">30 steps to get a price.</p>
             <div class="foot">
               <div class="seg" role="radiogroup" aria-label="View">
                 <span class="seg-thumb" aria-hidden="true"></span>
@@ -560,7 +560,7 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
           <div class="body">
             <div class="s-text" aria-live="off">
               <p class="s-title"><span class="num">01</span>Frame the problem</p>
-              <p class="s-desc">I audit what exists and put the problem in context before designing anything. Here: 30 steps, 47 taps and a minute of loading.</p>
+              <p class="s-desc">Audit what exists before designing anything.</p>
             </div>
             <div class="foot">
               <div class="seg" role="radiogroup" aria-label="Step">
@@ -630,24 +630,24 @@ const sec = $('#tldr'), row1 = $('.row1'), row2 = $('.row2');
 const C = [1, 2, 3, 4, 5, 6].map(i => $('#c' + i));
 
 /* ───────────── content (character limits are in the brief) ───────────── */
-const PHASES = [                                     // short ≤9, name ≤22, stage note ≤20, detail ≤70
-  { short: 'Idea',     name: 'The idea',         dates: 'Audit and research',     detail: 'I audited the live journey and found it long and slow on mobile.' },
-  { short: 'POC',      name: 'Proof of concept', dates: 'Prototype and testing',  detail: 'Two interaction models prototyped, then tested with real users.' },
-  { short: 'Approved', name: 'Approved',         dates: 'On the company roadmap', detail: 'Presented up to executive level and approved for the roadmap.' },
-  { short: 'Launch',   name: 'Launch',           dates: 'March 2027',             detail: 'The new journeys go live across all five insurance brands.', planned: true }
+const PHASES = [                                     // short ≤9, name ≤22, one short line ≤24
+  { short: 'Idea',     name: 'The idea',         dates: 'Audit and research' },
+  { short: 'POC',      name: 'Proof of concept', dates: 'Prototyped and tested' },
+  { short: 'Approved', name: 'Approved',         dates: 'On the company roadmap' },
+  { short: 'Launch',   name: 'Launch',           dates: 'March 2027', planned: true }
 ];
 const CURRENT_PHASE = 2;
 const QUOTES = [                                     // quote ≤120, who ≤48
   { quote: '“A clear vision forward on sales.”', who: 'Senior Product Owner, Sales', color: '#EFCEBE' },
-  { quote: '“Not just redesigning sales, but also shaping our sales design and customer-oriented culture.”', who: 'Senior Product Owner, Sales', color: '#BAD9E6' },
+  { quote: '“Shaping our sales design and customer-oriented culture.”', who: 'Senior Product Owner, Sales', color: '#BAD9E6' },
   { quote: '“Modern. Seamless. Confidence-building.”', who: 'Words used by participants in user testing', color: '#B0AEC6' }
 ];
 const FIGURES = [                                    // shown as −N%: the sign and the % stay still while the digits count up from 0
-  { value: 66, keep: 10, caption: "fewer steps than today's journey", dots: '10 of 30 steps remain' },
-  { value: 67, keep: 10, caption: 'less time on loading screens',     dots: '10 of 30 parts of the loading time remain' },
-  { value: 33, keep: 20, caption: 'faster to a price, estimated',     dots: '20 of 30 parts of the time to a price remain' }
+  { value: 66, today: '30',    now: '10',    frac: .33, label: 'Today 30 steps, new journey 10 steps' },
+  { value: 67, today: '60 s',  now: '20 s',  frac: .33, label: 'Today 60 seconds of loading, new journey 20 seconds' },
+  { value: 33, today: '3 min', now: '2 min', frac: .67, label: 'Today 3 minutes to a price, new journey 2 minutes' }
 ];
-const BRAND_REST = 'Built once on a shared design system, then themed for each brand.';
+const BRAND_REST = '';                               // nothing at rest; the brand's name shows here when a circle is picked
 const BRANDS = [                                     // left to right
   { name: 'Dial Direct',      color: '#0D28BE' },
   { name: 'Budget Insurance', color: '#51A8DC' },
@@ -655,13 +655,13 @@ const BRANDS = [                                     // left to right
   { name: 'First For Women',  color: '#C93B75' },
   { name: 'Auto & General',   color: '#6C1311' }
 ];
-const TODAY = 'Getting a price takes 30 steps and about three minutes, on a journey used mostly on mobile.';
-const AIM = 'A faster, simpler way to buy cover: fewer steps, less waiting, and more people finishing.';      // an intention, never a result
-const STEPS = [                                      // title ≤26 (with number), description ≤150
-  { title: 'Frame the problem',       desc: 'I audit what exists and put the problem in context before designing anything. Here: 30 steps, 47 taps and a minute of loading.' },
-  { title: 'Explore and compare',     desc: 'I test options against principles, not taste. Two interaction models were scored on a matrix, prototyped, and merged into a hybrid.' },
-  { title: 'Test with people',        desc: 'Both journeys went through moderated testing, end to end. The new one won on every measure, including motivation to complete.' },
-  { title: 'Get backing, then build', desc: 'I took the case up to executive level, got it onto the roadmap, then led my team through the build for all five brands.' }
+const TODAY = '30 steps to get a price.';
+const AIM = 'Down to about 10.';      // an intention, never a result
+const STEPS = [                                      // title ≤26 (with number), one line each
+  { title: 'Frame the problem',       desc: 'Audit what exists before designing anything.' },
+  { title: 'Explore and compare',     desc: 'Two models prototyped, scored and merged.' },
+  { title: 'Test with people',        desc: 'The new journey won on every measure.' },
+  { title: 'Get backing, then build', desc: 'Approved at executive level, built for five brands.' }
 ];
 
 /* ───────────── layout / scaling (the site's sizing function) ───────────── */
@@ -675,7 +675,7 @@ function layout() {
   root.style.setProperty('--n', n);
   root.style.setProperty('--tfs', (mobile ? Math.min(W * .062, 28) : Math.min(W * .026, H * .048)) + 'px');
   // narrow screens (the mobile breakpoint, and short landscape phones): cards stack in the mobile order
-  const st = mobile || W < 900;
+  const st = mobile || W < 1000;
   sec.classList.toggle('two', st && !mobile && W >= 640);
   if (st !== stack) { stack = st; sec.classList.toggle('stack', st); arrange(); }
 }
@@ -841,7 +841,7 @@ trBtn.addEventListener('click', () => {
 
 /* ───────────── card 1: timeline (slider) ───────────── */
 const tSlider = $('.t-slider'), tFill = $('.t-fill'), tCarry = $('.t-carry'), tText = $('.t-text');
-const tName = $('.t-name'), tDates = $('.t-dates'), tDetail = $('.t-detail');
+const tName = $('.t-name'), tDates = $('.t-dates');
 const TN = PHASES.length - 1;
 $('.t-stops').innerHTML = PHASES.map((p, i) =>
   `<i class="t-stop${p.planned ? ' planned' : ''}" style="left:${(i / TN * 100).toFixed(2)}%"></i>` +
@@ -857,7 +857,7 @@ function setPhase(i, anim) {
   if (i === ph && anim) return;
   ph = i;
   const p = PHASES[i];
-  tName.textContent = p.name; tDates.textContent = p.dates; tDetail.textContent = p.detail;
+  tName.textContent = p.name; tDates.textContent = p.dates;
   tSlider.setAttribute('aria-valuenow', i + 1);
   tSlider.setAttribute('aria-valuetext', p.name + (p.planned ? ' (planned)' : ''));
   if (anim) rise(tText, 400);
@@ -916,32 +916,29 @@ c2.addEventListener('focusout', () => { qFocus = false; });
 qHoldUI();
 
 /* ───────────── card 3: at a glance (segmented control) ───────────── */
-const gFig = $('.g-num'), gCap = $('.g-cap'), gSr = $('.g-sr');
-const gDotBox = $('.g-dots');
-gDotBox.innerHTML = '<i></i>'.repeat(30);
-const gDots = [...gDotBox.children];
-let gRun = 0;
-// all 30 show, then the ones that drop out fade to faint and the rest turn accent, 20 ms apart, in reading order
-function runDots(i, instant) {
-  const keep = FIGURES[i].keep, run = ++gRun;
-  gDotBox.setAttribute('aria-label', FIGURES[i].dots);
-  const end = (d, k) => { d.className = k < keep ? 'a' : 'f'; };
-  if (instant) { gDots.forEach(end); return; }
-  gDots.forEach((d, k) => { d.className = ''; setTimeout(() => { if (run === gRun) end(d, k); }, 120 + k * 20); });
+const gFig = $('.g-num'), gSr = $('.g-sr');
+const gBars = $('.g-bars'), gNew = $('.g-new'), gV1 = $('.g-v1'), gV2 = $('.g-v2');
+// the New bar starts at the Today width and shrinks to its size while the figure counts
+function runBars(i, instant) {
+  const f = FIGURES[i], end = `translateX(${-(1 - f.frac) * 100}%)`;
+  gBars.setAttribute('aria-label', f.label);
+  gV1.textContent = f.today; gV2.textContent = f.now;
+  if (instant) { gNew.style.transition = 'none'; gNew.style.transform = end; return; }
+  gNew.style.transition = 'none'; gNew.style.transform = 'translateX(0)';
+  void gNew.offsetWidth;
+  gNew.style.transition = `transform .7s ${GLIDE}`; gNew.style.transform = end;
 }
-runDots(0, true);
 let cnt = null, gPending = false, gSeen = false;
 function startCount(i, dur) {
   const f = FIGURES[i];
-  runDots(i, reduced);
+  runBars(i, reduced);
   if (reduced) { gFig.textContent = f.value; return; }
   cnt = { from: 0, to: f.value, t0: performance.now(), dur };
   gFig.textContent = 0;
 }
 const seg3 = segmented($('#c3 .seg'), i => {
   const f = FIGURES[i];
-  gCap.textContent = f.caption; fade(gCap, 300);
-  gSr.textContent = `−${f.value}%, ${f.caption}`;
+  gSr.textContent = `−${f.value}%. ${f.label}`;
   gPending = false; gSeen = true;
   startCount(i, 700);
 });
