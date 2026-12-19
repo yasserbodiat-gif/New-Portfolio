@@ -238,11 +238,7 @@ body.m .tr p{max-width:none}
   grid-row:1 / 3;align-self:start;width:100%;aspect-ratio:1;border-radius:calc(12px*var(--n));
   position:relative;overflow:hidden;background-color:#EFCEBE;color:var(--ink);transition:background-color .45s linear;
 }
-/* one large opening quotation mark; about a quarter of it runs off the tile's top-left edge */
-.q-mark{
-  position:absolute;left:-.07em;top:-.2em;font-size:calc(160px*var(--n));font-weight:700;line-height:1;
-  transform:rotate(-6deg);transform-origin:30% 30%;
-}
+.q-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .q-live{min-width:0}
 .q-quote{font-size:max(16px,calc(18px*var(--n)));font-weight:500;line-height:1.35;letter-spacing:-.01em}
 .q-who{font-size:max(13px,calc(14px*var(--n)));font-weight:400;color:var(--c-mut);margin-top:.6em;line-height:1.35}
@@ -260,7 +256,6 @@ body.m .tr p{max-width:none}
 .stack .q-live{display:contents}
 .stack .q-quote{grid-column:1 / 3;grid-row:1}
 .stack .q-tile{grid-column:1;grid-row:2;width:64px;border-radius:12px}
-.stack .q-mark{font-size:84px}
 .stack .q-who{grid-column:2;grid-row:2;align-self:center;margin:0}
 .stack .q-ctl{grid-column:1 / 3;grid-row:3;padding-top:2px}
 
@@ -438,7 +433,7 @@ body.m #long{padding:0 16px 64px}
         <article class="tc" id="c2">
           <h2 class="lab"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>What they said</h2>
           <div class="q-body">
-            <div class="q-tile" aria-hidden="true"><span class="q-mark">“</span></div>
+            <div class="q-tile"><img src="assets/sales-mock.jpg" width="800" height="800" alt="A hand holding a phone that shows the new sales journey." decoding="async"></div>
             <div class="q-live" aria-live="off">
               <p class="q-quote">“A clear vision forward on sales.”</p>
               <p class="q-who">Senior Product Owner, Sales</p>
@@ -811,7 +806,7 @@ tSlider.addEventListener('keydown', e => {
 setPhase(ph, false); tPos(ph / TN, false);
 
 /* ───────────── card 2: what they said (player) ───────────── */
-const c2 = C[1], qTile = $('.q-tile'), qMark = $('.q-mark'), qLive = $('.q-live'), qQuote = $('.q-quote'), qWho = $('.q-who');
+const c2 = C[1], qTile = $('.q-tile'), qLive = $('.q-live'), qQuote = $('.q-quote'), qWho = $('.q-who');
 const qFill = $('.q-fill'), qCount = $('.q-count'), qHoldBtn = $('.q-hold');
 const Q_MS = 6000;
 let qi = 0, qT = 0, qUser = reduced, qHover = false, qFocus = false, qVis = false;
@@ -823,8 +818,6 @@ function setQuote(i, manual) {
   qQuote.textContent = q.quote; qWho.textContent = q.who;
   qCount.textContent = `${qi + 1} / ${QUOTES.length}`;
   rise(qQuote, 500); rise(qWho, 500);
-  // the mark nudges 6° and settles back (back-out)
-  if (!reduced && qMark.animate) qMark.animate([{ transform: 'rotate(-6deg)' }, { transform: 'rotate(0deg)', offset: .3, easing: 'cubic-bezier(.34,1.38,.64,1)' }, { transform: 'rotate(-6deg)' }], { duration: 500, easing: 'ease-out' });
 }
 function qHoldUI() {
   qHoldBtn.classList.toggle('held', qUser);
