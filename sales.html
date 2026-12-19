@@ -369,6 +369,64 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
 .js #gallery .lab,.js .gt{opacity:0;transform:translateY(16px);transition:opacity .6s var(--eo) var(--d,0s),transform .6s var(--eo) var(--d,0s)}
 .js #gallery.on .lab,.js #gallery.on .gt{opacity:1;transform:none}
 
+/* ───────────── The system ───────────── */
+#system{
+  padding:calc(40px*var(--n)) 0 calc(72px*var(--n));display:flex;flex-direction:column;align-items:center;text-align:center;
+  --c-sub:var(--subg);--c-trk:var(--trk);
+}
+#system .lab{align-self:center;margin:0}
+#system .sy-found .lab,#system .sy-kid .lab{align-self:flex-start}
+#system .sy-carry{margin-top:calc(56px*var(--n))}
+.sy-h{font-size:var(--tfs);font-weight:500;letter-spacing:-.025em;line-height:1.2;color:var(--ink);margin:calc(18px*var(--n)) 0 0;max-width:calc(760px*var(--n))}
+.sy-h .g{color:var(--muted)}
+.sy-intro{font-size:max(15px,calc(17px*var(--n)));font-weight:400;color:var(--subg);line-height:1.45;max-width:calc(620px*var(--n));margin-top:calc(14px*var(--n))}
+.sy-dia{margin-top:calc(44px*var(--n));width:100%;display:flex;flex-direction:column;align-items:center}
+.sy-src{
+  width:calc(300px*var(--n));min-width:230px;max-width:100%;text-align:left;background:var(--ink);color:#F1ECEA;
+  border-radius:calc(20px*var(--n));padding:calc(20px*var(--n)) calc(24px*var(--n));
+}
+.sy-small{display:flex;align-items:center;gap:calc(8px*var(--n));font-size:max(12px,calc(13px*var(--n)));font-weight:500;color:#D9D4D3}
+.sy-small i{width:max(7px,calc(8px*var(--n)));height:max(7px,calc(8px*var(--n)));border-radius:50%;background:var(--accent);flex:none}
+.sy-t{font-size:max(19px,calc(22px*var(--n)));font-weight:500;letter-spacing:-.02em;line-height:1.2;margin-top:.35em}
+.sy-s{font-size:max(14px,calc(15px*var(--n)));font-weight:400;line-height:1.35;margin-top:.3em;color:var(--subg)}
+.sy-src .sy-s{color:#C9C5C6}
+/* connector: a 1px line ending in a dot */
+.sy-con{position:relative;width:1px;height:calc(36px*var(--n));min-height:26px;background:rgba(31,36,48,.35);flex:none}
+.sy-con::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin:0 0 -3px -3.5px;border-radius:50%;background:var(--ink)}
+.sy-card{background:var(--card);border:1px solid var(--card-line);border-radius:calc(20px*var(--n));box-shadow:var(--card-shadow);text-align:left}
+.sy-found{width:100%;max-width:calc(980px*var(--n));padding:calc(20px*var(--n));margin-top:calc(8px*var(--n));display:flex;flex-direction:column}
+.sy-found .lab{align-self:flex-start}
+.sy-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(14px*var(--n));margin-top:calc(14px*var(--n))}
+.sy-tile{
+  display:block;text-align:left;min-height:calc(92px*var(--n));border-radius:calc(14px*var(--n));padding:calc(18px*var(--n));
+  background-color:#FFFFFF;border:1px solid rgba(31,36,48,.12);color:var(--ink);
+  transition:background-color .3s var(--inout),color .3s var(--inout),border-color .3s var(--inout);
+}
+.sy-tile b{display:block;font-size:max(16px,calc(18px*var(--n)));font-weight:500;letter-spacing:-.015em;line-height:1.25}
+.sy-tile span{display:block;font-size:max(13px,calc(14px*var(--n)));font-weight:400;line-height:1.35;margin-top:.3em;color:var(--subg);transition:color .3s var(--inout)}
+.sy-tile[aria-pressed="true"]{background-color:var(--ink);border-color:var(--ink);color:#F1ECEA}
+.sy-tile[aria-pressed="true"] span{color:#C9C5C6}
+.sy-detail{font-size:max(15px,calc(16px*var(--n)));font-weight:400;color:var(--subg);line-height:1.45;margin:calc(16px*var(--n)) calc(2px*var(--n)) calc(4px*var(--n))}
+.sy-kids{display:flex;justify-content:center;gap:calc(20px*var(--n));width:100%}
+.sy-kid{flex:0 1 calc(300px*var(--n));min-width:0;display:flex;flex-direction:column;align-items:center}
+.sy-kid .sy-card{width:100%;padding:calc(20px*var(--n)) calc(22px*var(--n));margin-top:calc(8px*var(--n))}
+.sy-kid .lab{align-self:flex-start}
+.sy-carry{margin-top:calc(56px*var(--n))}
+.sy-rules{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(14px*var(--n));margin-top:calc(16px*var(--n))}
+.sy-rule{padding:calc(16px*var(--n)) calc(18px*var(--n));border-radius:calc(16px*var(--n))}
+.sy-rule i{display:block;font-style:normal;font-size:max(11px,calc(12px*var(--n)));font-weight:500;color:#B8481C;font-variant-numeric:tabular-nums}
+.sy-rule b{display:block;font-size:max(16px,calc(17px*var(--n)));font-weight:500;letter-spacing:-.015em;line-height:1.25;margin-top:.35em;color:var(--ink)}
+.sy-rule span{display:block;font-size:max(13px,calc(14px*var(--n)));font-weight:400;line-height:1.4;margin-top:.3em;color:var(--subg)}
+@media (max-width:999px){.sy-rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.m .sy-tiles,body.m .sy-rules{grid-template-columns:minmax(0,1fr);gap:10px}
+body.m .sy-tile{min-height:0;padding:14px 16px;border-radius:14px}
+body.m .sy-found{padding:16px;border-radius:18px}
+body.m .sy-kids{gap:12px}
+body.m .sy-kid .sy-card{padding:14px;border-radius:18px}
+body.m .sy-rule{padding:14px 16px;border-radius:16px}
+.js #system .rs{opacity:0;transform:translateY(16px);transition:opacity .6s var(--eo) var(--d,0s),transform .6s var(--eo) var(--d,0s)}
+.js #system.on .rs{opacity:1;transform:none}
+
 /* lightbox */
 .lb{
   position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
@@ -401,7 +459,8 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
   .tc,.lab,.seg,.seg-thumb,.seg button,.circles button,.q-tile,.tr,.vn-btn,.btn,.links a{transition:none}
   .p-sent .w.rw{animation:none}
   .js #gallery .lab,.js .gt{opacity:1;transform:none;transition:none}
-  .gt img,.gt-cap,.lb,.lb-img{transition:none}
+  .gt img,.gt-cap,.lb,.lb-img,.sy-tile,.sy-tile span{transition:none}
+  .js #system .rs{opacity:1;transform:none;transition:none}
   .gt:hover img,.gt:focus-visible img,.lb-img{transform:none}
 }
 </style>
@@ -600,6 +659,41 @@ body.m .gt-cap{left:12px;bottom:12px;max-width:calc(100% - 24px);opacity:1;trans
         <button class="gt" type="button" data-i="3" aria-haspopup="dialog"><img src="assets/gallery-4.jpg" width="1600" height="1200" alt="Dial Direct · Car insurance on mobile" loading="lazy" decoding="async" style="object-position:60% 45%"><span class="gt-cap" aria-hidden="true">Dial Direct · Car insurance on mobile</span></button>
         <button class="gt" type="button" data-i="4" aria-haspopup="dialog"><img src="assets/gallery-5.jpg" width="1600" height="1064" alt="Auto &amp; General · Personalise your premium" loading="lazy" decoding="async" style="object-position:35% 50%"><span class="gt-cap" aria-hidden="true">Auto &amp; General · Personalise your premium</span></button>
         </div>
+      </div>
+    </div>
+    <div id="system">
+      <h2 class="lab rs">The system</h2>
+      <p class="sy-h rs" role="heading" aria-level="2">Built for Sales. <span class="g">Inherited by two more.</span></p>
+      <p class="sy-intro rs">The design system and UX thinking I led for Sales now run VAPS and Business Insurance too.</p>
+      <div class="sy-dia">
+        <div class="sy-src rs">
+          <p class="sy-small"><i aria-hidden="true"></i>Built first</p>
+          <p class="sy-t">Sales journeys</p>
+          <p class="sy-s">Car and home insurance</p>
+        </div>
+        <div class="sy-con rs" aria-hidden="true"></div>
+        <div class="sy-card sy-found rs">
+          <h3 class="lab">Shared foundation</h3>
+          <div class="sy-tiles" role="group" aria-label="Shared foundation">
+            <button class="sy-tile" type="button" aria-pressed="true"><b>UX thinking</b><span>How we decide</span></button>
+            <button class="sy-tile" type="button" aria-pressed="false"><b>Design system</b><span>Parts and themes</span></button>
+            <button class="sy-tile" type="button" aria-pressed="false"><b>UX architecture</b><span>How a journey flows</span></button>
+          </div>
+          <p class="sy-detail" aria-live="polite">Six patterns for asking less and keeping people moving.</p>
+        </div>
+        <div class="sy-kids">
+          <div class="sy-kid rs"><div class="sy-con" aria-hidden="true"></div><div class="sy-card"><p class="lab">Inherited</p><p class="sy-t">VAPS</p><p class="sy-s">Value added products and services</p></div></div>
+          <div class="sy-kid rs"><div class="sy-con" aria-hidden="true"></div><div class="sy-card"><p class="lab">Inherited</p><p class="sy-t">Business Insurance</p><p class="sy-s">Cover for businesses</p></div></div>
+        </div>
+      </div>
+      <h3 class="lab sy-carry rs">The thinking that carries over</h3>
+      <div class="sy-rules">
+        <div class="sy-card sy-rule rs"><i>01</i><b>Ask less at once</b><span>Show only what this step needs.</span></div>
+        <div class="sy-card sy-rule rs"><i>02</i><b>Group the easy, isolate the hard</b><span>Sensitive questions get their own screen.</span></div>
+        <div class="sy-card sy-rule rs"><i>03</i><b>Show progress early</b><span>People feel they have already started.</span></div>
+        <div class="sy-card sy-rule rs"><i>04</i><b>Choose, don't type</b><span>Pick from options wherever possible.</span></div>
+        <div class="sy-card sy-rule rs"><i>05</i><b>Plain words</b><span>No insurance jargon in the questions.</span></div>
+        <div class="sy-card sy-rule rs"><i>06</i><b>Mark the milestones</b><span>A small moment of feedback per section.</span></div>
       </div>
     </div>
     <!-- PLACEHOLDER: the long story goes here -->
@@ -1064,6 +1158,23 @@ lb.addEventListener('pointerup', e => {
 });
 lb.addEventListener('pointercancel', () => { lbX = null; });
 
+/* ───────────── the system ───────────── */
+const sys = $('#system'), syTiles = $$('.sy-tile'), syDetail = $('.sy-detail');
+// PLACEHOLDER: lines 2 and 3 are stand-ins; the brief was cut off after the first
+const SY_DETAIL = [
+  'Six patterns for asking less and keeping people moving.',
+  'One set of parts, themed for each brand.',
+  'One journey structure, reused across products.'
+];
+$$('#system .rs').forEach((el, i) => el.style.setProperty('--d', (i * .07).toFixed(2) + 's'));
+syTiles.forEach((t, i) => t.addEventListener('click', () => {
+  if (t.getAttribute('aria-pressed') === 'true') return;       // one tile is always selected
+  syTiles.forEach((o, j) => o.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+  syDetail.textContent = SY_DETAIL[i];
+  rise(syDetail, 400);
+}));
+let sysOn = false;
+
 /* ───────────── frame loop ───────────── */
 let last = performance.now(), entered = false, enteredAt = 0;
 function frame(now) {
@@ -1078,6 +1189,7 @@ function frame(now) {
 
   if (!galOn && gGrid.getBoundingClientRect().top < H * (mobile ? .92 : .86)) { galOn = true; gal.classList.add('on'); }
 
+  if (!sysOn && sys.getBoundingClientRect().top < H * (mobile ? .92 : .86)) { sysOn = true; sys.classList.add('on'); }
   vUpdate(dt);
   const talking = vPlaying();                       // cards 2 and 6 hold while the voice note plays
 
