@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yasser Bodiat — Design Lead</title>
-<meta name="description" content="Design Lead in Johannesburg. I lead design across five insurance brands, building the systems, strategy and teams that take work from first audit to live product.">
+<meta name="description" content="Design Lead. I lead design across five insurance brands, building the systems, strategy and teams that take work from first audit to live product.">
 <meta property="og:title" content="Yasser Bodiat — Design Lead">
-<meta property="og:description" content="Design Lead in Johannesburg. I lead design across five insurance brands, building the systems, strategy and teams that take work from first audit to live product.">
+<meta property="og:description" content="Design Lead. I lead design across five insurance brands, building the systems, strategy and teams that take work from first audit to live product.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F1ECEA">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,7 +218,7 @@ body.m .process{top:17%}
 /* About me (inside the sky panel) */
 .about{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
 .ab-block{
-  width:100%;max-width:calc(1200px*var(--n));padding:0 calc(60px*var(--n));
+  position:relative;width:100%;max-width:calc(1200px*var(--n));padding:0 calc(60px*var(--n));
   display:grid;grid-template-columns:1.1fr .9fr;gap:calc(100px*var(--n));align-items:start;
   will-change:transform,opacity;
 }
@@ -229,7 +229,7 @@ body.m .process{top:17%}
   color:#5B5A62;margin-bottom:calc(40px*var(--n));
 }
 .ab-h{
-  font-size:calc(clamp(40px,6vw,68px)*var(--n));font-weight:500;line-height:1.05;letter-spacing:-.05em;
+  font-size:calc(clamp(34px,4.6vw,56px)*var(--n));font-weight:500;line-height:1.08;letter-spacing:-.04em;
   max-width:calc(620px*var(--n));color:var(--ink);margin:0 0 calc(48px*var(--n));
 }
 .ab-h .g{color:#8D8893}
@@ -262,21 +262,25 @@ body.m .process{top:17%}
 @media (hover:hover) and (pointer:fine){.ab-photo:hover img,.ab-photo:hover .ab-ph{transform:scale(1.05)}}
 .ab-ph{transition:transform 1s var(--eg)}
 .ab-bob{position:absolute;left:calc(-40px*var(--n));bottom:calc(40px*var(--n));width:calc(280px*var(--n))}
-.ab-stat{
-  padding:calc(32px*var(--n));border-radius:calc(24px*var(--n));background:#1F2430;
-  box-shadow:0 calc(40px*var(--n)) calc(80px*var(--n)) calc(-20px*var(--n)) rgba(31,36,48,.35);
-}
+.ab-stat{position:relative;padding:calc(32px*var(--n));border-radius:calc(24px*var(--n));background:#1F2430}
+/* the shadow and the fade to the dark colour are their own layers, so the zoom only changes opacities */
+.ab-sh,.ab-dk{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.ab-sh{box-shadow:0 calc(40px*var(--n)) calc(80px*var(--n)) calc(-20px*var(--n)) rgba(31,36,48,.35)}
+.ab-dk{background:var(--deep);opacity:0}
+.ab-in{position:relative}
+.ab-bob,.ab-left,.ab-fade,.ab-in,.ab-sh,.ab-dk{will-change:transform,opacity}
 .ab-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ab-cap{font-size:max(9px,calc(11px*var(--n)));font-weight:700;text-transform:uppercase;letter-spacing:.2em;line-height:1.2;color:#8C8F9A;white-space:nowrap}
 .ab-dot{flex:none;width:calc(8px*var(--n));height:calc(8px*var(--n));border-radius:50%;background:#6FAE8A;animation:abPulse 2.4s ease-in-out infinite}
 @keyframes abPulse{50%{opacity:.45;transform:scale(.8)}}
 .ab-num{
-  font-size:calc(42px*var(--n));font-weight:700;letter-spacing:-.04em;line-height:1.1;color:#F1ECEA;
-  font-variant-numeric:tabular-nums;margin:calc(12px*var(--n)) 0 calc(20px*var(--n));white-space:nowrap;
+  font-size:calc(32px*var(--n));font-weight:700;letter-spacing:-.04em;line-height:1.1;color:#F1ECEA;
+  font-variant-numeric:tabular-nums;margin:calc(12px*var(--n)) 0 calc(4px*var(--n));white-space:nowrap;
 }
-.ab-num b{font-weight:inherit;display:inline-block;min-width:2ch;text-align:right}
-.ab-bars{display:flex;align-items:flex-end;gap:calc(8px*var(--n));height:calc(64px*var(--n))}
-.ab-bars i{flex:1;height:var(--h);border-radius:999px;background:rgba(241,236,234,.9);transform-origin:50% 100%}
+.ab-num b{font-weight:inherit;display:inline-block;min-width:1ch;text-align:right}
+.ab-sub{font-size:max(12px,calc(13px*var(--n)));font-weight:400;line-height:1.3;color:#8C8F9A;margin-bottom:calc(20px*var(--n))}
+.ab-dots{display:flex;gap:calc(8px*var(--n))}
+.ab-dots i{width:calc(14px*var(--n));height:calc(14px*var(--n));border-radius:50%;background:rgba(241,236,234,.9)}
 /* entrance: plays once, by time, when the panel is full */
 .ab-label,.ab-cta{opacity:0;transform:translateY(8px);transition:opacity .6s var(--eg),transform .6s var(--eg)}
 .ab-cta{display:inline-block;transition-delay:.45s}
@@ -286,19 +290,21 @@ body.m .process{top:17%}
 }
 .ab-photo{opacity:0;transform:translateY(60px);filter:blur(10px);transition:opacity .9s var(--eg) .4s,transform .9s var(--eg) .4s,filter .9s var(--eg) .4s}
 .ab-stat{opacity:0;transform:translateX(-30px) scale(.9);filter:blur(10px);transition:opacity 1.2s var(--eg) 1s,transform 1.2s var(--eg) 1s,filter 1.2s var(--eg) 1s}
-.ab-bars i{transform:scaleY(0);transition:transform .8s var(--eg) calc(1.8s + var(--i)*.12s)}
-.sky.ab-on :is(.ab-label,.ab-cta,.ab-h .w,.ab-photo,.ab-stat,.ab-bars i){opacity:1;transform:none;filter:none}
+.ab-dots i{transform:scale(0);transition:transform .5s cubic-bezier(.34,1.38,.64,1) calc(1.8s + var(--i)*.12s)}
+.sky.ab-on :is(.ab-label,.ab-cta,.ab-h .w,.ab-photo,.ab-stat,.ab-dots i){opacity:1;transform:none;filter:none}
 body.m .ab-block{grid-template-columns:1fr;gap:24px;padding:0 16px;margin-top:20px}
 body.m .ab-label{margin-bottom:14px}
-body.m .ab-h{font-size:min(9vw,40px);max-width:none;margin-bottom:20px}
+body.m .ab-h{font-size:min(7.4vw,32px);max-width:none;margin-bottom:20px}
 body.m .ab-btn{font-size:15px;padding:14px 28px}
 body.m .ab-photo{height:34vh;border-radius:20px}
 body.m .ab-bob{left:0;bottom:16px;width:200px}
 body.m .ab-stat{padding:16px;border-radius:16px}
 body.m .ab-cap{font-size:10px;letter-spacing:.16em}
 body.m .ab-dot{width:8px;height:8px}
-body.m .ab-num{font-size:28px;margin:6px 0 10px}
-body.m .ab-bars{height:32px;gap:6px}
+body.m .ab-num{font-size:24px;margin:6px 0 2px}
+body.m .ab-sub{font-size:11px;margin-bottom:10px}
+body.m .ab-dots{gap:6px}
+body.m .ab-dots i{width:10px;height:10px}
 .sky-fade{position:absolute;inset:0;z-index:3;background:var(--deep);opacity:0;pointer-events:none}
 .blackout{position:absolute;inset:0;z-index:8;background:var(--deep);opacity:0;pointer-events:none}
 
@@ -549,7 +555,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   .process .w,.sub,.process .cta{opacity:1;transform:none;filter:none;transition:none}
   .sky{position:relative;inset:auto;order:2;height:100vh;height:100svh;visibility:visible!important;clip-path:none!important;opacity:1!important}
   .about{padding-top:calc(60px*var(--n))}
-  .ab-label,.ab-cta,.ab-h .w,.ab-photo,.ab-stat,.ab-bars i{opacity:1;transform:none;filter:none;transition:none}
+  .ab-label,.ab-cta,.ab-h .w,.ab-photo,.ab-stat,.ab-dots i{opacity:1;transform:none;filter:none;transition:none}
   .ab-dot{animation:none}
   .ab-zoom img,.ab-ph,.ab-btn,.ab-btn::after{transition:none}
   .sky-video{display:none}
@@ -602,6 +608,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   <div class="links">
     <a href="#top" data-go="top" data-sec="home" class="cur">Home</a>
     <a href="#case-studies" data-go="cases" data-sec="cases">Case Studies</a>
+    <a href="#manifesto" data-go="manifesto" data-sec="manifesto">Manifesto</a>
     <a href="#faq" data-go="faq" data-sec="faq">FAQ</a>
     <a href="#contact" data-go="contact" data-sec="contact">Contact</a>
   </div>
@@ -645,7 +652,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
         <div class="ab-block">
           <div class="ab-left">
             <p class="ab-label">About me</p>
-            <h2 class="ab-h"><span class="w g" style="--d:0s">Not</span> <span class="w g" style="--d:.12s">just</span> <span class="w" style="--d:.24s">screens.</span> <span class="w" style="--d:.36s">Systems</span> <span class="w g" style="--d:.48s">that</span> <span class="w" style="--d:.6s">scale.</span></h2>
+            <h2 class="ab-h"><span class="w" style="--d:0s">I'm</span> <span class="w" style="--d:.06s">Yasser.</span> <span class="w g" style="--d:.12s">I</span> <span class="w g" style="--d:.18s">love</span> <span class="w" style="--d:.24s">design,</span> <span class="w g" style="--d:.3s">I</span> <span class="w g" style="--d:.36s">love</span> <span class="w" style="--d:.42s">working</span> <span class="w" style="--d:.48s">with</span> <span class="w" style="--d:.54s">people,</span> <span class="w g" style="--d:.6s">and</span> <span class="w g" style="--d:.66s">I</span> <span class="w g" style="--d:.72s">care</span> <span class="w g" style="--d:.78s">about</span> <span class="w" style="--d:.84s">making</span> <span class="w" style="--d:.9s">a</span> <span class="w" style="--d:.96s">difference.</span></h2>
             <span class="ab-cta"><a class="ab-btn" href="#case-studies" data-go="cases"><span>View case studies</span></a></span>
           </div>
           <div class="ab-right">
@@ -662,11 +669,13 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
               </div>
             </div>
             <div class="ab-bob">
-              <div class="ab-stat" role="img" aria-label="66 percent fewer steps to a price">
+              <div class="ab-stat" role="img" aria-label="Right now: leading 5 designers across five insurance brands">
+                <div class="ab-sh"></div><div class="ab-dk"></div>
                 <div class="ab-in" aria-hidden="true">
-                  <div class="ab-top"><span class="ab-cap">Fewer steps</span><span class="ab-dot"></span></div>
-                  <div class="ab-num">−<b id="abNum">66</b>%</div>
-                  <div class="ab-bars"><i style="--h:100%;--i:0"></i><i style="--h:86%;--i:1"></i><i style="--h:72%;--i:2"></i><i style="--h:58%;--i:3"></i><i style="--h:45%;--i:4"></i><i style="--h:34%;--i:5"></i></div>
+                  <div class="ab-top"><span class="ab-cap">Right now</span><span class="ab-dot"></span></div>
+                  <div class="ab-num"><b id="abNum">5</b> designers</div>
+                  <div class="ab-sub">across five insurance brands</div>
+                  <div class="ab-dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
                 </div>
               </div>
             </div>
@@ -841,9 +850,9 @@ const hw = $('.hw'), iconLayer = $('.icons'), planeEl = $('.plane'), heroSub = $
 const processEl = $('.process'), cardsEl = $('.cards');
 const sky = $('.sky'), skyPlate = $('.sky-plate'), skyVideo = $('.sky-video');
 const blackout = $('.blackout'), skyFade = $('.sky-fade');
-const abBlock = $('.ab-block'), abLeft = $('.ab-left'), abFade = $('.ab-fade'), abZoom = $('.ab-zoom');
-const abBob = $('.ab-bob'), abStat = $('.ab-stat'), abIn = $('.ab-in'), abNum = $('#abNum');
-let abT0 = 0, abShown = -1;
+const abBlock = $('.ab-block'), abLeft = $('.ab-left'), abFade = $('.ab-fade');
+const abBob = $('.ab-bob'), abStat = $('.ab-stat'), abIn = $('.ab-in'), abSh = $('.ab-sh'), abDk = $('.ab-dk'), abNum = $('#abNum');
+let abT0 = 0, abShown = -1, abMax = 29;
 if (!reduced) abNum.textContent = '0';
 const manifesto = $('#manifesto'), track = $('.track'), faq = $('#faq'), contact = $('#contact');
 const deep = $('#deep'), fly = $('.fly'), flyVideo = $('.fly video');
@@ -952,7 +961,6 @@ const SCAT_S = .85;
     `<div class="intro">` +
       pin('top:-.95em;left:0', lab('design lead', SKY2, -6, ' s')) +
       pin('top:-1.1em;left:3.4em', lab('what I believe', SAND, -4, ' s')) +
-      pin('bottom:-1em;left:.6em', lab('Johannesburg', ICE, 4, ' s')) +
       `<div class="row">${w('Design')}${ws('is a', 1)}</div>` +
       `<div class="row">${ws('business decision.')}</div>` +
     `</div>`,
@@ -1091,6 +1099,9 @@ function layout() {
   let ax = abStat.offsetWidth / 2, ay = abStat.offsetHeight / 2;
   for (let el = abStat; el && el !== abBlock; el = el.offsetParent) { ax += el.offsetLeft; ay += el.offsetTop; }
   abBlock.style.transformOrigin = `${ax.toFixed(2)}px ${ay.toFixed(2)}px`;
+  // past this scale the card already covers the whole screen, so growing it further only costs frames
+  const acx = abBlock.offsetLeft + ax, acy = abBlock.offsetTop + ay, ar = parseFloat(getComputedStyle(abStat).borderRadius) || 0;
+  abMax = 1.1 * Math.max(Math.max(acx, W - acx) / Math.max(1, abStat.offsetWidth / 2 - ar), Math.max(acy, H - acy) / Math.max(1, abStat.offsetHeight / 2 - ar));
 
   measureHeadline();
   crLayout();
@@ -1236,6 +1247,7 @@ const CASES_P = .41;      // wheel formed, 01 centred
 const targets = {
   top: () => 0,
   cases: () => reduced ? cardsEl.getBoundingClientRect().top + scrollY + H * .4 : storyTop + CASES_P * (storyH - H),
+  manifesto: () => manTop,
   faq: () => faqTop,
   contact: () => contactTop
 };
@@ -1352,20 +1364,19 @@ function frame(now) {
       // About me: the block arrives with the panel, the card bobs, then the page zooms into the card
       const inn = eGlide(seg(skyP, .5, 1)), f = q * q;
       abBlock.style.opacity = inn;
-      abBlock.style.transform = `scale(${(lerp(.85, 1, inn) * (1 + f * 28)).toFixed(4)})`;
+      abBlock.style.transform = `scale(${(lerp(.85, 1, inn) * Math.min(1 + f * 28, abMax)).toFixed(4)})`;
+      abBlock.style.visibility = q >= .85 ? 'hidden' : '';
       const hold = seg(p, .74, .88), out = 1 - seg(q, 0, .3);
       const bob = Math.sin(now / 1000 * 1.6) * 6 * n * seg(p, .74, .77) * out;
       abBob.style.transform = `translate3d(0,${bob.toFixed(2)}px,0)`;
-      abZoom.style.transform = `scale(${lerp(1, 1.04, hold).toFixed(4)})`;
-      for (const el of [abLeft, abFade, abIn]) { el.style.opacity = out; el.style.visibility = out <= 0 ? 'hidden' : 'visible'; }
-      const cm = seg(q, .40, .85);
-      abStat.style.background = `rgb(${Math.round(lerp(31, 17, cm))},${Math.round(lerp(36, 17, cm))},${Math.round(lerp(48, 17, cm))})`;
-      abStat.style.boxShadow = out < 1 ? `0 ${40 * n}px ${80 * n}px ${-20 * n}px rgba(31,36,48,${(.35 * out).toFixed(3)})` : '';
+      abFade.style.transform = `scale(${lerp(1, 1.04, hold).toFixed(4)})`;      // the whole frame grows: one layer moves, nothing repaints
+      for (const el of [abLeft, abFade, abIn, abSh]) { el.style.opacity = out; el.style.visibility = out <= 0 ? 'hidden' : ''; }
+      abDk.style.opacity = seg(q, .40, .85);
     }
     // timed entrance, once: starts when the panel is full
     if (!abT0 && skyP > .995) { abT0 = now; sky.classList.add('ab-on'); }
-    if (abT0 && abShown < 66) {
-      const v = Math.round(66 * eGlide(seg((now - abT0) / 1000, 1.4, 3.6)));
+    if (abT0 && abShown < 5) {
+      const v = Math.round(5 * eGlide(seg((now - abT0) / 1000, 1.4, 3.6)));
       if (v !== abShown) { abShown = v; abNum.textContent = v; }
     }
     blackout.style.opacity = seg(q, .45, .85);
@@ -1381,14 +1392,14 @@ function frame(now) {
     }
 
     const mid = real + H * .5;
-    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= manTop ? '' : p >= .2 ? 'cases' : 'home');
+    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? '' : mid >= manTop ? 'manifesto' : p >= .2 ? 'cases' : 'home');
     setDark(p > .985 || real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real + navH >= faqTop);
   } else {
     const mid = real + H * .5;
     setDark(real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real >= manTop - navH * .5);
-    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= manTop ? ''
+    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? '' : mid >= manTop ? 'manifesto'
       : processEl.getBoundingClientRect().top <= H * .6 ? 'cases' : 'home');
     // no dive: the sky panel cross-fades to the dark colour as it scrolls away
     skyFade.style.opacity = seg(-sky.getBoundingClientRect().top, H * .3, H * .9);
