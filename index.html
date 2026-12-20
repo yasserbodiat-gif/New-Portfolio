@@ -681,7 +681,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 </section>
 
 <section id="manifesto">
-  <p class="sr">Design leadership that moves businesses. Building systems and teams that scale. Every project starts with the problem, not the pixels, and ends in production. −66% steps. CEO-approved. Live on 3 products. I lead designers the way I build systems: understand what drives each part, then make it move as one.</p>
+  <p class="sr">Design is a business decision. I don't open Figma until I can say the problem in one sentence. If I can't explain it to a CEO, it isn't ready. Build it once. Use it everywhere. Every designer is driven by something different. My job is to find it. If the team still needs me, I'm not done.</p>
   <div class="mstage">
     <div class="track" aria-hidden="true"></div>
   </div>
@@ -951,22 +951,30 @@ const SCAT_S = .85;
   track.innerHTML = [
     `<div class="intro">` +
       pin('top:-.95em;left:0', lab('design lead', SKY2, -6, ' s')) +
-      pin('top:-1.1em;left:3.4em', lab('five brands, one language', SAND, -4, ' s')) +
-      pin('bottom:-1em;left:.6em', lab('Johannesburg, SA', ICE, 4, ' s')) +
-      `<div class="row">${ws('Design leadership')}</div>` +
-      `<div class="row">${ws('that moves', 1)}${w('businesses.')}</div>` +
+      pin('top:-1.1em;left:3.4em', lab('what I believe', SAND, -4, ' s')) +
+      pin('bottom:-1em;left:.6em', lab('Johannesburg', ICE, 4, ' s')) +
+      `<div class="row">${w('Design')}${ws('is a', 1)}</div>` +
+      `<div class="row">${ws('business decision.')}</div>` +
     `</div>`,
     obj('conch', 1.25, -12),
-    w('Building'),
-    `<span class="stack">${lab('systems', PEACH, -8, ' dot')}${lab('and teams', LAV, 6, ' s')}</span>`,
-    w('that', 1), w('scale.'),
+    ws("I don't open Figma"), ws('until I can say', 1),
+    lab('the problem', SKY2, -8),
+    ws('in one sentence.'),
     spark(), obj('pearl', .8, 0),
-    ws('Every project', 1), ws('– starts with'),
-    lab('the problem', SKY2, -8), obj('conch', 1.05, 10), obj('pearl', .5, 0), spark(), lab('not the pixels', LAV, 3),
-    ws('and ends', 1), lab('in production', ICE, -10), obj('capsule', 1.05, -8),
-    lab('−66% steps', PEACH, 5), spark(), lab('CEO-approved', SAND, -4), obj('pearl', .5, 0), lab('live on 3 products', ICE, 6), spark(),
-    ws('I lead designers'), ws('the way I build systems:', 1),
-    ws('understand what drives each part, then make it move as one.'),
+    ws("If I can't explain it to", 1),
+    lab('a CEO', SAND, -4),
+    ws("it isn't ready."),
+    obj('conch', 1.05, 10),
+    w('Build'), w('it', 1), lab('once', PEACH, -8, ' dot'),
+    w('Use'), w('it', 1), lab('everywhere', LAV, 3),
+    spark(), obj('pearl', .5, 0),
+    ws('Every designer'), ws('is driven by', 1),
+    lab('something different', ICE, -10),
+    obj('capsule', 1.05, -8),
+    ws('My job is to find it.'),
+    spark(),
+    ws('If the team still needs me,', 1), w("I'm"),
+    lab('not done', SKY2, 5),
     `<span class="spacer"></span>`
   ].join('');
   $$('.w', track).forEach(el => {
