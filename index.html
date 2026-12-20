@@ -109,6 +109,19 @@ body.dark-nav .nav .btn:hover{background:var(--sparkle)}
   color:var(--muted);opacity:0;will-change:transform,opacity;
 }
 .hero-sub .nw{white-space:nowrap}
+.hero-go{
+  position:absolute;left:50%;top:calc(41% + var(--hfs)*1.3 + 64px*var(--n));
+  width:max(48px,calc(56px*var(--n)));height:max(48px,calc(56px*var(--n)));margin:0 0 0 calc(max(48px,calc(56px*var(--n)))/-2);padding:0;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(31,36,48,.18);border-radius:50%;background:transparent;color:var(--ink);
+  cursor:pointer;pointer-events:auto;opacity:0;will-change:transform,opacity;
+  transition:background .25s,color .25s;
+}
+.hero-go svg{width:max(16px,calc(18px*var(--n)));height:max(16px,calc(18px*var(--n)));transform:rotate(90deg)}
+.hero-go span{display:flex;animation:goBob 1.6s ease-in-out infinite}
+.hero-go:hover,.hero-go:focus-visible{background:var(--ink);color:#F1ECEA}
+.hero-go:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@keyframes goBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .plane{
   position:absolute;left:0;top:0;width:calc(var(--u)*62);height:calc(var(--u)*62);
   margin:calc(var(--u)*-31) 0 0 calc(var(--u)*-31);opacity:0;will-change:transform,opacity;
@@ -548,8 +561,9 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
   .links a,.nav .btn{animation:none}
+  .hero-go span{animation:none}
   #story,#manifesto{height:auto}
-  .stage{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column}
+  .stage{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column;padding-top:100vh;padding-top:100svh}      /* the hero keeps the first screen to itself */
   .cards{position:relative;inset:auto;order:0;height:100vh;height:100svh;overflow:hidden}
   .process{position:relative;top:auto!important;order:1;padding:14vh 16px;opacity:1!important;visibility:visible!important}
   .process .w,.sub,.process .cta{opacity:1;transform:none;filter:none;transition:none}
@@ -624,6 +638,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
       <span class="icons" aria-hidden="true"></span>
     </h1>
     <p class="hero-sub"><span class="nw">Design Leader.</span> <span class="nw">Design at Scale.</span> <span class="nw">Digital Product Specialist</span></p>
+    <button type="button" class="hero-go" data-go="cases" aria-label="Scroll to case studies"><span><svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
     <div class="plane" aria-hidden="true"><svg><use href="#plane"/></svg></div>
   </header>
 
@@ -847,7 +862,7 @@ const smooth = finePointer && !reduced;
 /* ───────────── elements ───────────── */
 const root = document.documentElement, body = document.body;
 const story = $('#story'), hero = $('.hero'), headline = $('.headline');
-const hw = $('.hw'), iconLayer = $('.icons'), planeEl = $('.plane'), heroSub = $('.hero-sub');
+const hw = $('.hw'), iconLayer = $('.icons'), planeEl = $('.plane'), heroSub = $('.hero-sub'), heroGo = $('.hero-go');
 const processEl = $('.process'), cardsEl = $('.cards');
 const sky = $('.sky'), skyPlate = $('.sky-plate'), skyVideo = $('.sky-video');
 const blackout = $('.blackout'), skyFade = $('.sky-fade');
@@ -941,11 +956,6 @@ const cards = Array.from({ length: NC }, (_, i) => {
   return el;
 });
 const disp = cards.map(() => [0, 0, 0, 1, 0]);
-let fan = [], scat = [], pile = [];
-const RISE = { 1: .53, 2: .60, 0: .66, 3: .74 };
-const SCAT_D = [[.12, .52, -14], [.87, .47, 12], [.27, 1.00, -6], [.74, 1.02, 8]];
-const SCAT_M = [[.10, .62, -14], [.90, .60, 12], [.28, .95, -8], [.72, .97, 8]];
-const SCAT_S = .85;
 
 /* ───────────── manifesto track ───────────── */
 (() => {
@@ -1013,7 +1023,7 @@ function wheelPose(i, rot) {
 }
 // turn: four steps, each gliding the next card into the centre and settling (01 → 02 → 03 → 04 → 01)
 function wheelRot(p) {
-  const t = seg(p, .41, .57);
+  const t = seg(p, .30, .57);
   if (t >= 1) return -4;
   const u4 = 4 * t, f = Math.floor(u4);
   return -(f + eInOut(u4 - f));
@@ -1052,49 +1062,9 @@ function layout() {
   }
   cardsEl.style.setProperty('--cw', cw);
 
-  // card poses: [x, y, rotation°, scale, opacity]
-  fan = []; scat = []; pile = [];
-  const hidden = () => [W * .5, H * 1.4, 0, 1, 0];
-  const R = mobile ? W * 1.35 : 1250 * W / 1440;
-  const st = step(R);
-  for (let i = 0; i < NC; i++) {
-    if (i < NF) {
-      // fan: symmetric about the centre line, reading 01 02 03 04 from left to right
-      const a = (i - (NF - 1) / 2) * st;
-      const cx = W * .5, cy = H * .86 + R;
-      fan.push([cx + R * Math.sin(a), cy - R * Math.cos(a) + (mobile ? cw * .2 : 0), a * DEG, 1, 1]);
-      const s = (mobile ? SCAT_M : SCAT_D)[i];
-      let sy = s[1];
-      if (H < 500 && sy < 1) sy += .08;       // short screens: keep side cards clear of the nav and text
-      scat.push([W * s[0], H * sy, s[2], SCAT_S, 1]);
-    } else {
-      fan.push(hidden()); scat.push(hidden());
-    }
-    pile.push([
-      W * .5 + ((i % 3) - 1) * cw * .08,
-      H * .62 + (((i * 7) % 5) - 2) * cw * .04,
-      (i % 2 ? -1 : 1) * (4 + i * 1.3), 1, 1
-    ]);
-  }
-
-  // small screens: keep the pile and the scattered cards clear of the process text and button
-  if (!reduced) {
-    const textBottom = processEl.offsetTop + processEl.offsetHeight;
-    const push = textBottom + cw * .1 - (H * .62 - cw * .76);
-    if (push > 0) for (const P of pile) P[1] += push;
-    let L = W, Rt = 0;
-    const rg = document.createRange();
-    rg.selectNodeContents($('.sub', processEl));
-    for (const b of [...$$('.w, .cta', processEl).map(el => el.getBoundingClientRect()), rg.getBoundingClientRect()]) {
-      L = Math.min(L, b.left); Rt = Math.max(Rt, b.right);
-    }
-    const pad = cw * .08;
-    for (let i = 0; i < NF; i++) {
-      const S = scat[i], a = Math.abs(S[2]) / DEG, c = cw * S[3];
-      const hw2 = (Math.cos(a) * c + Math.sin(a) * c * 1.32) / 2, hh2 = (Math.sin(a) * c + Math.cos(a) * c * 1.32) / 2;
-      if (S[0] + hw2 > L - pad && S[0] - hw2 < Rt + pad && S[1] - hh2 < textBottom + pad) S[1] = textBottom + pad + hh2;
-    }
-  }
+  // scroll button: 64n under the sub-line (which can wrap), kept clear of the bottom of the screen
+  const goS = heroGo.offsetHeight;
+  heroGo.style.top = Math.max(heroSub.offsetTop + heroSub.offsetHeight + 12, Math.min(heroSub.offsetTop + heroSub.offsetHeight + 64 * n, H - goS - 24)) + 'px';
 
   // About me: the zoom pivots on the centre of the stat card, measured from the block
   let ax = abStat.offsetWidth / 2, ay = abStat.offsetHeight / 2;
@@ -1206,22 +1176,15 @@ function planeUpdate(t) {
 }
 
 /* ───────────── card targets ───────────── */
-const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t), lerp(a[4], b[4], t)];
+// card poses: [x, y, rotation°, scale, opacity]
+// the cards wait below the screen, then rise one after another, from the centre outwards, straight into their wheel slots
 function cardTarget(i, p) {
-  if (p < .004) return fan[i];
-  if (p < .085) return mix(fan[i], scat[i], eInOut(seg(p, .004, .085)));
-  if (p < .21) return scat[i];
-  if (p < .31) return mix(scat[i], pile[i], eInOut(seg(p, .21, .31)));
+  if (reduced) return wheelPose(i, 0);
   const wp = wheelPose(i, wheelRot(p));
-  if (p < .41) return mix(pile[i], wp, eGlide(seg(p, .31, .41)));
-  return wp;
-}
-function introPose(i, t) {
-  const F = fan[i];
-  if (!(i in RISE)) return F;
-  const raw = seg(t, RISE[i], RISE[i] + .7);
-  const e = backOut(raw);
-  return [F[0], lerp(H + cw * 1.2, F[1], e), F[2] + 8 * (1 - e), 1, raw > 0 ? 1 : 0];
+  if (p >= .24 || wp[4] <= 0) return wp;
+  const d = Math.abs((i + 6) % NC - 6);
+  const raw = seg(p, .09 + d * .025, .17 + d * .025), e = backOut(raw);
+  return [wp[0], lerp(H + cw * 1.2, wp[1], e), wp[2] + 8 * (1 - e), wp[3], raw > 0 ? wp[4] : 0];
 }
 
 /* ───────────── scroll state ───────────── */
@@ -1244,7 +1207,7 @@ function jump(y) {
   ty = y; lastWheel = performance.now();
   scrollTo(0, y);
 }
-const CASES_P = .41;      // wheel formed, 01 centred
+const CASES_P = .24;      // wheel formed, 01 centred
 const targets = {
   top: () => 0,
   cases: () => reduced ? cardsEl.getBoundingClientRect().top + scrollY + H * .4 : storyTop + CASES_P * (storyH - H),
@@ -1307,18 +1270,24 @@ function frame(now) {
   const subIn = eOut(seg(t, SUB_T0, SUB_T1));
   heroSub.style.opacity = subIn * headFade;
   heroSub.style.transform = `translate3d(0,${(8 * (1 - subIn)).toFixed(2)}px,0)`;
+  // scroll button: enters after the sub-line, leaves with the headline
+  const goIn = eOut(seg(t, SUB_T1 + .2, SUB_T1 + .7));
+  heroGo.style.opacity = goIn * headFade;
+  heroGo.style.transform = `translate3d(0,${(8 * (1 - goIn)).toFixed(2)}px,0)`;
+  heroGo.style.visibility = goIn * headFade < .01 ? 'hidden' : 'visible';
 
   const p = reduced ? 0 : clamp((sy - storyTop) / Math.max(1, storyH - H));
 
   // cards
-  const direct = reduced || snapCards || (t < 1.7 && p < .002);
+  const direct = reduced || snapCards;
   let settled = true;
   for (let i = 0; i < NC; i++) {
-    const T = t < 1.7 && p < .002 ? introPose(i, t) : cardTarget(i, p);
+    const T = cardTarget(i, p);
     const d = disp[i];
     if (direct || (T[4] < .01 && d[4] < .02)) { for (let k = 0; k < 5; k++) d[k] = T[k]; }
     else {
       const w = 1 - Math.pow(1 - (.055 + (i % 4) * .008), dt / 16.67);
+      if (d[4] < .02) d[4] = T[4];      // a card leaving its hiding place below the screen is solid from the start
       for (let k = 0; k < 5; k++) d[k] += (T[k] - d[k]) * w;
     }
     if (Math.abs(d[0] - T[0]) > 3 || Math.abs(d[1] - T[1]) > 3 || Math.abs(d[2] - T[2]) > 1) settled = false;
@@ -1327,8 +1296,7 @@ function frame(now) {
     el.style.opacity = d[4] < .004 ? 0 : d[4].toFixed(3);
     el.style.visibility = d[4] < .004 ? 'hidden' : 'visible';     // invisible cards can't be clicked or focused
     // on the wheel the card nearest the centre sits on top
-    el.style.zIndex = p >= .41 ? 30 - Math.round(Math.abs(d[0] - W * .5) / (cw * .5))
-      : p >= .21 ? 30 - 2 * Math.min(i, NC - i) : '';             // in the pile, 01 is on top
+    el.style.zIndex = reduced || p >= .09 ? 30 - Math.round(Math.abs(d[0] - W * .5) / (cw * .5)) : '';
   }
   snapCards = false;
 
@@ -1394,7 +1362,7 @@ function frame(now) {
     }
 
     const mid = real + H * .5;
-    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? 'career' : mid >= manTop ? 'manifesto' : p >= .2 ? 'cases' : 'home');
+    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? 'career' : mid >= manTop ? 'manifesto' : p >= .09 ? 'cases' : 'home');
     setDark(p > .985 || real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real + navH >= faqTop);
   } else {
