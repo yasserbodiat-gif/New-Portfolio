@@ -15,8 +15,7 @@
   PLACEHOLDER BUILD
   The remaining pictures on this page (sky plate, sky video, paper plane,
   shell / pearl / capsule) are CSS or SVG placeholders.
-  The About me photo loads assets/portrait.jpg; until that file exists a
-  drawn placeholder shows in its place.
+  The About me photo is real: assets/portrait.jpg.
   The butterfly behind FAQ and Contact is real: assets/butterfly_web.mp4
   and assets/butterfly_still.jpg.
   Search for "PLACEHOLDER" to find each one when the real assets are ready.
@@ -259,7 +258,6 @@ body.m .process{top:17%}
 .ab-btn:hover::after,.ab-btn:focus-visible::after{transform:none}
 .ab-btn:active{transform:scale(.95)}
 .ab-btn span{position:relative;z-index:1}
-/* PLACEHOLDER: portrait. Add assets/portrait.jpg and it replaces the drawn stand-in by itself. */
 .ab-photo{
   position:relative;width:100%;height:min(calc(580px*var(--n)),62vh);overflow:hidden;
   border-radius:calc(32px*var(--n));
@@ -269,11 +267,16 @@ body.m .process{top:17%}
 .ab-zoom{position:absolute;inset:0}
 .ab-ph{position:absolute;inset:0;width:100%;height:100%}
 .ab-zoom img{
-  position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:top center;
+  position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 18%;
   transition:transform 1s var(--eg);
 }
 @media (hover:hover) and (pointer:fine){.ab-photo:hover img,.ab-photo:hover .ab-ph{transform:scale(1.05)}}
 .ab-ph{transition:transform 1s var(--eg)}
+/* photo loaded: the stand-in goes, and the frame takes the photo's backdrop grey */
+.ab-photo.has-img{background:#535352}
+.ab-photo.has-img .ab-ph{display:none}
+/* the mobile frame is wide and short: the photo sits to the right at full height and melts into the grey, clear of the card */
+body.m .ab-zoom img{inset:-6% 0 auto auto;width:auto;height:110%;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}
 .ab-bob{position:absolute;left:calc(-40px*var(--n));bottom:calc(40px*var(--n));width:calc(280px*var(--n))}
 .ab-stat{position:relative;padding:calc(32px*var(--n));border-radius:calc(24px*var(--n));background:#1F2430}
 /* the shadow and the fade to the dark colour are their own layers, so the zoom only changes opacities */
@@ -675,12 +678,12 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
             <div class="ab-fade">
               <div class="ab-photo">
                 <div class="ab-zoom">
-                  <!-- PLACEHOLDER: drawn stand-in, shown until assets/portrait.jpg exists -->
+                  <!-- drawn stand-in: only shows if assets/portrait.jpg fails to load -->
                   <svg class="ab-ph" viewBox="0 0 400 520" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
                     <circle cx="200" cy="190" r="74" fill="rgba(255,255,255,.55)"/>
                     <path d="M40 520c0-110 70-186 160-186s160 76 160 186z" fill="rgba(255,255,255,.55)"/>
                   </svg>
-                  <img src="assets/portrait.jpg" alt="Portrait of Yasser Bodiat" onerror="this.remove()">
+                  <img src="assets/portrait.jpg" alt="Portrait of Yasser Bodiat" width="960" height="1200" decoding="async" onerror="this.remove()">
                 </div>
               </div>
             </div>
@@ -870,6 +873,10 @@ const abBlock = $('.ab-block'), abLeft = $('.ab-left'), abFade = $('.ab-fade');
 const abBob = $('.ab-bob'), abStat = $('.ab-stat'), abIn = $('.ab-in'), abSh = $('.ab-sh'), abDk = $('.ab-dk'), abNum = $('#abNum');
 let abT0 = 0, abShown = -1, abMax = 29;
 if (!reduced) abNum.textContent = '0';
+{
+  const im = $('.ab-zoom img'), ok = () => $('.ab-photo').classList.add('has-img');
+  if (im && im.complete && im.naturalWidth) ok(); else if (im) im.addEventListener('load', ok);
+}
 const manifesto = $('#manifesto'), track = $('.track'), faq = $('#faq'), contact = $('#contact');
 const deep = $('#deep'), fly = $('.fly'), flyVideo = $('.fly video');
 const fHead = $('.f-head'), cHead = $('.c-head'), faqRows = $$('.faq-row');
