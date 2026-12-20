@@ -15,6 +15,8 @@
   PLACEHOLDER BUILD
   The remaining pictures on this page (sky plate, sky video, paper plane,
   shell / pearl / capsule) are CSS or SVG placeholders.
+  The About me photo loads assets/portrait.jpg; until that file exists a
+  drawn placeholder shows in its place.
   The butterfly behind FAQ and Contact is real: assets/butterfly_web.mp4
   and assets/butterfly_still.jpg.
   Search for "PLACEHOLDER" to find each one when the real assets are ready.
@@ -35,8 +37,8 @@
   --sky1:#C0C9D9; --sky2:#EFCEBE; --peach:#DDAD95; --lavender:#B0AEC6;
   --harbour:#7DA3BB; --sand:#EBC9AE; --rose:#BF9FA5; --slate:#4C6165; --ice:#BAD9E6;
   /* sizes below are overwritten by the script on load and on resize */
-  --u:1px; --n:1; --hfs:106px; --ic:66px; --pfs:48px; --sfs:60px; --mfs:72px; --bw:302px; --flyh:700px;
-  --eo:cubic-bezier(.215,.61,.355,1);
+  --u:1px; --n:1; --hfs:106px; --ic:66px; --pfs:48px; --sfs:60px; --mfs:72px; --flyh:700px;
+  --eo:cubic-bezier(.215,.61,.355,1); --eg:cubic-bezier(.25,.75,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -213,43 +215,91 @@ body.m .process{top:17%}
 }
 .sky-video.play::before{animation-play-state:running}
 @keyframes drift{to{transform:translate3d(-50%,0,0)}}
-/* The self-building page */
-.buildwrap{position:absolute;left:50%;top:51%;width:0;height:0}
-#build{
-  position:absolute;left:calc(var(--bw)*-.5);top:calc(var(--bw)*-.579);width:var(--bw);
-  padding:calc(var(--bw)*.053);
+/* About me (inside the sky panel) */
+.about{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+.ab-block{
+  width:100%;max-width:calc(1200px*var(--n));padding:0 calc(60px*var(--n));
+  display:grid;grid-template-columns:1.1fr .9fr;gap:calc(100px*var(--n));align-items:start;
+  will-change:transform,opacity;
 }
-.b-shell{
-  position:absolute;inset:0;border-radius:calc(var(--bw)*.073);background:rgba(255,255,255,.55);
-  box-shadow:0 calc(var(--bw)*.13) calc(var(--bw)*.2) rgba(60,52,70,.22),inset 0 0 0 1px rgba(255,255,255,.7);
+.ab-left,.ab-right{min-width:0}
+.ab-right{position:relative}
+.ab-label{
+  font-size:max(11px,calc(11px*var(--n)));font-weight:700;text-transform:uppercase;letter-spacing:.2em;line-height:1.2;
+  color:#5B5A62;margin-bottom:calc(40px*var(--n));
 }
-.b-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--bw)*.033)}
-.b-slot{position:relative;height:calc(var(--bw)*var(--h))}
-.b-slot.w2{grid-column:span 2}
-.b-slot.b-btn{width:46%;justify-self:center}
-.b-slot.loose{z-index:2}
-.b-slot::before{
-  content:"";position:absolute;inset:0;border:1px dashed rgba(31,36,48,.18);
-  border-radius:calc(var(--bw)*.04);opacity:var(--o,0);
+.ab-h{
+  font-size:calc(clamp(40px,6vw,68px)*var(--n));font-weight:500;line-height:1.05;letter-spacing:-.05em;
+  max-width:calc(620px*var(--n));color:var(--ink);margin:0 0 calc(48px*var(--n));
 }
-.blk{
-  position:absolute;inset:0;border-radius:calc(var(--bw)*.04);background:var(--c);
-  box-shadow:0 calc(var(--bw)*.02) calc(var(--bw)*.047) rgba(31,36,48,.12);
+.ab-h .g{color:#8D8893}
+.ab-h .w{display:inline-block}
+.ab-btn{
+  position:relative;overflow:hidden;display:inline-block;white-space:nowrap;
+  background:var(--ink);color:#F1ECEA;padding:calc(20px*var(--n)) calc(40px*var(--n));border-radius:999px;
+  font-size:calc(15px*var(--n));font-weight:500;line-height:1.2;transition:transform .2s var(--eo);
 }
-.b-btn .blk{border-radius:calc(var(--bw)*.033)}
+.ab-btn::after{
+  content:"";position:absolute;inset:0;background:rgba(255,255,255,.1);
+  transform:translateY(101%);transition:transform .3s var(--eo);
+}
+.ab-btn:hover::after,.ab-btn:focus-visible::after{transform:none}
+.ab-btn:active{transform:scale(.95)}
+.ab-btn span{position:relative;z-index:1}
+/* PLACEHOLDER: portrait. Add assets/portrait.jpg and it replaces the drawn stand-in by itself. */
+.ab-photo{
+  position:relative;width:100%;height:min(calc(580px*var(--n)),62vh);overflow:hidden;
+  border-radius:calc(32px*var(--n));
+  box-shadow:0 calc(32px*var(--n)) calc(64px*var(--n)) calc(-16px*var(--n)) rgba(31,36,48,.18);
+  background:linear-gradient(180deg,#B9C2D3 0%,#D8CDD3 55%,#E9CFC2 100%);
+}
+.ab-zoom{position:absolute;inset:0}
+.ab-ph{position:absolute;inset:0;width:100%;height:100%}
+.ab-zoom img{
+  position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:top center;
+  transition:transform 1s var(--eg);
+}
+@media (hover:hover) and (pointer:fine){.ab-photo:hover img,.ab-photo:hover .ab-ph{transform:scale(1.05)}}
+.ab-ph{transition:transform 1s var(--eg)}
+.ab-bob{position:absolute;left:calc(-40px*var(--n));bottom:calc(40px*var(--n));width:calc(280px*var(--n))}
+.ab-stat{
+  padding:calc(32px*var(--n));border-radius:calc(24px*var(--n));background:#1F2430;
+  box-shadow:0 calc(40px*var(--n)) calc(80px*var(--n)) calc(-20px*var(--n)) rgba(31,36,48,.35);
+}
+.ab-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ab-cap{font-size:max(9px,calc(11px*var(--n)));font-weight:700;text-transform:uppercase;letter-spacing:.2em;line-height:1.2;color:#8C8F9A;white-space:nowrap}
+.ab-dot{flex:none;width:calc(8px*var(--n));height:calc(8px*var(--n));border-radius:50%;background:#6FAE8A;animation:abPulse 2.4s ease-in-out infinite}
+@keyframes abPulse{50%{opacity:.45;transform:scale(.8)}}
+.ab-num{
+  font-size:calc(42px*var(--n));font-weight:700;letter-spacing:-.04em;line-height:1.1;color:#F1ECEA;
+  font-variant-numeric:tabular-nums;margin:calc(12px*var(--n)) 0 calc(20px*var(--n));white-space:nowrap;
+}
+.ab-num b{font-weight:inherit;display:inline-block;min-width:2ch;text-align:right}
+.ab-bars{display:flex;align-items:flex-end;gap:calc(8px*var(--n));height:calc(64px*var(--n))}
+.ab-bars i{flex:1;height:var(--h);border-radius:999px;background:rgba(241,236,234,.9);transform-origin:50% 100%}
+/* entrance: plays once, by time, when the panel is full */
+.ab-label,.ab-cta{opacity:0;transform:translateY(8px);transition:opacity .6s var(--eg),transform .6s var(--eg)}
+.ab-cta{display:inline-block;transition-delay:.45s}
+.ab-h .w{
+  opacity:0;transform:translateY(.3em);filter:blur(6px);
+  transition:opacity .6s var(--eg) var(--d),transform .6s var(--eg) var(--d),filter .6s var(--eg) var(--d);
+}
+.ab-photo{opacity:0;transform:translateY(60px);filter:blur(10px);transition:opacity .9s var(--eg) .4s,transform .9s var(--eg) .4s,filter .9s var(--eg) .4s}
+.ab-stat{opacity:0;transform:translateX(-30px) scale(.9);filter:blur(10px);transition:opacity 1.2s var(--eg) 1s,transform 1.2s var(--eg) 1s,filter 1.2s var(--eg) 1s}
+.ab-bars i{transform:scaleY(0);transition:transform .8s var(--eg) calc(1.8s + var(--i)*.12s)}
+.sky.ab-on :is(.ab-label,.ab-cta,.ab-h .w,.ab-photo,.ab-stat,.ab-bars i){opacity:1;transform:none;filter:none}
+body.m .ab-block{grid-template-columns:1fr;gap:24px;padding:0 16px;margin-top:20px}
+body.m .ab-label{margin-bottom:14px}
+body.m .ab-h{font-size:min(9vw,40px);max-width:none;margin-bottom:20px}
+body.m .ab-btn{font-size:15px;padding:14px 28px}
+body.m .ab-photo{height:34vh;border-radius:20px}
+body.m .ab-bob{left:0;bottom:16px;width:200px}
+body.m .ab-stat{padding:16px;border-radius:16px}
+body.m .ab-cap{font-size:10px;letter-spacing:.16em}
+body.m .ab-dot{width:8px;height:8px}
+body.m .ab-num{font-size:28px;margin:6px 0 10px}
+body.m .ab-bars{height:32px;gap:6px}
 .sky-fade{position:absolute;inset:0;z-index:3;background:var(--deep);opacity:0;pointer-events:none}
-.sw{position:absolute;font-size:var(--sfs);font-weight:500;letter-spacing:-.03em;line-height:1.05;color:var(--ink);white-space:nowrap}
-.sw.tl{left:calc(40px*var(--n));top:calc(104px*var(--n))}
-.sw.br{right:calc(40px*var(--n));bottom:calc(46px*var(--n))}
-body.m .sw.tl{left:16px;top:84px}
-body.m .sw.br{right:16px;bottom:28px}
-.sw .g{color:#8D8893}
-.sw .w{
-  display:inline-block;opacity:0;transform:translateY(.3em);filter:blur(6px);
-  transition:opacity .6s var(--eo) var(--d),transform .6s var(--eo) var(--d),filter .6s var(--eo) var(--d);
-}
-.sky.words .sw .w{opacity:1;transform:none;filter:none}
-.sky:not(.words) .sw .w{transition:none}
 .blackout{position:absolute;inset:0;z-index:8;background:var(--deep);opacity:0;pointer-events:none}
 
 /* ───────────── Manifesto ───────────── */
@@ -498,7 +548,10 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
   .process{position:relative;top:auto!important;order:1;padding:14vh 16px;opacity:1!important;visibility:visible!important}
   .process .w,.sub,.process .cta{opacity:1;transform:none;filter:none;transition:none}
   .sky{position:relative;inset:auto;order:2;height:100vh;height:100svh;visibility:visible!important;clip-path:none!important;opacity:1!important}
-  .sw .w{opacity:1;transform:none;filter:none;transition:none}
+  .about{padding-top:calc(60px*var(--n))}
+  .ab-label,.ab-cta,.ab-h .w,.ab-photo,.ab-stat,.ab-bars i{opacity:1;transform:none;filter:none;transition:none}
+  .ab-dot{animation:none}
+  .ab-zoom img,.ab-ph,.ab-btn,.ab-btn::after{transition:none}
   .sky-video{display:none}
   .blackout{display:none}
   .mstage{position:relative;height:auto;overflow:visible}
@@ -588,22 +641,38 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
     <div class="sky" id="product">
       <div class="sky-plate"></div>
       <div class="sky-video"></div>
-      <div class="buildwrap" aria-hidden="true">
-        <div id="build">
-          <div class="b-shell"></div>
-          <div class="b-grid">
-            <div class="b-slot w2" style="--h:.31"><div class="blk" id="b1" style="--c:#1F2A44"></div></div>
-            <div class="b-slot" style="--h:.21"><div class="blk" style="--c:#E6D3BE"></div></div>
-            <div class="b-slot loose" id="s3" style="--h:.21"><div class="blk" style="--c:#C9A3A3"></div></div>
-            <div class="b-slot w2 loose" id="s4" style="--h:.13"><div class="blk" style="--c:#5E6B7A"></div></div>
-            <div class="b-slot" style="--h:.17"><div class="blk" style="--c:#F1ECEA"></div></div>
-            <div class="b-slot loose" id="s6" style="--h:.17"><div class="blk" style="--c:#E6D3BE"></div></div>
-            <div class="b-slot w2 b-btn" style="--h:.10"><div class="blk" style="--c:#1F2430"></div></div>
+      <div class="about">
+        <div class="ab-block">
+          <div class="ab-left">
+            <p class="ab-label">About me</p>
+            <h2 class="ab-h"><span class="w g" style="--d:0s">Not</span> <span class="w g" style="--d:.12s">just</span> <span class="w" style="--d:.24s">screens.</span> <span class="w" style="--d:.36s">Systems</span> <span class="w g" style="--d:.48s">that</span> <span class="w" style="--d:.6s">scale.</span></h2>
+            <span class="ab-cta"><a class="ab-btn" href="#case-studies" data-go="cases"><span>View case studies</span></a></span>
+          </div>
+          <div class="ab-right">
+            <div class="ab-fade">
+              <div class="ab-photo">
+                <div class="ab-zoom">
+                  <!-- PLACEHOLDER: drawn stand-in, shown until assets/portrait.jpg exists -->
+                  <svg class="ab-ph" viewBox="0 0 400 520" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+                    <circle cx="200" cy="190" r="74" fill="rgba(255,255,255,.55)"/>
+                    <path d="M40 520c0-110 70-186 160-186s160 76 160 186z" fill="rgba(255,255,255,.55)"/>
+                  </svg>
+                  <img src="assets/portrait.jpg" alt="Portrait of Yasser Bodiat" onerror="this.remove()">
+                </div>
+              </div>
+            </div>
+            <div class="ab-bob">
+              <div class="ab-stat" role="img" aria-label="66 percent fewer steps to a price">
+                <div class="ab-in" aria-hidden="true">
+                  <div class="ab-top"><span class="ab-cap">Fewer steps</span><span class="ab-dot"></span></div>
+                  <div class="ab-num">−<b id="abNum">66</b>%</div>
+                  <div class="ab-bars"><i style="--h:100%;--i:0"></i><i style="--h:86%;--i:1"></i><i style="--h:72%;--i:2"></i><i style="--h:58%;--i:3"></i><i style="--h:45%;--i:4"></i><i style="--h:34%;--i:5"></i></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <p class="sw tl"><span class="w g" style="--d:0s">Not</span> <span class="w g" style="--d:.12s">just</span> <span class="w" style="--d:.24s">screens.</span></p>
-      <p class="sw br"><span class="w" style="--d:.45s">Systems</span> <span class="w g" style="--d:.57s">that</span> <span class="w" style="--d:.69s">scale.</span></p>
       <div class="sky-fade"></div>
     </div>
 
@@ -771,12 +840,11 @@ const story = $('#story'), hero = $('.hero'), headline = $('.headline');
 const hw = $('.hw'), iconLayer = $('.icons'), planeEl = $('.plane'), heroSub = $('.hero-sub');
 const processEl = $('.process'), cardsEl = $('.cards');
 const sky = $('.sky'), skyPlate = $('.sky-plate'), skyVideo = $('.sky-video');
-const buildWrap = $('.buildwrap'), build = $('#build'), b1 = $('#b1'), blackout = $('.blackout');
-const skyWords = $$('.sw'), skyFade = $('.sky-fade');
-const buildRest = [$('.b-shell'), ...$$('.b-slot').filter(el => !el.contains(b1))];   // everything in the page except the hero block
-// loose blocks: [slot, x offset, y offset (in bw), rotation°, p start, p end]
-const LOOSE = [['#s6', .85, .75, 9, .66, .72], ['#s3', .95, -.55, 14, .70, .76], ['#s4', -1.05, .55, -10, .74, .80]]
-  .map(([id, dx, dy, r, p0, p1]) => ({ slot: $(id), blk: $(id + ' .blk'), dx, dy, r, p0, p1 }));
+const blackout = $('.blackout'), skyFade = $('.sky-fade');
+const abBlock = $('.ab-block'), abLeft = $('.ab-left'), abFade = $('.ab-fade'), abZoom = $('.ab-zoom');
+const abBob = $('.ab-bob'), abStat = $('.ab-stat'), abIn = $('.ab-in'), abNum = $('#abNum');
+let abT0 = 0, abShown = -1;
+if (!reduced) abNum.textContent = '0';
 const manifesto = $('#manifesto'), track = $('.track'), faq = $('#faq'), contact = $('#contact');
 const deep = $('#deep'), fly = $('.fly'), flyVideo = $('.fly video');
 const fHead = $('.f-head'), cHead = $('.c-head'), faqRows = $$('.faq-row');
@@ -908,10 +976,9 @@ const SCAT_S = .85;
 const units = $$('.w, .pop', track).map(el => ({ el, x: 0, on: false }));
 
 /* ───────────── layout / scaling ───────────── */
-let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, bw = 302, hfs = 106, ic = 66, navH = 86;
+let W = 0, H = 0, mobile = false, u = 1, n = 1, cw = 235, hfs = 106, ic = 66, navH = 86;
 let storyTop = 0, storyH = 0, manTop = 0, manH = 0, trackW = 0, faqTop = 0, contactTop = 0;
 let deepTop = 0, deepH = 0, fHeadTop = 0, cHeadTop = 0, rowTops = [], flyF = [0, 0, 1, 0], flyC = [0, 0, 1, 0];
-let diveS = 10, diveDy = 0;
 let careerTop = 0, careerOn = false;
 let charOff = [];
 const step = R => 2 * Math.asin(Math.min(1, 1.05 * cw / (2 * R)));
@@ -952,13 +1019,12 @@ function layout() {
   const pfs = mobile ? Math.min(W * .085, 40) : Math.min(W * .0335, H * .062);
   const sfs = mobile ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078);
   const mfs = mobile ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1);
-  bw = mobile ? Math.min(W * .62, H * .36) : Math.min(W * .21, H * .40);
   cw = mobile ? Math.min(W * .34, H * .22) : Math.min(W / 1440, H / 780) * 235;
   navH = 86 * n;
   const set = (k, v) => root.style.setProperty(k, v);
   set('--u', u + 'px'); set('--n', n);
   set('--hfs', hfs + 'px'); set('--ic', ic + 'px');
-  set('--pfs', pfs + 'px'); set('--sfs', sfs + 'px'); set('--mfs', mfs + 'px'); set('--bw', bw + 'px');
+  set('--pfs', pfs + 'px'); set('--sfs', sfs + 'px'); set('--mfs', mfs + 'px');
   set('--flyh', (mobile ? W * 1.0125 : Math.min(H * .92, W * .56)) + 'px');
   // butterfly poses: [x, y, scale, opacity] of the box centre
   flyF = mobile ? [W * .5, H * .34, 1, .38] : [W * .74, H * .52, 1, .9];
@@ -1013,12 +1079,10 @@ function layout() {
     }
   }
 
-  // the self-building page: dive pivot (centre of the hero block) and the scale at which that block covers the viewport
-  const b1x = b1.parentElement.offsetLeft + b1.offsetWidth / 2 + $('.b-grid').offsetLeft;
-  const b1y = b1.parentElement.offsetTop + b1.offsetHeight / 2 + $('.b-grid').offsetTop;
-  build.style.transformOrigin = `${b1x.toFixed(2)}px ${b1y.toFixed(2)}px`;
-  diveS = 1.15 * Math.max(W / b1.offsetWidth, H / b1.offsetHeight);
-  diveDy = H * .5 - (H * .51 - bw * .579 + b1y);          // moves the pivot to the middle of the viewport during the dive
+  // About me: the zoom pivots on the centre of the stat card, measured from the block
+  let ax = abStat.offsetWidth / 2, ay = abStat.offsetHeight / 2;
+  for (let el = abStat; el && el !== abBlock; el = el.offsetParent) { ax += el.offsetLeft; ay += el.offsetTop; }
+  abBlock.style.transformOrigin = `${ax.toFixed(2)}px ${ay.toFixed(2)}px`;
 
   measureHeadline();
   crLayout();
@@ -1277,30 +1341,26 @@ function frame(now) {
       skyPlate.style.transform = `scale(${ps})`;
       skyVideo.style.transform = `scale(${ps})`;
       skyVideo.classList.add('play');
-      // the self-building page: grows with the panel, assembles, yaws, then dives into its hero block
-      const flat = 1 - eInOut(seg(q, 0, .6));                     // the page squares up to the viewport as it dives
-      const yaw = lerp(-10, 10, seg(p, .74, .88)) * flat, tilt = 6 * flat;
-      const bob = Math.sin(now / 1000 * 1.6) * 6 * n * (1 - seg(q, 0, .3));
-      const f = q * q;
-      buildWrap.style.transform = `translate3d(0,${(bob + diveDy * f).toFixed(2)}px,0)`;
-      build.style.transform = `perspective(900px) rotateX(${tilt.toFixed(3)}deg) rotateY(${yaw.toFixed(3)}deg) scale(${(lerp(.5, 1, e) * (1 + f * (diveS - 1))).toFixed(4)})`;
-      for (const L of LOOSE) {
-        const raw = seg(p, L.p0, L.p1), k = 1 - backOut(raw, 1.2), c = clamp(1 - k);
-        L.blk.style.transform = raw >= 1 ? '' : `translate3d(${(L.dx * bw * k).toFixed(2)}px,${(L.dy * bw * k).toFixed(2)}px,0) rotate(${(L.r * k).toFixed(3)}deg)`;
-        L.blk.style.boxShadow = raw >= 1 ? '' : `0 ${(lerp(.06, .02, c) * bw).toFixed(2)}px ${(lerp(.1, .047, c) * bw).toFixed(2)}px rgba(31,36,48,${lerp(.15, .12, c).toFixed(3)})`;
-        L.slot.style.setProperty('--o', (1 - raw).toFixed(3));
-      }
-      const restO = 1 - seg(q, .30, .60);
-      for (const el of buildRest) { el.style.opacity = restO; el.style.visibility = restO <= 0 ? 'hidden' : 'visible'; }
+      // About me: the block arrives with the panel, the card bobs, then the page zooms into the card
+      const inn = eGlide(seg(skyP, .5, 1)), f = q * q;
+      abBlock.style.opacity = inn;
+      abBlock.style.transform = `scale(${(lerp(.85, 1, inn) * (1 + f * 28)).toFixed(4)})`;
+      const hold = seg(p, .74, .88), out = 1 - seg(q, 0, .3);
+      const bob = Math.sin(now / 1000 * 1.6) * 6 * n * seg(p, .74, .77) * out;
+      abBob.style.transform = `translate3d(0,${bob.toFixed(2)}px,0)`;
+      abZoom.style.transform = `scale(${lerp(1, 1.04, hold).toFixed(4)})`;
+      for (const el of [abLeft, abFade, abIn]) { el.style.opacity = out; el.style.visibility = out <= 0 ? 'hidden' : 'visible'; }
       const cm = seg(q, .40, .85);
-      b1.style.background = `rgb(${Math.round(lerp(31, 17, cm))},${Math.round(lerp(42, 17, cm))},${Math.round(lerp(68, 17, cm))})`;
-      b1.style.boxShadow = restO < 1 ? `0 ${(bw * .02).toFixed(2)}px ${(bw * .047).toFixed(2)}px rgba(31,36,48,${(.12 * restO).toFixed(3)})` : '';
-      const wordsO = 1 - seg(q, .20, .50);
-      for (const el of skyWords) el.style.opacity = wordsO;
+      abStat.style.background = `rgb(${Math.round(lerp(31, 17, cm))},${Math.round(lerp(36, 17, cm))},${Math.round(lerp(48, 17, cm))})`;
+      abStat.style.boxShadow = out < 1 ? `0 ${40 * n}px ${80 * n}px ${-20 * n}px rgba(31,36,48,${(.35 * out).toFixed(3)})` : '';
     }
-    if (skyP > .995) sky.classList.add('words');
-    else if (skyP < .5) sky.classList.remove('words');
-    blackout.style.opacity = seg(q, .80, 1);
+    // timed entrance, once: starts when the panel is full
+    if (!abT0 && skyP > .995) { abT0 = now; sky.classList.add('ab-on'); }
+    if (abT0 && abShown < 66) {
+      const v = Math.round(66 * eGlide(seg((now - abT0) / 1000, 1.4, 3.6)));
+      if (v !== abShown) { abShown = v; abNum.textContent = v; }
+    }
+    blackout.style.opacity = seg(q, .45, .85);
     cardsEl.classList.toggle('covered', skyP >= .999);
 
     // manifesto: one long line scrolling sideways
