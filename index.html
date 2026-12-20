@@ -609,6 +609,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
     <a href="#top" data-go="top" data-sec="home" class="cur">Home</a>
     <a href="#case-studies" data-go="cases" data-sec="cases">Case Studies</a>
     <a href="#manifesto" data-go="manifesto" data-sec="manifesto">Manifesto</a>
+    <a href="#career" data-go="career" data-sec="career">Career</a>
     <a href="#faq" data-go="faq" data-sec="faq">FAQ</a>
     <a href="#contact" data-go="contact" data-sec="contact">Contact</a>
   </div>
@@ -1248,6 +1249,7 @@ const targets = {
   top: () => 0,
   cases: () => reduced ? cardsEl.getBoundingClientRect().top + scrollY + H * .4 : storyTop + CASES_P * (storyH - H),
   manifesto: () => manTop,
+  career: () => careerTop,
   faq: () => faqTop,
   contact: () => contactTop
 };
@@ -1392,14 +1394,14 @@ function frame(now) {
     }
 
     const mid = real + H * .5;
-    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? '' : mid >= manTop ? 'manifesto' : p >= .2 ? 'cases' : 'home');
+    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? 'career' : mid >= manTop ? 'manifesto' : p >= .2 ? 'cases' : 'home');
     setDark(p > .985 || real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real + navH >= faqTop);
   } else {
     const mid = real + H * .5;
     setDark(real >= manTop - navH * .5);
     body.classList.toggle('nav-veil', real >= manTop - navH * .5);
-    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? '' : mid >= manTop ? 'manifesto'
+    setSection(mid >= contactTop ? 'contact' : mid >= faqTop ? 'faq' : mid >= careerTop ? 'career' : mid >= manTop ? 'manifesto'
       : processEl.getBoundingClientRect().top <= H * .6 ? 'cases' : 'home');
     // no dive: the sky panel cross-fades to the dark colour as it scrolls away
     skyFade.style.opacity = seg(-sky.getBoundingClientRect().top, H * .3, H * .9);
