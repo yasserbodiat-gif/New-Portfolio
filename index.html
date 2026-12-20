@@ -561,7 +561,7 @@ body.m .c-wrap{width:auto;flex:1;margin:0 16px}
 #career.strip .cr-detail{position:relative;bottom:auto;padding:20px 16px 0}
 #career.strip .cr-d{min-height:112px}
 
-/* ───────────── "Portfolio in progress" note (same block on every page) ───────────── */
+/* ───────────── "Portfolio in progress" note ───────────── */
 .rb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;color-scheme:light}
 .rb-back{position:absolute;inset:0;background:rgba(31,36,48,.35);opacity:0;transition:opacity .3s linear}
 .rb-card{
@@ -1007,6 +1007,7 @@ const cards = Array.from({ length: NC }, (_, i) => {
   const el = document.createElement('a');
   el.className = 'card';
   el.href = d.page || '#case-' + d.n;     // temporary for cards without a page yet
+  if (!d.page) el.addEventListener('click', e => { e.preventDefault(); rbNote(); });      // no page yet: show the note instead
   el.dataset.case = d.n;
   el.style.setProperty('--kb', d.bg);
   el.style.setProperty('--kc', d.fg);
@@ -1254,17 +1255,13 @@ function cardTarget(i, p) {
   return [wp[0], lerp(H + cw * 1.2, wp[1], e), wp[2] + 8 * (1 - e), wp[3], raw > 0 ? wp[4] : 0];
 }
 
-/* ───────────── "portfolio in progress" note (same block on every page) ───────────── */
-// shown once per visitor, `delay` ms after load; not to someone who came straight to FAQ or Contact
+/* ───────────── "portfolio in progress" note ───────────── */
+// opens every time a visitor picks a case study that has no page of its own yet
 let rbOpen = false;
-function rbNote(delay) {
-  const KEY = 'yb-rebuild-note-seen';
-  let seen = false;
-  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (seen || /^#(faq|contact)$/.test(location.hash)) return;
-  const markSeen = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+function rbNote() {
+  if (rbOpen) return;
   const words = (t, i0) => t.split(' ').map((w, i) => `<span class="w" style="--i:${i0 + i}">${w}</span>`).join(' ');
-  setTimeout(() => {
+  {
     const el = document.createElement('div');
     el.className = 'rb';
     el.innerHTML =
@@ -1303,7 +1300,6 @@ function rbNote(delay) {
     function close() {
       if (!rbOpen) return;
       rbOpen = false;
-      markSeen();
       removeEventListener('wheel', stop);
       removeEventListener('touchmove', stop);
       document.removeEventListener('keydown', key, true);
@@ -1322,11 +1318,11 @@ function rbNote(delay) {
     el.querySelector('.rb-back').addEventListener('click', close);
     el.querySelector('.rb-keep').addEventListener('click', close);
     el.querySelector('.rb-x').addEventListener('click', close);
-    go.addEventListener('click', close);      // the mail link still opens; the note counts as seen
+    go.addEventListener('click', close);      // the mail link still opens
     void el.offsetWidth;
     el.classList.add('on');
     go.focus({ preventScroll: true });
-  }, delay);
+  }
 }
 
 /* ───────────── scroll state ───────────── */
@@ -1698,8 +1694,6 @@ addEventListener('load', () => { layout(); if (heroDone) heroUpdate(99); });
 // arriving from a case-study page with a section hash: land on that part of the story
 const hashGo = { '#top': 'top', '#case-studies': 'cases', '#manifesto': 'manifesto', '#career': 'career', '#faq': 'faq', '#contact': 'contact' }[location.hash];
 if (hashGo) addEventListener('load', () => requestAnimationFrame(() => jump(targets[hashGo]())));
-// the note waits for the intro: 0.6 s after the hero sub-line has appeared
-rbNote(reduced ? 600 : (SUB_T1 + .6) * 1000);
 requestAnimationFrame(frame);
 })();
 </script>

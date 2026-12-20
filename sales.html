@@ -459,66 +459,6 @@ body.m .sy-rule{padding:14px 16px;border-radius:16px}
 .lb-next{right:16px;top:50%;margin-top:-22px}
 @media (max-width:700px){.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}}
 
-/* ───────────── "Portfolio in progress" note (same block on every page) ───────────── */
-.rb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:12px;color-scheme:light}
-.rb-back{position:absolute;inset:0;background:rgba(31,36,48,.35);opacity:0;transition:opacity .3s linear}
-.rb-card{
-  position:relative;width:min(92vw,calc(520px*var(--n)));max-height:100%;overflow-y:auto;overscroll-behavior:contain;
-  background:#F8F5F2;color:#1F2430;border:1px solid rgba(31,36,48,.08);
-  border-radius:calc(24px*var(--n));padding:calc(32px*var(--n));
-  box-shadow:0 calc(30px*var(--n)) calc(80px*var(--n)) calc(-20px*var(--n)) rgba(31,36,48,.35);
-  opacity:0;transform:translateY(16px) scale(.96);
-  transition:opacity .5s cubic-bezier(.25,.75,.2,1),transform .5s cubic-bezier(.25,.75,.2,1);
-}
-.rb.on .rb-back,.rb.on .rb-card{opacity:1}
-.rb.on .rb-card{transform:none}
-.rb.off .rb-back,.rb.off .rb-card{transition-duration:.25s}
-.rb-chip{
-  display:inline-flex;align-items:center;font-size:max(12px,calc(13px*var(--n)));font-weight:500;line-height:1.2;color:#5B5A62;
-  background:rgba(31,36,48,.06);border-radius:calc(8px*var(--n));padding:calc(5px*var(--n)) calc(10px*var(--n));
-}
-.rb-t{
-  margin:calc(20px*var(--n)) 0 0;font-size:max(22px,calc(28px*var(--n)));font-weight:500;letter-spacing:-.03em;line-height:1.15;color:#1F2430;
-}
-.rb-t .row{display:block}
-.rb-t .g{color:#938B90}
-.rb-t .w{
-  display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);
-  transition:opacity .55s var(--eo),transform .55s var(--eo),filter .55s var(--eo);
-  transition-delay:calc(var(--i)*.11s);
-}
-.rb.on .rb-t .w{opacity:1;transform:none;filter:none}
-.rb-b{
-  margin:calc(14px*var(--n)) 0 0;max-width:46ch;font-size:max(15px,calc(16px*var(--n)));font-weight:400;line-height:1.5;letter-spacing:0;color:#5B5A62;
-}
-.rb-act{display:flex;align-items:center;gap:calc(24px*var(--n));margin-top:calc(28px*var(--n))}
-.rb .rb-go{
-  height:max(42px,calc(42px*var(--n)));padding:0 16px 0 20px;gap:8px;border-radius:max(12px,calc(12px*var(--n)));
-  background:#1F2430;color:#F1ECEA;font-size:max(15px,calc(15px*var(--n)));animation:none;
-}
-.rb .rb-go:hover{background:#2E3546}
-.rb .rb-go svg{width:16px;height:16px;transform:none}
-.rb-keep,.rb-x{font:inherit;background:none;border:0;margin:0;cursor:pointer;color:#1F2430;-webkit-tap-highlight-color:transparent}
-.rb-keep{
-  min-height:40px;padding:0 4px;font-size:max(15px,calc(15px*var(--n)));font-weight:500;
-  text-decoration:underline transparent;text-decoration-thickness:1px;text-underline-offset:.24em;transition:text-decoration-color .2s;
-}
-.rb-keep:hover{text-decoration-color:currentColor}
-.rb-x{
-  position:absolute;top:max(6px,calc(20px*var(--n)));right:max(6px,calc(20px*var(--n)));
-  width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;transition:background .2s;
-}
-.rb-x:hover{background:rgba(31,36,48,.06)}
-.rb-x svg{width:max(14px,calc(16px*var(--n)));height:max(14px,calc(16px*var(--n)));transform:rotate(45deg)}
-.rb :focus-visible{outline:2px solid #1F2430;outline-offset:3px}
-@media (max-width:560px){
-  .rb-act{flex-direction:column;align-items:stretch;gap:6px}
-  .rb .rb-go{justify-content:center}
-}
-@media (prefers-reduced-motion:reduce){
-  .rb-back,.rb-card,.rb-t .w,.rb-keep,.rb-x{transition:none}
-}
-
 /* ───────────── Reduced motion ───────────── */
 @media (prefers-reduced-motion:reduce){
   .links a,.nav .btn{animation:none}
@@ -833,81 +773,6 @@ const STEPS = [                                      // title ≤26 (with number
   { title: 'Test with people',        desc: 'The new journey won on every measure.' },
   { title: 'Get backing, then build', desc: 'Approved at executive level, built for five brands.' }
 ];
-
-/* ───────────── "portfolio in progress" note (same block on every page) ───────────── */
-// shown once per visitor, `delay` ms after load; not to someone who came straight to FAQ or Contact
-let rbOpen = false;
-function rbNote(delay) {
-  const KEY = 'yb-rebuild-note-seen';
-  let seen = false;
-  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (seen || /^#(faq|contact)$/.test(location.hash)) return;
-  const markSeen = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
-  const words = (t, i0) => t.split(' ').map((w, i) => `<span class="w" style="--i:${i0 + i}">${w}</span>`).join(' ');
-  setTimeout(() => {
-    const el = document.createElement('div');
-    el.className = 'rb';
-    el.innerHTML =
-      `<div class="rb-back"></div>` +
-      `<div class="rb-card" role="dialog" aria-modal="true" aria-labelledby="rb-title" aria-describedby="rb-body">` +
-        `<span class="rb-chip">A quick note</span>` +
-        `<h2 class="rb-t" id="rb-title" aria-label="I'm rebuilding this portfolio. Some case studies are still on the way.">` +
-          `<span class="row" aria-hidden="true">${words("I'm rebuilding this portfolio.", 0)}</span> ` +
-          `<span class="row g" aria-hidden="true">${words('Some case studies are still on the way.', 4)}</span>` +
-        `</h2>` +
-        `<p class="rb-b" id="rb-body">Doing it properly takes time, so not every project is here yet. If you'd like to see more of my work, I'm happy to share other case studies with you directly.</p>` +
-        `<div class="rb-act">` +
-          `<a class="btn rb-go" href="mailto:yasserbodiat@gmail.com?subject=Case%20study%20request">Ask for a case study<svg aria-hidden="true"><use href="#arrow"/></svg></a>` +
-          `<button type="button" class="rb-keep">Keep exploring</button>` +
-        `</div>` +
-        `<button type="button" class="rb-x" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>` +
-      `</div>`;
-    const card = el.querySelector('.rb-card'), go = el.querySelector('.rb-go');
-    const prev = document.activeElement;
-    const behind = [...document.body.children].filter(c => c.matches('nav, main'));
-    const stop = e => { if (!card.contains(e.target) || card.scrollHeight <= card.clientHeight) e.preventDefault(); };
-    const key = e => {
-      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-      if (e.key === 'Tab') {
-        const f = [...el.querySelectorAll('a[href], button')], a = document.activeElement;
-        const first = f[0], end = f[f.length - 1];
-        if (!el.contains(a)) { e.preventDefault(); first.focus(); }
-        else if (e.shiftKey && a === first) { e.preventDefault(); end.focus(); }
-        else if (!e.shiftKey && a === end) { e.preventDefault(); first.focus(); }
-        return;
-      }
-      // keys that would scroll the page behind the note
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key) ||
-          (e.key === ' ' && !(e.target.closest && e.target.closest('a, button')))) e.preventDefault();
-    };
-    function close() {
-      if (!rbOpen) return;
-      rbOpen = false;
-      markSeen();
-      removeEventListener('wheel', stop);
-      removeEventListener('touchmove', stop);
-      document.removeEventListener('keydown', key, true);
-      behind.forEach(c => { c.inert = false; });
-      if (prev && prev !== document.body && prev.focus) prev.focus({ preventScroll: true });
-      el.classList.add('off');
-      el.classList.remove('on');
-      setTimeout(() => el.remove(), reduced ? 0 : 250);
-    }
-    rbOpen = true;
-    document.body.appendChild(el);
-    behind.forEach(c => { c.inert = true; });
-    addEventListener('wheel', stop, { passive: false });
-    addEventListener('touchmove', stop, { passive: false });
-    document.addEventListener('keydown', key, true);
-    el.querySelector('.rb-back').addEventListener('click', close);
-    el.querySelector('.rb-keep').addEventListener('click', close);
-    el.querySelector('.rb-x').addEventListener('click', close);
-    go.addEventListener('click', close);      // the mail link still opens; the note counts as seen
-    void el.offsetWidth;
-    el.classList.add('on');
-    go.focus({ preventScroll: true });
-  }, delay);
-}
 
 /* ───────────── layout / scaling (the site's sizing function) ───────────── */
 let W = 0, H = 0, mobile = false, n = 1, stack = null;
@@ -1373,8 +1238,6 @@ addEventListener('resize', () => {
 addEventListener('load', () => { layout(); [seg3, seg5, seg6].forEach(s => s.refit()); });
 [seg3, seg5, seg6].forEach(s => s.refit());
 requestAnimationFrame(frame);
-// the note: 1.2 s after the page loads
-if (document.readyState === 'complete') rbNote(1200); else addEventListener('load', () => rbNote(1200));
 })();
 </script>
 </body>
